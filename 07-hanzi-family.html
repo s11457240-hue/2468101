@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工具 7・自創 B：漢字部件家族描紅習單產生器｜華語教學工具箱</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<header class="top">
+  <div class="crumb"><a href="index.html">華語教學工具箱</a> ／ 進階決勝・自創 B</div>
+  <h1>漢字部件家族描紅習單產生器（自創 B）</h1>
+  <p>針對「認得出部件、寫不出字」的痛點：以共同部件為線索成組一次學六個字，含描紅田字格、圈部件、組詞連連看、聽寫＋教師鍵</p>
+</header>
+<nav class="sub noprint">
+  <a href="01-vocab-slides.html">1 生詞簡報</a><a href="02-grammar-slides.html">2 語法簡報</a><a href="03-vocab-visual.html">3 示意圖/影片</a><a href="04-level-compare.html">4 等級比對</a><a href="05-info-gap.html">5 資訊差</a><a href="06-tone-listening.html">6 聲調聽辨</a><a href="07-hanzi-family.html">7 漢字描紅</a><a href="08-anno-cards.html">8 注音圖卡</a>
+</nav>
+<main>
+
+<section class="card noprint">
+  <h2>痛點與做法</h2>
+  <p class="hint">孤立背字又慢又忘。用「共同部件」成組：看到氵就想到水、看到扌想到手，認字有線索、寫字有理由。本工具產生的每個字都先給部件＋例詞，再描紅、圈部件、組詞、聽寫，一張紙練完「認—描—用—聽」。</p>
+  <label>部件家族（內建範本，部件與例詞由程式寫死，老師可直接用）</label>
+  <select id="fam">
+    <option value="water">氵 水旁：海 河 洗 游 湯 渴</option>
+    <option value="hand">扌 手旁：打 找 拿 排 掛 掃</option>
+    <option value="mouth">口：唱 喝 嗎 問 哪 叫</option>
+    <option value="woman">女：媽 姊 妹 姐 她 好</option>
+    <option value="sun">日：早 明 晚 昨 時 晴</option>
+    <option value="heart">心／忄：想 忙 快 懂 怕 情</option>
+    <option value="food">食旁：飯 餓 館 飲 飽 餐</option>
+    <option value="wood">木：桌 椅 樓 樹 樣 校</option>
+    <option value="shell">貝：貴 買 賣 費</option>
+    <option value="gate">門：開 關 間 門 們 問</option>
+    <option value="custom">自訂（老師填部件與字）</option>
+  </select>
+  <div id="customBox" style="display:none">
+    <div class="row">
+      <div><label>共同部件</label><input type="text" id="cComp" placeholder="例如：氵"></div>
+      <div><label>部件名稱（可空白）</label><input type="text" id="cName" placeholder="水旁"></div>
+    </div>
+    <label>字與例詞，一行一個：字，例詞（例詞可空白）</label>
+    <textarea id="cItems" style="min-height:100px">海，大海
+河，河流
+洗，洗手</textarea>
+    <p class="hint">自訂模式中，共同部件由老師填寫；本工具<b>不自動拆字、不提供筆順編造</b>。筆順請依課本或教育部字典教學。</p>
+  </div>
+  <label>描紅列數（每字：淡紅列＋空格列，田字格每列 6 格）</label>
+  <select id="rows"><option value="1">各 1 列（快速版）</option><option value="2" selected>各 2 列</option><option value="3">各 3 列（低年級加強）</option></select>
+  <button id="btnGen" type="button">產生描紅習單</button>
+  <button id="btnPrint" type="button" class="ghost" disabled>列印習單（Ctrl+P）</button>
+  <div id="genMsg" style="display:none"></div>
+</section>
+
+<section id="outSec" style="display:none">
+  <div class="sheet" id="sheet"></div>
+  <div class="sheet teacher-only">
+    <h2>教師鍵</h2>
+    <div id="teacherKey"></div>
+  </div>
+</section>
+</main>
+<footer>工具 7（自創 B）・漢字部件家族描紅習單｜內建範本部件字為程式寫死資料；自訂模式不拆字、不推筆順</footer>
+<script src="shared.js"></script>
+<script>
+'use strict';
+var TC = window.TC, $ = TC.$;
+var FAM = {
+  water: { comp: '氵', name: '水旁', items: [ ['海','大海'], ['河','河流'], ['洗','洗手'], ['游','游泳'], ['湯','喝湯'], ['渴','口渴'] ] },
+  hand:  { comp: '扌', name: '手旁', items: [ ['打','打球'], ['找','找人'], ['拿','拿書'], ['排','排隊'], ['掛','掛衣服'], ['掃','掃地'] ] },
+  mouth: { comp: '口', name: '口旁', items: [ ['唱','唱歌'], ['喝','喝水'], ['嗎','好嗎'], ['問','問路'], ['哪','哪裡'], ['叫','叫名字'] ] },
+  woman: { comp: '女', name: '女旁', items: [ ['媽','媽媽'], ['姊','姊姊'], ['妹','妹妹'], ['姐','姐姐'], ['她','她是學生'], ['好','好人'] ] },
+  sun:   { comp: '日', name: '日旁', items: [ ['早','早上'], ['明','明天'], ['晚','晚上'], ['昨','昨天'], ['時','時間'], ['晴','晴天'] ] },
+  heart: { comp: '心', name: '心旁／豎心旁', items: [ ['想','想吃'], ['忙','很忙'], ['快','很快'], ['懂','懂了'], ['怕','害怕'], ['情','心情'] ] },
+  food:  { comp: '食', name: '食旁', items: [ ['飯','吃飯'], ['餓','肚子餓'], ['館','圖書館'], ['飲','飲料'], ['飽','吃飽'], ['餐','晚餐'] ] },
+  wood:  { comp: '木', name: '木旁', items: [ ['桌','桌子'], ['椅','椅子'], ['樓','大樓'], ['樹','大樹'], ['樣','樣子'], ['校','學校'] ] },
+  shell: { comp: '貝', name: '貝旁', items: [ ['貴','很貴'], ['買','買東西'], ['賣','賣東西'], ['費','學費'] ] },
+  gate:  { comp: '門', name: '門字框', items: [ ['開','開門'], ['關','關門'], ['間','房間'], ['門','門口'], ['們','我們'], ['問','問路'] ] }
+};
+var lastRight = [];
+$('fam').addEventListener('change', function () { $('customBox').style.display = this.value === 'custom' ? '' : 'none'; });
+function getFam() {
+  var k = $('fam').value;
+  if (k !== 'custom') return FAM[k];
+  var items = [];
+  $('cItems').value.split(/\r?\n/).forEach(function (ln) {
+    var p = ln.split(/[,，;；|\t]/).map(function (s) { return s.trim(); });
+    if (p[0]) items.push([p[0], p[1] || '']);
+  });
+  return { comp: $('cComp').value.trim() || '？', name: $('cName').value.trim() || '共同部件', items: items };
+}
+function tianRow(ch, kind) {
+  var cells = '';
+  for (var i = 0; i < 6; i++) cells += '<div class="tcell ' + kind + '">' + TC.esc(ch) + '</div>';
+  return '<div class="tian">' + cells + '</div>';
+}
+function renderWorksheet(f) {
+  var rows = Number($('rows').value);
+  var html = '<h2 class="worksheet-title">漢字家族習單：' + TC.esc(f.comp) + '（' + TC.esc(f.name) + '）</h2>' +
+    '<p>班級：______　姓名：______　日期：______</p>' +
+    '<h3>一、部件家族（先看共同部件，再讀例詞）</h3>' +
+    '<p style="font-size:20px;line-height:2">' + f.items.map(function (it) {
+      return '<span class="badge">' + TC.esc(it[0]) + '</span>' + TC.esc(it[1] || '');
+    }).join('　') + '</p>' +
+    '<p class="hint">共同部件是「' + TC.esc(f.comp) + '」，寫字時先注意它在字裡的位置。</p>' +
+    '<h3>二、描紅（淡字描一次，空格自己寫；筆順依老師／課本）</h3>';
+  f.items.forEach(function (it) {
+    html += '<p style="margin:10px 0 2px"><b>' + TC.esc(it[0]) + '</b> <span class="hint">' + TC.esc(it[1] || '') + '</span></p>';
+    for (var r = 0; r < rows; r++) html += tianRow(it[0], 'faint');
+    for (var r2 = 0; r2 < rows; r2++) html += tianRow('', 'blank');
+  });
+  html += '<h3>三、圈出例詞裡含有共同部件「' + TC.esc(f.comp) + '」的字</h3><p style="font-size:20px;line-height:2">' +
+    f.items.map(function (it) {
+      var w = it[1] || it[0];
+      return w.split('').map(function (c) {
+        return c === it[0] ? '<span class="offender">' + TC.esc(c) + '</span>' : TC.esc(c);
+      }).join('');
+    }).join('　') + '</p>';
+  var right = TC.shuffle(f.items).map(function (it) { return it[1] || it[0]; });
+  lastRight = right;
+  html += '<h3>四、連連看（字 ↔ 例詞）</h3><table class="ref"><tr><th>字</th><th>例詞（打亂順序）</th></tr>' +
+    f.items.map(function (it, i) { return '<tr><td style="font-size:22px">' + TC.esc(it[0]) + '</td><td style="font-size:18px">' + TC.esc(right[i] || '') + '</td></tr>'; }).join('') + '</table>' +
+    '<h3>五、聽寫（老師念例詞，學生寫字）</h3>';
+  f.items.forEach(function (it, i) {
+    html += '<p>' + (i + 1) + '. <span class="tian" style="grid-template-columns:56px"><span class="tcell blank"></span></span></p>';
+  });
+  return html;
+}
+$('btnGen').addEventListener('click', function () {
+  TC.clearMsg('genMsg');
+  var f = getFam();
+  if (!f.items.length) { TC.msg('genMsg', 'err', '沒有字可印，自訂模式請至少填 1 個字。'); return; }
+  if ($('fam').value === 'custom' && !$('cComp').value.trim()) { TC.msg('genMsg', 'err', '自訂模式請填共同部件，否則圈部件題無法成立。'); return; }
+  $('sheet').innerHTML = renderWorksheet(f);
+  $('teacherKey').innerHTML =
+    '<p>部件：' + TC.esc(f.comp) + '（' + TC.esc(f.name) + '）</p><ul>' +
+    f.items.map(function (it) { return '<li>' + TC.esc(it[0]) + ' ＝ ' + TC.esc(it[1] || '（無例詞）') + '</li>'; }).join('') + '</ul>' +
+    '<p>連連看（習單右側由上到下）：' + lastRight.map(function (w, i) {
+      var owner = '';
+      f.items.forEach(function (it) { if ((it[1] || it[0]) === w) owner = it[0]; });
+      return '第 ' + (i + 1) + ' 列「' + TC.esc(w) + '」＝字「' + TC.esc(owner) + '」';
+    }).join('；') + '。</p>' +
+    '<p>聽寫依習單題號順序念例詞（第 1 題念第 1 個字的例詞）。筆順以課本／教育部字典為準，本頁不提供筆順資料。</p>';
+  $('outSec').style.display = '';
+  $('btnPrint').disabled = false;
+  TC.msg('genMsg', 'ok', '習單已產生（部件家族 ' + f.items.length + ' 字）。列印請用下方按鈕；教師鍵在第二頁，學生版請分開印。');
+  $('outSec').scrollIntoView();
+});
+$('btnPrint').addEventListener('click', function () { window.print(); });
+</script>
+</body>
+</html>

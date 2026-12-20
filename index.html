@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>華語教學工具箱｜8 項備課工具（免安裝・離線可用）</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<header class="top">
+  <h1>華語教學工具箱</h1>
+  <p>基礎必備 5 項＋進階自創 3 項｜純前端單頁工具，雙擊 HTML 即可開；不填 API 金鑰，提示詞、等級比對、工作單、語音、描紅、注音圖卡全部能用</p>
+</header>
+<main>
+  <section class="card">
+    <h2>工具總覽</h2>
+    <p class="hint">上方四項為基礎必備 1–4（簡報提示詞、示意圖、等級比對），下方四項為基礎必備 5 與進階自創 A–C；點任一卡片直接進入工具。</p>
+    <div class="toolgrid">
+      <a class="toolcard" href="01-vocab-slides.html"><div class="no">基礎必備 1</div><h3>生詞簡報提示詞生成器</h3><p>填生詞清單與主題，組裝給 Gamma／Canva／NotebookLM 的完整提示詞＋頁面地圖；順帶用 TBCL 詞表提醒超綱詞。</p><div class="go">進入工具 →</div></a>
+      <a class="toolcard" href="02-grammar-slides.html"><div class="no">基礎必備 2</div><h3>語法點簡報提示詞生成器</h3><p>下拉選 TBCL 語法點（官方範例自動帶入），產生導入→公式→拆解→改錯→測驗的教學簡報提示詞。</p><div class="go">進入工具 →</div></a>
+      <a class="toolcard" href="03-vocab-visual.html"><div class="no">基礎必備 3</div><h3>生詞示意圖／影片生成器</h3><p>依詞性產出圖像與影片提示詞（中英版、負面提示、分鏡版式）；有金鑰可直接生圖，無金鑰附本地預覽卡。</p><div class="go">進入工具 →</div></a>
+      <a class="toolcard" href="04-level-compare.html"><div class="no">基礎必備 4</div><h3>教材比對資料庫</h3><p>國教院 TBCL 字表・詞表・語法表（本機資料）：查字詞等級、查語法點、整篇課文超綱檢查＋官方連結。</p><div class="go">進入工具 →</div></a>
+      <a class="toolcard" href="05-info-gap.html"><div class="no">基礎必備 5</div><h3>資訊差工作單生成器</h3><p>A／B 各持一半資料、必須開口問才補得完；範本含點餐、課程表、行程協商，另有自訂模式與教師鍵。</p><div class="go">進入工具 →</div></a>
+      <a class="toolcard" href="06-tone-listening.html"><div class="no">進階自創 A</div><h3>聲調聽辨跟讀站</h3><p>痛點：mā má mǎ mà 聽不出來。用同音節四聲最小對立組＋瀏覽器語音聽寫與慢速跟讀，免錄音免金鑰。</p><div class="go">進入工具 →</div></a>
+      <a class="toolcard" href="07-hanzi-family.html"><div class="no">進階自創 B</div><h3>漢字部件家族描紅習單</h3><p>痛點：孤立背字記不住。十個部件家族成組學，田字格描紅＋圈部件＋連連看＋聽寫，一張紙練完。</p><div class="go">進入工具 →</div></a>
+      <a class="toolcard" href="08-anno-cards.html"><div class="no">進階自創 C</div><h3>生詞注音圖卡產生器</h3><p>ToneOZ 風格但免安裝：批次貼工具 1 詞表一次產生大字＋拼音／注音圖卡，點字改聲調、一鍵隱藏做測驗、透明 PNG 貼簡報。</p><div class="go">進入工具 →</div></a>
+    </div>
+    <p class="hint">各工具頁頂端都有 nav 可互相跳轉。設定區（Gemini Key）是選配：只有「直接用 Gemini 生成／生圖」按鈕需要；不填 Key 也不影響其他功能。既有專案「tbcl-editor」（TBCL 1–4 教材編輯器）保持原樣，本工具箱與其共用同一份 TBCL 資料檔複本。</p>
+  </section>
+
+  <section class="card">
+    <h2>怎麼交作業／怎麼用</h2>
+    <table class="ref">
+      <tr><th>項次</th><th>工具</th><th>打開方式</th><th>需要金鑰？</th></tr>
+      <tr><td>1–2</td><td>簡報提示詞生成器</td><td>填表→產生→複製貼到簡報 AI</td><td>否（Gemini 直生為選配）</td></tr>
+      <tr><td>3</td><td>示意圖／影片</td><td>填詞→複製提示詞（或選配直生圖）</td><td>否（直生圖才需要）</td></tr>
+      <tr><td>4</td><td>等級比對</td><td>直接查／貼課文檢查</td><td>否</td></tr>
+      <tr><td>5</td><td>資訊差工作單</td><td>選情境→A/B 分開列印</td><td>否</td></tr>
+      <tr><td>6（自創 A）</td><td>聲調聽辨跟讀</td><td>選聲調組→聽寫／跟讀／列印</td><td>否（用瀏覽器語音）</td></tr>
+      <tr><td>7（自創 B）</td><td>漢字部件描紅</td><td>選部件家族→產生→列印</td><td>否</td></tr>
+      <tr><td>8（自創 C）</td><td>生詞注音圖卡</td><td>貼詞表（詞，拼音，意思）→產生→點字改調或下載 PNG</td><td>否</td></tr>
+    </table>
+    <p>官方比對基準：<a href="https://coct.naer.edu.tw/page.jsp?ID=4" target="_blank" rel="noopener">國教院 TBCL 臺灣華語文能力基準</a>（字表・詞語表・語法點表下載頁）。完整說明見同資料夾 README.md。</p>
+  </section>
+</main>
+<footer>華語教學工具箱｜TBCL 資料：國教院（經 LingoAct 轉檔）｜建議用 Chrome / Edge 開啟</footer>
+</body>
+</html>

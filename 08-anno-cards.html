@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工具 8・進階自創 C：生詞注音圖卡產生器（ToneOZ 風格・網頁版）｜華語教學工具箱</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* 注音圖卡（工具 8 專用）：拼音在上方、注音直式靠右，可點字改聲調 */
+  .acard { border:1px solid var(--line); border-radius:10px; padding:18px 14px 12px; background:#fff; text-align:center; }
+  .acard.bg-dark { background:#0f172a; color:#fff; }
+  .acard.bg-board { background:#14532d; color:#fff; }
+  .acard.bg-alpha { background-color:#fff; background-image:linear-gradient(45deg,#e2e8f0 25%,transparent 25%,transparent 75%,#e2e8f0 75%),linear-gradient(45deg,#e2e8f0 25%,transparent 25%,transparent 75%,#e2e8f0 75%); background-size:22px 22px; background-position:0 0,11px 11px; }
+  .acells { display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-end; gap:2px; min-height:1.2em; }
+  .acell { display:inline-flex; align-items:flex-end; cursor:pointer; border-radius:6px; padding:2px 3px; }
+  .acell:hover { background:rgba(15,118,110,.10); }
+  .acell.sel { outline:2px solid var(--acc); background:rgba(15,118,110,.12); }
+  .acell .apy { display:block; text-align:center; font-size:.42em; line-height:1.25; min-height:1.25em; color:var(--acc2); font-family:Verdana,"Noto Sans TC",sans-serif; }
+  .acard.bg-dark .apy, .acard.bg-board .apy { color:#7dd3fc; }
+  .acell .achar { display:block; line-height:1.15; }
+  .acell .azy { writing-mode:vertical-rl; font-size:.36em; line-height:1.15; letter-spacing:.06em; color:#b45309; align-self:center; min-width:1em; }
+  .acard.bg-dark .azy, .acard.bg-board .azy { color:#fcd34d; }
+  .acell .apunct { display:block; line-height:1.15; }
+  .anno-hide { visibility:hidden; }
+  .acard .afoot { margin-top:10px; font-size:13px; color:var(--muted); }
+  .acard.bg-dark .afoot, .acard.bg-board .afoot { color:#cbd5e1; }
+  .acard .awarn { color:var(--bad); font-size:12px; margin-top:6px; }
+  .acard .abtns { margin-top:8px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap; }
+  .acard .abtns button { font-size:12.5px; padding:5px 10px; }
+  .batchgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; margin-top:14px; }
+  .tonebar { display:none; align-items:center; gap:6px; flex-wrap:wrap; background:#f0fdfa; border:1px solid var(--acc); border-radius:8px; padding:8px 12px; margin:12px 0; }
+  .tonebar button { font-size:13px; padding:5px 12px; }
+  .modetabs { display:flex; gap:8px; margin:10px 0; }
+  .modetabs button.on { background:#0f172a; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="crumb"><a href="index.html">華語教學工具箱</a> ／ 進階決勝・自創 C</div>
+  <h1>生詞注音圖卡產生器（自創 C）</h1>
+  <p>做一個 ToneOZ「圖片注音編輯／字型注音編輯」風格、但不一樣的版本：大字＋拼音（上方）／注音（靠右直式）、點字改聲調、隱藏注音做測驗、透明底匯出 PNG；不一樣的是<b>免安裝、批次生詞一次全產生、接 TBCL 等級與工具 1 的詞表格式</b>。</p>
+</header>
+<nav class="sub noprint">
+  <a href="01-vocab-slides.html">1 生詞簡報</a><a href="02-grammar-slides.html">2 語法簡報</a><a href="03-vocab-visual.html">3 示意圖/影片</a><a href="04-level-compare.html">4 等級比對</a><a href="05-info-gap.html">5 資訊差</a><a href="06-tone-listening.html">6 聲調聽辨</a><a href="07-hanzi-family.html">7 漢字描紅</a><a href="08-anno-cards.html">8 注音圖卡</a>
+</nav>
+<main>
+<div id="tc-settings-slot"></div>
+
+<section class="card noprint">
+  <h2>1．輸入</h2>
+  <div class="modetabs">
+    <button type="button" id="tabBatch" class="on">批次生詞圖卡（像工具 1 的詞表）</button>
+    <button type="button" id="tabSingle" class="ghost">單句編輯（像 ToneOZ 逐句編輯）</button>
+  </div>
+
+  <div id="batchBox">
+    <label>生詞清單 <span class="hint">一行一個，格式：詞，拼音，意思（與工具 1、3 相同格式；拼音請依字標聲調，如 nǐ hǎo）</span></label>
+    <textarea id="batchText" style="min-height:120px">夜市，yè shì，night market
+攤位，tān wèi，stall
+便宜，pián yi，cheap
+好吃，hǎo chī，delicious
+排隊，pái duì，to queue
+老闆，lǎo bǎn，boss</textarea>
+    <button type="button" id="btnGenBatch">產生批次圖卡</button>
+  </div>
+
+  <div id="singleBox" style="display:none">
+    <label>句子（可含標點）</label>
+    <textarea id="singleText" style="min-height:64px">你好嗎？我要買晚飯。</textarea>
+    <label>拼音行 <span class="hint">只填漢字對應的音節，用空格分隔；標點不用填。無聲調符號視為輕聲。音節數必須與漢字數一致，否則系統會警告，不會亂標。</span></label>
+    <input type="text" id="singleAnno" value="nǐ hǎo ma wǒ yào mǎi wǎn fàn">
+    <button type="button" id="btnGenSingle" style="margin-top:10px">產生單句圖卡</button>
+  </div>
+
+  <h3>2．注音編輯設定（對應 ToneOZ 的圖像／字型注音編輯，但全在網頁裡改）</h3>
+  <div class="row3">
+    <div>
+      <label>注音方式</label>
+      <select id="annoMode">
+        <option value="py">拼音（字上方）</option>
+        <option value="zy">注音（字靠右直式）</option>
+        <option value="both" selected>雙標（拼音＋注音）</option>
+        <option value="none">不顯示注音（只看字）</option>
+      </select>
+    </div>
+    <div>
+      <label>字型</label>
+      <select id="fontSel">
+        <option value="'Noto Serif TC','PMingLiU',serif">明朝體（教學字卡推薦）</option>
+        <option value="'Noto Sans TC','Microsoft JhengHei',sans-serif">黑體</option>
+        <option value="'DFKai-SB','KaiTi',serif">楷體</option>
+      </select>
+    </div>
+    <div>
+      <label>背景</label>
+      <select id="bgSel">
+        <option value="white">白底</option>
+        <option value="alpha" selected>透明底（棋盤格預覽，匯出真透明 PNG）</option>
+        <option value="dark">深色簡報底</option>
+        <option value="board">黑板綠底</option>
+      </select>
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label>字大小：<span id="sizeVal">96</span>px</label>
+      <input type="range" id="sizeRange" min="44" max="150" step="4" value="96" style="width:100%">
+    </div>
+    <div>
+      <label>顯示內容</label>
+      <label class="inline"><input type="checkbox" id="showGloss" checked> 英文意思</label>
+      <label class="inline"><input type="checkbox" id="showLv" checked> TBCL 等級徽章（工具 4 同源資料）</label>
+    </div>
+  </div>
+  <div id="genMsg" style="display:none"></div>
+  <p class="hint">誠實揭露（與 ToneOZ 的差異）：本工具<b>不自動識別／猜測讀音</b>，拼音由老師在詞表填入；它只負責「對齊、轉注音、改聲調、隱藏、匯出」。多音字與筆順請依課本／教育部字典，本頁不編造筆順動畫（筆順教學搭配工具 7）。</p>
+</section>
+
+<section class="card noprint" id="editSec" style="display:none">
+  <h2>3．編輯（點任意漢字改聲調；也可整卡隱藏做測驗）</h2>
+  <div class="tonebar" id="toneBar">
+    <span id="selInfo" class="hint">尚未選字</span>
+    <button type="button" data-tone="1">1 聲</button>
+    <button type="button" data-tone="2">2 聲</button>
+    <button type="button" data-tone="3">3 聲</button>
+    <button type="button" data-tone="4">4 聲</button>
+    <button type="button" data-tone="5">輕聲</button>
+    <span class="hint">改完上方圖卡即更新，老師給的原拼音、系統轉出的注音會同步變。</span>
+  </div>
+  <button type="button" id="btnHideAll" class="ghost">全部隱藏注音（測驗版）</button>
+  <button type="button" id="btnShowAll" class="ghost">全部顯示注音</button>
+  <button type="button" id="btnPrint" class="ghost">列印圖卡（Ctrl+P）</button>
+  <span class="hint">測驗版列印時注音是空白佔位（看不到答案），原頁面點「顯示」或重新產生即可恢復。</span>
+</section>
+
+<section id="outSec" style="display:none">
+  <div id="preview"></div>
+</section>
+
+<section class="card">
+  <h2>使用指南（本工具版，對照 ToneOZ 指南的三段）</h2>
+  <h3>一、圖像注音：一行一詞批次產生，不必逐句「組合詞組」</h3>
+  <p>1. 在「批次生詞圖卡」貼上工具 1 的詞表格式（詞，拼音，意思），按「產生批次圖卡」。拼音音節數與字數一致時，每字自動對齊一格注音；對不齊的詞會標紅警告並以整詞拼音顯示，請老師核對，不會亂標。</p>
+  <p>2. 在「單句編輯」則像 ToneOZ：在上方填句子、下方填拼音行（標點不填），按「產生單句圖卡」。</p>
+  <p>3. 注音方式選「注音（靠右直式）」看台灣教學慣用版式；選「雙標」拼音在上、注音在右同時出現；字型／字大小／背景在第 2 節直接調整，預覽即時更新。</p>
+  <h3>二、改聲調、隱藏拼音（測驗版）</h3>
+  <p>1. 改聲調：點預覽中任一漢字（外框標示選中），按上方聲調鈕 1／2／3／4／輕聲。原本只填了無調號或標錯的音節，在這裡逐字修正。</p>
+  <p>2. 隱藏拼音：按「全部隱藏注音（測驗版）」或每張卡的「隱藏注音」鈕，學生看字猜音；老師點「顯示」即恢復。列印測驗版時保持隱藏狀態即可。</p>
+  <p>3. 聽發音：每張卡有「聽發音」鈕，用瀏覽器中文語音念出該詞／句（效果依系統語音包，同工具 6）。</p>
+  <h3>三、匯出透明底圖片，貼進簡報或 Word</h3>
+  <p>1. 背景選「透明底」後，按該卡「下載 PNG」，得到真透明底圖片（不是棋盤格），可直接貼到 PowerPoint／Word／Canva 疊在任何底色上。</p>
+  <p>2. 想做字型注音版的 Word 文件時，把下載的 PNG 貼進 Word 即可；或直接在本頁列印圖卡。</p>
+  <h3>與澳聲通 ToneOZ 的差異總表</h3>
+  <table class="ref">
+    <tr><th>項目</th><th>ToneOZ（澳聲通）</th><th>本工具（自創 C）</th></tr>
+    <tr><td>取得方式</td><td>進澳聲通網站使用圖像注音編輯</td><td>免安裝、免帳號，雙擊本 HTML 離線可用</td>
+    <tr><td>輸入</td><td>逐句輸入，自動識別讀音，框選「組合詞組」</td><td>批次貼詞表一行一詞（接工具 1 格式）；拼音由老師填，系統負責對齊與轉注音，不猜讀音</td>
+    <tr><td>改聲調</td><td>選單中改變聲調 1234、改字換音</td><td>點字後按聲調鈕 1–4／輕聲，拼音與注音同步更新</td>
+    <tr><td>隱藏注音</td><td>可把要隱藏的詞拼音關閉</td><td>整批一鍵隱藏測驗版＋逐卡切換，列印空白不露答案</td>
+    <tr><td>去背匯出</td><td>匯出成透明背景生詞／句子</td><td>逐卡下載透明 PNG，貼簡報／Word 疊底</td>
+    <tr><td>筆順</td><td>可顯示筆順動畫／字卡</td><td>不提供筆順資料（依課本與教育部字典；描紅見工具 7）</td>
+    <tr><td>整合</td><td>獨立工具</td><td>同頁顯示 TBCL 等級徽章，詞表與工具 1／3 共用格式</td>
+  </table>
+</section>
+</main>
+<footer>工具 8（自創 C）・生詞注音圖卡產生器｜拼音由老師填入、注音由系統依拼音轉換（轉不出來時以拼音原文顯示並警告）；等級徽章來自本機 tbcl-data.js；建議用 Chrome／Edge 開啟</footer>
+<script src="tbcl-data.js"></script>
+<script src="shared.js"></script>
+<script>
+'use strict';
+var TC = window.TC, $ = TC.$;
+
+/* ---- 拼音聲調處理：內部存「無調號拼音 base + tone(1-4，5=輕聲)」 ---- */
+var TONE_MARKS = {};
+(function () {
+  var rows = [['a','ā','á','ǎ','à'],['e','ē','é','ě','è'],['i','ī','í','ǐ','ì'],['o','ō','ó','ǒ','ò'],['u','ū','ú','ǔ','ù'],['ü','ǖ','ǘ','ǚ','ǜ']];
+  rows.forEach(function (r) { r.forEach(function (ch, i) { if (i > 0) TONE_MARKS[ch] = { base: r[0], tone: i }; }); });
+})();
+function baseOfPinyin(s) { return s.split('').map(function (c) { return TONE_MARKS[c] ? TONE_MARKS[c].base : c; }).join(''); }
+function buildPinyin(base, tone) {
+  if (!tone || tone === 5) return base;
+  var idx = -1;
+  if (base.indexOf('a') >= 0) idx = base.indexOf('a');
+  else if (base.indexOf('e') >= 0) idx = base.indexOf('e');
+  else if (base.indexOf('ou') >= 0) idx = base.indexOf('o');
+  else { for (var i = base.length - 1; i >= 0; i--) { if ('iouü'.indexOf(base[i]) >= 0) { idx = i; break; } } }
+  if (idx < 0) return base;
+  var v = base[idx], marked = null;
+  if (v === 'ü') marked = ['ǖ','ǘ','ǚ','ǜ'][tone - 1];
+  else { var m = {'a':'āáǎà','e':'ēéěè','i':'īíǐì','o':'ōóǒò','u':'ūúǔù'}[v]; if (m) marked = m[tone - 1]; }
+  return marked ? base.slice(0, idx) + marked + base.slice(idx + 1) : base;
+}
+
+/* ---- 拼音 base → 注音（轉不出來回 null，由呼叫端以拼音原文代顯示並警告） ---- */
+var INIT = { b:'ㄅ', p:'ㄆ', m:'ㄇ', f:'ㄈ', d:'ㄉ', t:'ㄊ', n:'ㄋ', l:'ㄌ', g:'ㄍ', k:'ㄎ', h:'ㄏ', j:'ㄐ', q:'ㄑ', x:'ㄒ', zh:'ㄓ', ch:'ㄔ', sh:'ㄕ', r:'ㄖ', z:'ㄗ', c:'ㄘ', s:'ㄙ' };
+var FIN = { a:'ㄚ', o:'ㄛ', e:'ㄜ', ai:'ㄞ', ei:'ㄟ', ao:'ㄠ', ou:'ㄡ', an:'ㄢ', en:'ㄣ', ang:'ㄤ', eng:'ㄥ', er:'ㄦ',
+  i:'ㄧ', ia:'ㄧㄚ', ie:'ㄧㄝ', iao:'ㄧㄠ', iu:'ㄧㄡ', ian:'ㄧㄢ', in:'ㄧㄣ', iang:'ㄧㄤ', ing:'ㄧㄥ',
+  u:'ㄨ', ua:'ㄨㄚ', uo:'ㄨㄛ', uai:'ㄨㄞ', ui:'ㄨㄟ', uan:'ㄨㄢ', un:'ㄨㄣ', uang:'ㄨㄤ', ong:'ㄨㄥ',
+  'ü':'ㄩ', 'üe':'ㄩㄝ' };
+var YW = { yi:'ㄧ', ya:'ㄧㄚ', ye:'ㄧㄝ', yao:'ㄧㄠ', you:'ㄧㄡ', yo:'ㄧㄡ', yan:'ㄧㄢ', yin:'ㄧㄣ', yang:'ㄧㄤ', ying:'ㄧㄥ', yong:'ㄩㄥ',
+  yu:'ㄩ', yue:'ㄩㄝ', yuan:'ㄩㄢ', yun:'ㄩㄣ', wu:'ㄨ', wa:'ㄨㄚ', wo:'ㄨㄛ', wai:'ㄨㄞ', wei:'ㄨㄟ', wan:'ㄨㄢ', wen:'ㄨㄣ', wang:'ㄨㄤ', weng:'ㄨㄥ' };
+function toneSym(t) { return ['', 'ˉ', 'ˊ', 'ˇ', 'ˋ', '˙'][t] || ''; }
+function pinyinToZhuyin(base, tone) {
+  if (YW[base] != null) return tone === 5 ? '˙' + YW[base] : YW[base] + toneSym(tone);
+  var init = '', fin = base, m = base.match(/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcs])(.*)$/);
+  if (m) { init = m[1]; fin = m[2]; }
+  var iz = init ? INIT[init] : '';
+  if (iz == null) return null;
+  if (fin === '') return tone === 5 ? '˙' + iz : iz + toneSym(tone);
+  if (fin === 'i' && ['zh','ch','sh','r','z','c','s'].indexOf(init) >= 0) return tone === 5 ? '˙' + iz : iz + toneSym(tone);
+  var fz = null;
+  if ((init === 'j' || init === 'q' || init === 'x') && fin.indexOf('u') === 0) { /* ju/qu/xu 依注音寫 ㄩ */
+    var vf = fin.replace(/^u/, 'ü'); if (vf === 'üong') vf = 'ü'; fz = {'ü':'ㄩ','üe':'ㄩㄝ','üan':'ㄩㄢ','ün':'ㄩㄣ'}[vf] || null;
+    if (init === 'j' && fin === 'iong') fz = 'ㄩㄥ'; if ((init === 'q' || init === 'x') && fin === 'iong') fz = 'ㄩㄥ';
+  }
+  if (fz == null) fz = FIN[fin];
+  if (fz == null) return null;
+  var zy = iz + fz;
+  return tone === 5 ? '˙' + zy : zy + toneSym(tone);
+}
+
+/* ---- 音節解析：接受拼音（nǐ）或注音（ㄋㄧˇ）；內部統一存 base+tone ---- */
+var ZY_RE = /[ㄅ-ㄩ]/;
+function parseSyllable(s) {
+  s = String(s || '').trim().toLowerCase(); if (!s) return null;
+  if (ZY_RE.test(s)) {
+    var tone = 5, base = s;
+    var last = s[s.length - 1], first = s[0];
+    if (first === '˙') { tone = 5; base = s.slice(1); }
+    else if (last === 'ˉ') { tone = 1; base = s.slice(0, -1); }
+    else if (last === 'ˊ') { tone = 2; base = s.slice(0, -1); }
+    else if (last === 'ˇ') { tone = 3; base = s.slice(0, -1); }
+    else if (last === 'ˋ') { tone = 4; base = s.slice(0, -1); }
+    return { base: null, zyBase: base, tone: tone };
+  }
+  s = s.replace(/v/g, 'ü');
+  var tone2 = 5, base2 = '';
+  for (var i = 0; i < s.length; i++) { var t = TONE_MARKS[s[i]]; if (t) { tone2 = t.tone; base2 += t.base; } else base2 += s[i]; }
+  return { base: base2, zyBase: null, tone: tone2 };
+}
+function annoOf(tok) { /* 回傳 {py, zy} 顯示字串 */
+  if (!tok.syl) return { py: '', zy: '' };
+  if (tok.syl.zyBase != null) return { py: tok.syl.zyBase, zy: tok.syl.zyBase + (tok.syl.tone === 5 ? '' : toneSym(tok.syl.tone)) };
+  var zy = pinyinToZhuyin(tok.syl.base, tok.syl.tone);
+  return { py: buildPinyin(tok.syl.base, tok.syl.tone), zy: zy || buildPinyin(tok.syl.base, tok.syl.tone), zyFail: !zy };
+}
+function plainText(card) { return card.tokens.map(function (t) { return t.ch; }).join(''); }
+
+/* ---- 狀態 ---- */
+var cards = [], sel = null, source = 'batch';
+var PUNCT = '，。？！、；：,.?!;:…—·「」『』（）()【】《》〈〉"\'“”‘’';
+
+function settings() {
+  return {
+    mode: $('annoMode').value,
+    font: $('fontSel').value,
+    bg: $('bgSel').value,
+    size: Number($('sizeRange').value) || 96,
+    showGloss: $('showGloss').checked,
+    showLv: $('showLv').checked
+  };
+}
+function levelBadge(word) {
+  if (typeof wordLevel !== 'function') return '';
+  var l = wordLevel(word);
+  return l ? '<span class="badge lv">TBCL 第 ' + l + ' 級</span>' : '';
+}
+function escAll(s) { return TC.esc(s); }
+
+function cellHTML(card, ci, tok, ti) {
+  if (tok.punct) return '<span class="acell" style="cursor:default"><span class="apunct">' + escAll(tok.ch) + '</span></span>';
+  var a = annoOf(tok), st = settings(), hide = card.hiddenAnno || st.mode === 'none';
+  var cls = ' ' + hide;
+  var pySpan = '<span class="apy' + (hide ? ' anno-hide' : '') + '" style="font-size:' + Math.round(st.size * 0.30) + 'px">' + escAll(a.py || '·') + '</span>';
+  var zySpan = (st.mode === 'zy' || st.mode === 'both') ? '<span class="azy' + (hide ? ' anno-hide' : '') + '" style="font-size:' + Math.round(st.size * 0.28) + 'px">' + escAll(a.zy || '·') + '</span>' : '';
+  var top = (st.mode === 'py' || st.mode === 'both') ? pySpan : '';
+  var isSel = sel && sel.ci === ci && sel.ti === ti;
+  return '<span class="acell' + (isSel ? ' sel' : '') + '" data-ci="' + ci + '" data-ti="' + ti + '" title="點我改聲調"><span>' + top +
+    '<span class="achar" style="font-size:' + st.size + 'px;font-family:' + st.font + '">' + escAll(tok.ch) + '</span></span>' + zySpan + '</span>';
+}
+function render() {
+  var st = settings();
+  $('sizeVal').textContent = st.size;
+  if (!cards.length) { $('preview').innerHTML = ''; return; }
+  var wrapCls = source === 'batch' ? 'batchgrid' : '';
+  var html = '<div class="' + wrapCls + '">';
+  cards.forEach(function (card, ci) {
+    var bgCls = st.bg === 'dark' ? ' bg-dark' : st.bg === 'board' ? ' bg-board' : st.bg === 'alpha' ? ' bg-alpha' : '';
+    html += '<div class="acard' + bgCls + '">';
+    if (source === 'batch') {
+      html += '<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">' +
+        (st.showLv ? levelBadge(card.word) : '') +
+        (card.wholeAnno ? '<span class="badge lv">' + escAll(card.wholeAnno) + '</span>' : '') + '</div>';
+    }
+    html += '<div class="acells">' + card.tokens.map(function (tok, ti) { return cellHTML(card, ci, tok, ti); }).join('') + '</div>';
+    if (st.showGloss && card.gloss) html += '<div class="afoot">' + escAll(card.gloss) + '</div>';
+    if (card.warn) html += '<div class="awarn">' + escAll(card.warn) + '</div>';
+    html += '<div class="abtns noprint">' +
+      '<button type="button" class="ghost" data-act="speak" data-ci="' + ci + '">聽發音</button>' +
+      '<button type="button" class="ghost" data-act="toggle" data-ci="' + ci + '">' + (card.hiddenAnno ? '顯示注音' : '隱藏注音') + '</button>' +
+      '<button type="button" data-act="png" data-ci="' + ci + '">下載 PNG</button></div>';
+    html += '</div>';
+  });
+  html += '</div>';
+  $('preview').innerHTML = html;
+  $('outSec').style.display = '';
+  $('editSec').style.display = '';
+}
+
+/* ---- 產生 ---- */
+function makeTokens(text, annoStr, isWord) {
+  var syls = String(annoStr || '').trim() ? String(annoStr).trim().split(/\s+/) : [];
+  var chars = Array.from(String(text || ''));
+  var hanCount = chars.filter(function (c) { return PUNCT.indexOf(c) < 0 && c.trim() !== ''; }).length;
+  var toks = [], si = 0, warn = '';
+  if (isWord && syls.length && syls.length !== hanCount) {
+    chars.forEach(function (c) { toks.push({ ch: c, syl: null }); });
+    return { tokens: toks, wholeAnno: String(annoStr).trim(), warn: '拼音音節數（' + syls.length + '）與字數（' + hanCount + '）不對齊，已以整詞拼音顯示，請老師核對後再填。' };
+  }
+  chars.forEach(function (c) {
+    if (c === ' ') { toks.push({ ch: '　', punct: true }); return; }
+    if (PUNCT.indexOf(c) >= 0) { toks.push({ ch: c, punct: true }); return; }
+    toks.push({ ch: c, syl: syls[si] ? parseSyllable(syls[si]) : null }); si++;
+  });
+  if (syls.length && syls.length !== hanCount) warn = '拼音音節數（' + syls.length + '）與漢字數（' + hanCount + '）不一致，多／缺的音節未套用，請老師核對拼音行。';
+  else if (!syls.length && hanCount) warn = '尚未填拼音，只顯示字（老師填拼音行即可加注音，本工具不猜讀音）。';
+  return { tokens: toks, wholeAnno: '', warn: warn };
+}
+function genBatch() {
+  TC.clearMsg('genMsg'); source = 'batch'; sel = null; $('toneBar').style.display = 'none';
+  var out = [];
+  $('batchText').value.split(/\r?\n/).forEach(function (ln) {
+    ln = ln.trim(); if (!ln) return;
+    var p = ln.split(/[,，;；|\t]/).map(function (s) { return s.trim(); });
+    if (!p[0]) return;
+    var r = makeTokens(p[0], p[1] || '', true);
+    out.push({ word: p[0], gloss: p[2] || '', tokens: r.tokens, wholeAnno: r.wholeAnno, warn: r.warn, hiddenAnno: false });
+  });
+  if (!out.length) { TC.msg('genMsg', 'err', '生詞清單是空的，請至少填 1 個詞。'); return; }
+  cards = out; render();
+  var bad = out.filter(function (c) { return c.warn; }).length;
+  TC.msg('genMsg', bad ? 'info' : 'ok', '已產生 ' + out.length + ' 張圖卡。' + (bad ? '其中 ' + bad + ' 張有警告（見卡片下方紅字），請核對拼音後重新產生。' : '點任一字可改聲調；點「隱藏注音」可做測驗版。'));
+}
+function genSingle() {
+  TC.clearMsg('genMsg'); source = 'single'; sel = null; $('toneBar').style.display = 'none';
+  var text = $('singleText').value.trim();
+  if (!text) { TC.msg('genMsg', 'err', '句子是空的，請先填句子。'); return; }
+  var r = makeTokens(text, $('singleAnno').value, false);
+  cards = [{ word: text, gloss: '', tokens: r.tokens, wholeAnno: '', warn: r.warn, hiddenAnno: false }];
+  render();
+  TC.msg('genMsg', r.warn ? 'info' : 'ok', r.warn || '單句圖卡已產生，點任一字可改聲調。');
+  $('outSec').scrollIntoView();
+}
+
+/* ---- PNG 匯出（Canvas 手繪，與預覽同設定；透明底時不填底色） ---- */
+function downloadPNG(ci) {
+  var card = cards[ci]; if (!card) return;
+  var st = settings(), S = 2, pad = 30 * S, fs = st.size * S;
+  var showPy = (st.mode === 'py' || st.mode === 'both') && !card.hiddenAnno;
+  var showZy = (st.mode === 'zy' || st.mode === 'both') && !card.hiddenAnno;
+  var pyH = showPy ? fs * 0.52 : 0, zyW = showZy ? fs * 0.52 : 0;
+  var widths = card.tokens.map(function (t) { return t.punct ? fs * 0.55 : fs * 1.18 + zyW; });
+  var W = Math.ceil(widths.reduce(function (a, b) { return a + b; }, 0) + pad * 2);
+  var H = Math.ceil(fs * 1.3 + pyH + pad * 2 + (st.showGloss && card.gloss ? fs * 0.42 : 0));
+  var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var ctx = cv.getContext('2d');
+  var dark = st.bg === 'dark' || st.bg === 'board';
+  if (st.bg === 'dark') { ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, H); }
+  else if (st.bg === 'board') { ctx.fillStyle = '#14532d'; ctx.fillRect(0, 0, W, H); }
+  else if (st.bg === 'white') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H); }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  var x = pad, baseY = pad + pyH + fs;
+  card.tokens.forEach(function (tok, ti) {
+    var w = widths[ti], cx = x + w / 2;
+    if (tok.punct) {
+      ctx.fillStyle = dark ? '#fff' : '#111'; ctx.font = fs + 'px ' + st.font;
+      ctx.fillText(tok.ch, cx, baseY);
+    } else {
+      var a = annoOf(tok);
+      if (showPy) { ctx.fillStyle = dark ? '#7dd3fc' : '#115e59'; ctx.font = (fs * 0.4) + 'px Verdana,"Noto Sans TC",sans-serif'; ctx.fillText(a.py || '·', cx - zyW / 2, pad + fs * 0.42); }
+      ctx.fillStyle = dark ? '#ffffff' : '#111111'; ctx.font = fs + 'px ' + st.font;
+      ctx.fillText(tok.ch, cx - zyW / 2, baseY);
+      if (showZy) {
+        ctx.fillStyle = dark ? '#fcd34d' : '#b45309'; ctx.font = (fs * 0.36) + 'px ' + st.font;
+        var zyChars = Array.from(a.zy || '·'), zyX = x + w - zyW / 2, zyY = pad + pyH + fs * 0.18;
+        zyChars.forEach(function (zc, zi) { ctx.fillText(zc, zyX, zyY + zi * fs * 0.4); });
+      }
+    }
+    x += w;
+  });
+  if (st.showGloss && card.gloss) {
+    ctx.fillStyle = dark ? '#cbd5e1' : '#64748b'; ctx.font = (fs * 0.34) + 'px "Noto Sans TC","Microsoft JhengHei",sans-serif';
+    ctx.fillText(card.gloss, W / 2, H - pad * 0.55);
+  }
+  var name = ('注音圖卡-' + plainText(card)).replace(/[\/:*?"<>|]/g, '').slice(0, 40) + '.png';
+  if (cv.toBlob) cv.toBlob(function (b) {
+    if (!b) { TC.msg('genMsg', 'err', 'PNG 產生失敗，請改用列印。'); return; }
+    var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    TC.msg('genMsg', 'ok', '已下載 ' + name + '（' + (st.bg === 'alpha' ? '透明底' : '底色') + '，可直接貼進簡報／Word）。');
+  }, 'image/png');
+  else TC.msg('genMsg', 'err', '此瀏覽器不支援 Canvas 匯出，請改用 Chrome／Edge。');
+}
+
+/* ---- 事件 ---- */
+function setMode(m) {
+  source = m === 'single' ? 'single' : 'batch';
+  $('batchBox').style.display = source === 'batch' ? '' : 'none';
+  $('singleBox').style.display = source === 'single' ? '' : 'none';
+  $('tabBatch').className = source === 'batch' ? 'on' : 'ghost';
+  $('tabSingle').className = source === 'single' ? 'on' : 'ghost';
+  cards = []; sel = null; render(); $('outSec').style.display = 'none'; $('editSec').style.display = 'none'; $('toneBar').style.display = 'none';
+}
+$('tabBatch').addEventListener('click', function () { setMode('batch'); });
+$('tabSingle').addEventListener('click', function () { setMode('single'); });
+$('btnGenBatch').addEventListener('click', genBatch);
+$('btnGenSingle').addEventListener('click', genSingle);
+['annoMode', 'fontSel', 'bgSel', 'showGloss', 'showLv'].forEach(function (id) { $(id).addEventListener('change', render); });
+$('sizeRange').addEventListener('input', render);
+$('preview').addEventListener('click', function (e) {
+  var btn = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (btn) {
+    var ci = Number(btn.getAttribute('data-ci'));
+    if (btn.getAttribute('data-act') === 'toggle') { cards[ci].hiddenAnno = !cards[ci].hiddenAnno; render(); }
+    else if (btn.getAttribute('data-act') === 'png') downloadPNG(ci);
+    else if (btn.getAttribute('data-act') === 'speak') { TC.speak(plainText(cards[ci])).catch(function (err) { TC.msg('genMsg', 'err', TC.esc(err.message || '語音播放失敗')); }); }
+    return;
+  }
+  var cell = e.target.closest ? e.target.closest('.acell[data-ci]') : null;
+  if (!cell) return;
+  sel = { ci: Number(cell.getAttribute('data-ci')), ti: Number(cell.getAttribute('data-ti')) };
+  var tok = cards[sel.ci].tokens[sel.ti];
+  if (!tok.syl) { $('selInfo').textContent = '「' + tok.ch + '」尚無拼音，請先在輸入欄補拼音再產生。'; }
+  else $('selInfo').textContent = '編輯中：「' + tok.ch + '」（現在 ' + annoOf(tok).py + '）';
+  $('toneBar').style.display = '';
+  render();
+});
+$('toneBar').addEventListener('click', function (e) {
+  var b = e.target.closest ? e.target.closest('[data-tone]') : null;
+  if (!b || !sel) return;
+  var tok = cards[sel.ci] && cards[sel.ci].tokens[sel.ti];
+  if (!tok || !tok.syl) { $('selInfo').textContent = '此字尚無拼音，請先補拼音欄。'; return; }
+  tok.syl.tone = Number(b.getAttribute('data-tone'));
+  if (tok.syl.zyBase != null && tok.syl.tone === 5) { /* 注音輸入轉輕聲：˙ 在前，annoOf 以 zyBase 原樣顯示需補點 */
+    tok.syl.zyBase = tok.syl.zyBase.replace(/^˙/, '');
+  }
+  $('selInfo').textContent = '編輯中：「' + tok.ch + '」（改為 ' + annoOf(tok).py + '）';
+  render();
+});
+$('btnHideAll').addEventListener('click', function () { cards.forEach(function (c) { c.hiddenAnno = true; }); render(); TC.msg('genMsg', 'info', '已全部隱藏注音（測驗版），列印即空白答案版。'); });
+$('btnShowAll').addEventListener('click', function () { cards.forEach(function (c) { c.hiddenAnno = false; }); render(); });
+$('btnPrint').addEventListener('click', function () { window.print(); });
+
+genBatch();
+</script>
+</body>
+</html>

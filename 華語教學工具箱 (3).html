@@ -1,0 +1,2550 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>華語教學工具箱（單檔版）｜8 項備課工具</title>
+<style>
+/* shared.css -- 華語教學工具箱（風格與 tbcl-editor 一致：深色頁首、teal 主色；版面已美化：寬版置中、卡片上四下四） */
+:root { --fg:#1e293b; --muted:#64748b; --line:#e2e8f0; --bg:#f8fafc; --card:#ffffff; --acc:#0f766e; --acc2:#115e59; --bad:#b91c1c; --warnbg:#fef2f2; --okbg:#f0fdf4; --gold:#f59e0b; --shadow:0 1px 3px rgba(15,23,42,.06),0 4px 14px rgba(15,23,42,.05); --shadow-hi:0 4px 10px rgba(15,23,42,.08),0 12px 28px rgba(15,118,110,.14); }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--fg); background:linear-gradient(180deg,#f0fdfa 0,#f8fafc 260px); font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; line-height:1.7; }
+header.top { background:linear-gradient(120deg,#0f172a 0%,#134e4a 55%,#0f766e 100%); color:#fff; padding:26px 28px 24px; box-shadow:var(--shadow); }
+header.top .crumb { font-size:13px; color:#94a3b8; }
+header.top .crumb a { color:#7dd3fc; text-decoration:none; }
+header.top .crumb a:hover { text-decoration:underline; }
+header.top h1 { margin:4px 0; font-size:26px; line-height:1.3; letter-spacing:.5px; }
+header.top p { margin:0; color:#cbd5e1; font-size:14px; max-width:900px; }
+nav.sub { background:#fff; border-bottom:1px solid var(--line); padding:10px 24px; position:sticky; top:0; z-index:5; box-shadow:0 1px 0 rgba(15,23,42,.04); }
+nav.sub a { display:inline-block; margin:2px 12px 2px 0; color:var(--acc); text-decoration:none; font-size:14px; padding:3px 10px; border-radius:999px; }
+nav.sub a:hover { background:#f0fdfa; text-decoration:none; }
+main { max-width:1280px; margin:0 auto; padding:22px 28px 80px; }
+section.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:16px 0; box-shadow:var(--shadow); }
+h2 { font-size:18px; margin:0 0 10px; }
+h3 { font-size:15px; margin:16px 0 6px; color:var(--acc2); }
+label { display:block; margin:10px 0 2px; font-weight:600; font-size:14px; }
+label.inline { display:inline-block; font-weight:400; margin:2px 14px 2px 0; }
+input[type=text], input[type=number], input[type=password], select, textarea { width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:6px; font-size:15px; font-family:inherit; background:#fff; }
+textarea { min-height:90px; resize:vertical; }
+.row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+@media (max-width:640px){ .row,.row3{grid-template-columns:1fr;} }
+button { background:var(--acc); color:#fff; border:0; border-radius:6px; padding:9px 18px; font-size:15px; cursor:pointer; margin:8px 8px 8px 0; }
+button:hover { background:var(--acc2); }
+button.ghost { background:#fff; color:var(--acc); border:1px solid var(--acc); }
+button.warn { background:#fff; color:var(--bad); border:1px solid var(--bad); }
+button:disabled { opacity:.5; cursor:wait; }
+.hint { color:var(--muted); font-size:13px; }
+.must { color:var(--bad); }
+code, .mono { font-family:Consolas,"Courier New",monospace; }
+.levels { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin-top:6px; }
+.levels label { border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-weight:400; cursor:pointer; margin:0; }
+.levels label.on { border-color:var(--acc); background:#f0fdfa; }
+.levels input { margin-right:6px; }
+.levels small { display:block; color:var(--muted); font-size:12px; }
+ruby { ruby-align:center; }
+rt { color:var(--acc); font-size:12px; }
+.offender { background:#fecaca; border-radius:3px; padding:0 2px; }
+.msg { border-radius:6px; padding:10px 12px; margin:10px 0; font-size:14px; }
+.msg.err { background:var(--warnbg); color:var(--bad); border:1px solid #fecaca; }
+.msg.ok { background:var(--okbg); color:#166534; border:1px solid #bbf7d0; }
+.msg.info { background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe; }
+table.ref { border-collapse:collapse; width:100%; font-size:14px; margin:8px 0; }
+table.ref th, table.ref td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+table.ref th { background:#f1f5f9; }
+pre.prompt { background:#0f172a; color:#e2e8f0; border-radius:8px; padding:14px 16px; font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; max-height:520px; overflow:auto; }
+.q { border-top:1px dashed var(--line); padding:10px 0; }
+.badge { display:inline-block; background:#ccfbf1; color:#115e59; border-radius:999px; padding:1px 10px; font-size:12px; font-weight:700; margin-right:6px; }
+.badge.lv { background:#fef3c7; color:#92400e; }
+.badge.bad { background:#fecaca; color:#991b1b; }
+/* ---- 總覽：上四下四（桌面固定 4 欄 × 2 列；中寬 2 欄；手機 1 欄）+ 頂端彩帶依序配色 ---- */
+.toolgrid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin:18px 0 6px; }
+.toolcard { position:relative; overflow:hidden; background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 18px 18px; text-decoration:none; color:var(--fg); display:flex; flex-direction:column; box-shadow:var(--shadow); transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease; }
+.toolcard::before { content:""; position:absolute; top:0; left:0; right:0; height:6px; background:var(--acc); }
+.toolcard:nth-child(1)::before { background:#0f766e; } .toolcard:nth-child(2)::before { background:#2563eb; }
+.toolcard:nth-child(3)::before { background:#7c3aed; } .toolcard:nth-child(4)::before { background:#0891b2; }
+.toolcard:nth-child(5)::before { background:#d97706; } .toolcard:nth-child(6)::before { background:#db2777; }
+.toolcard:nth-child(7)::before { background:#059669; } .toolcard:nth-child(8)::before { background:#4f46e5; }
+.toolcard:hover { border-color:var(--acc); transform:translateY(-4px); box-shadow:var(--shadow-hi); }
+.toolcard:focus-visible { outline:3px solid #99f6e4; outline-offset:2px; }
+.toolcard h3 { margin:8px 0 6px; color:var(--fg); font-size:17px; line-height:1.45; }
+.toolcard p { margin:0; font-size:13.5px; color:var(--muted); line-height:1.75; }
+.toolcard .no { font-size:12px; font-weight:700; letter-spacing:1px; color:var(--acc2); background:#f0fdfa; border:1px solid #ccfbf1; display:inline-flex; align-self:flex-start; padding:2px 10px; border-radius:999px; }
+.toolcard .go { margin-top:auto; padding-top:12px; font-size:13px; font-weight:700; color:var(--acc); }
+@media (max-width:1080px) { .toolgrid { grid-template-columns:repeat(2,1fr); } }
+@media (max-width:560px) { .toolgrid { grid-template-columns:1fr; } main { padding:16px 16px 70px; } }
+/* 田字格 */
+.tian { display:inline-grid; grid-template-columns:repeat(6,56px); gap:6px; }
+.tcell { width:56px; height:56px; border:2px solid #94a3b8; position:relative; display:flex; align-items:center; justify-content:center; font-size:38px; line-height:1; background:
+  linear-gradient(to right, transparent 49.5%, #cbd5e1 49.5%, #cbd5e1 50.5%, transparent 50.5%),
+  linear-gradient(to bottom, transparent 49.5%, #cbd5e1 49.5%, #cbd5e1 50.5%, transparent 50.5%); }
+.tcell.faint { color:#cbd5e1; }
+.tcell.blank { color:transparent; }
+.tcell.small { font-size:38px; }
+.worksheet-title { text-align:center; }
+.sheet { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px 22px; margin:16px 0; }
+.sheet h2 { text-align:center; }
+.fillblank { border-bottom:2px solid var(--fg); display:inline-block; min-width:90px; height:1.2em; }
+footer { color:var(--muted); font-size:12px; padding:20px 24px; text-align:center; }
+@media print {
+  header.top, nav.sub, .noprint, button, footer { display:none !important; }
+  body { background:#fff; }
+  main { max-width:none; padding:0; }
+  section.card, .sheet { border:0; border-radius:0; margin:0; padding:8px 0; }
+  pre.prompt { background:#fff; color:#000; max-height:none; overflow:visible; border:1px solid #000; }
+  body[data-print="a"] .sheet-b, body[data-print="b"] .sheet-a, body[data-print="a"] .teacher-only, body[data-print="b"] .teacher-only { display:none !important; }
+  .pagebreak { page-break-before:always; }
+}
+
+
+.optbtn { background:#fff; color:var(--fg); border:2px solid var(--line); font-size:22px; min-width:76px; padding:12px 10px; }
+.optbtn:hover { border-color:var(--acc); background:#f0fdfa; }
+.optbtn.right { border-color:#16a34a; background:#f0fdf4; }
+.optbtn.wrong { border-color:var(--bad); background:#fef2f2; }
+
+
+  /* 注音圖卡（工具 8 專用）：拼音在上方、注音直式靠右，可點字改聲調 */
+  .acard { border:1px solid var(--line); border-radius:10px; padding:18px 14px 12px; background:#fff; text-align:center; }
+  .acard.bg-dark { background:#0f172a; color:#fff; }
+  .acard.bg-board { background:#14532d; color:#fff; }
+  .acard.bg-alpha { background-color:#fff; background-image:linear-gradient(45deg,#e2e8f0 25%,transparent 25%,transparent 75%,#e2e8f0 75%),linear-gradient(45deg,#e2e8f0 25%,transparent 25%,transparent 75%,#e2e8f0 75%); background-size:22px 22px; background-position:0 0,11px 11px; }
+  .acells { display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-end; gap:2px; min-height:1.2em; }
+  .acell { display:inline-flex; align-items:flex-end; cursor:pointer; border-radius:6px; padding:2px 3px; }
+  .acell:hover { background:rgba(15,118,110,.10); }
+  .acell.sel { outline:2px solid var(--acc); background:rgba(15,118,110,.12); }
+  .acell .apy { display:block; text-align:center; font-size:.42em; line-height:1.25; min-height:1.25em; color:var(--acc2); font-family:Verdana,"Noto Sans TC",sans-serif; }
+  .acard.bg-dark .apy, .acard.bg-board .apy { color:#7dd3fc; }
+  .acell .achar { display:block; line-height:1.15; }
+  .acell .azy { writing-mode:vertical-rl; font-size:.36em; line-height:1.15; letter-spacing:.06em; color:#b45309; align-self:center; min-width:1em; }
+  .acard.bg-dark .azy, .acard.bg-board .azy { color:#fcd34d; }
+  .acell .apunct { display:block; line-height:1.15; }
+  .anno-hide { visibility:hidden; }
+  .acard .afoot { margin-top:10px; font-size:13px; color:var(--muted); }
+  .acard.bg-dark .afoot, .acard.bg-board .afoot { color:#cbd5e1; }
+  .acard .awarn { color:var(--bad); font-size:12px; margin-top:6px; }
+  .acard .abtns { margin-top:8px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap; }
+  .acard .abtns button { font-size:12.5px; padding:5px 10px; }
+  .batchgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; margin-top:14px; }
+  .tonebar { display:none; align-items:center; gap:6px; flex-wrap:wrap; background:#f0fdfa; border:1px solid var(--acc); border-radius:8px; padding:8px 12px; margin:12px 0; }
+  .tonebar button { font-size:13px; padding:5px 12px; }
+  .modetabs { display:flex; gap:8px; margin:10px 0; }
+  .modetabs button.on { background:#0f172a; }
+
+
+/* ---- 單檔合併外殼（上四下四版：分頁列置中膠囊、寬版） ---- */
+.toolpage { display:none; }
+.toolpage.active { display:block; }
+.tabnav { background:#fff; border-bottom:1px solid var(--line); padding:12px 16px; position:sticky; top:0; z-index:6; text-align:center; box-shadow:0 1px 0 rgba(15,23,42,.04); }
+.tabnav button { font-size:13.5px; padding:8px 14px; margin:3px 3px; background:#fff; color:var(--acc); border:1px solid var(--acc); border-radius:999px; }
+.tabnav button:hover { background:#f0fdfa; }
+.tabnav button.on { background:var(--acc); color:#fff; box-shadow:var(--shadow); }
+@media print { .toolpage { display:none !important; } .toolpage.active { display:block !important; } .tabnav { display:none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>華語教學工具箱（單檔版）</h1>
+  <p>基礎必備 5 項＋進階自創 3 項，全部合併在這一個 HTML 檔裡，傳送/繳交不用帶其他檔案；本機離線可用，不填金鑰也能完成主要功能。</p>
+</header>
+<nav class="tabnav noprint" id="tabnav">
+  <button type="button" data-go="home">總覽</button>
+  <button type="button" data-go="p1">1 生詞簡報</button>
+  <button type="button" data-go="p2">2 語法簡報</button>
+  <button type="button" data-go="p3">3 示意圖/影片</button>
+  <button type="button" data-go="p4">4 等級比對</button>
+  <button type="button" data-go="p5">5 資訊差</button>
+  <button type="button" data-go="p6">6 聲調聽辨</button>
+  <button type="button" data-go="p7">7 漢字描紅</button>
+  <button type="button" data-go="p8">8 注音圖卡</button>
+</nav>
+<main>
+<div id="tc-settings-slot"></div>
+<section class="toolpage" id="page-home" data-page="home">
+<header class="top">
+  <h1>華語教學工具箱</h1>
+  <p>基礎必備 5 項＋進階自創 3 項｜純前端單頁工具，雙擊 HTML 即可開；不填 API 金鑰，提示詞、等級比對、工作單、語音、描紅、注音圖卡全部能用</p>
+</header>
+<main>
+  <section class="card">
+    <h2>工具總覽</h2>
+    <p class="hint">上方四項為基礎必備 1–4（簡報提示詞、示意圖、等級比對），下方四項為基礎必備 5 與進階自創 A–C；點任一卡片直接進入工具。</p>
+    <div class="toolgrid">
+      <a class="toolcard" href="01-vocab-slides.html"><div class="no">基礎必備 1</div><h3>生詞簡報提示詞生成器</h3><p>填生詞清單與主題，組裝給 Gamma／Canva／NotebookLM 的完整提示詞＋頁面地圖；順帶用 TBCL 詞表提醒超綱詞。</p><div class="go">進入工具 →</div></a>
+      <a class="toolcard" href="02-grammar-slides.html"><div class="no">基礎必備 2</div><h3>語法點簡報提示詞生成器</h3><p>下拉選 TBCL 語法點（官方範例自動帶入），產生導入→公式→拆解→改錯→測驗的教學簡報提示詞。</p><div class="go">進入工具 →</div></a>
+      <a class="toolcard" href="03-vocab-visual.html"><div class="no">基礎必備 3</div><h3>生詞示意圖／影片生成器</h3><p>依詞性產出圖像與影片提示詞（中英版、負面提示、分鏡版式）；有金鑰可直接生圖，無金鑰附本地預覽卡。</p><div class="go">進入工具 →</div></a>
+      <a class="toolcard" href="04-level-compare.html"><div class="no">基礎必備 4</div><h3>教材比對資料庫</h3><p>國教院 TBCL 字表・詞表・語法表（本機資料）：查字詞等級、查語法點、整篇課文超綱檢查＋官方連結。</p><div class="go">進入工具 →</div></a>
+      <a class="toolcard" href="05-info-gap.html"><div class="no">基礎必備 5</div><h3>資訊差工作單生成器</h3><p>A／B 各持一半資料、必須開口問才補得完；範本含點餐、課程表、行程協商，另有自訂模式與教師鍵。</p><div class="go">進入工具 →</div></a>
+      <a class="toolcard" href="06-tone-listening.html"><div class="no">進階自創 A</div><h3>聲調聽辨跟讀站</h3><p>痛點：mā má mǎ mà 聽不出來。用同音節四聲最小對立組＋瀏覽器語音聽寫與慢速跟讀，免錄音免金鑰。</p><div class="go">進入工具 →</div></a>
+      <a class="toolcard" href="07-hanzi-family.html"><div class="no">進階自創 B</div><h3>漢字部件家族描紅習單</h3><p>痛點：孤立背字記不住。十個部件家族成組學，田字格描紅＋圈部件＋連連看＋聽寫，一張紙練完。</p><div class="go">進入工具 →</div></a>
+      <a class="toolcard" href="08-anno-cards.html"><div class="no">進階自創 C</div><h3>生詞注音圖卡產生器</h3><p>ToneOZ 風格但免安裝：批次貼工具 1 詞表一次產生大字＋拼音／注音圖卡，點字改聲調、一鍵隱藏做測驗、透明 PNG 貼簡報。</p><div class="go">進入工具 →</div></a>
+    </div>
+    <p class="hint">各工具頁頂端都有 nav 可互相跳轉。設定區（Gemini Key）是選配：只有「直接用 Gemini 生成／生圖」按鈕需要；不填 Key 也不影響其他功能。既有專案「tbcl-editor」（TBCL 1–4 教材編輯器）保持原樣，本工具箱與其共用同一份 TBCL 資料檔複本。</p>
+  </section>
+
+  <section class="card">
+    <h2>怎麼交作業／怎麼用</h2>
+    <table class="ref">
+      <tr><th>項次</th><th>工具</th><th>打開方式</th><th>需要金鑰？</th></tr>
+      <tr><td>1–2</td><td>簡報提示詞生成器</td><td>填表→產生→複製貼到簡報 AI</td><td>否（Gemini 直生為選配）</td></tr>
+      <tr><td>3</td><td>示意圖／影片</td><td>填詞→複製提示詞（或選配直生圖）</td><td>否（直生圖才需要）</td></tr>
+      <tr><td>4</td><td>等級比對</td><td>直接查／貼課文檢查</td><td>否</td></tr>
+      <tr><td>5</td><td>資訊差工作單</td><td>選情境→A/B 分開列印</td><td>否</td></tr>
+      <tr><td>6（自創 A）</td><td>聲調聽辨跟讀</td><td>選聲調組→聽寫／跟讀／列印</td><td>否（用瀏覽器語音）</td></tr>
+      <tr><td>7（自創 B）</td><td>漢字部件描紅</td><td>選部件家族→產生→列印</td><td>否</td></tr>
+      <tr><td>8（自創 C）</td><td>生詞注音圖卡</td><td>貼詞表（詞，拼音，意思）→產生→點字改調或下載 PNG</td><td>否</td></tr>
+    </table>
+    <p>官方比對基準：<a href="https://coct.naer.edu.tw/page.jsp?ID=4" target="_blank" rel="noopener">國教院 TBCL 臺灣華語文能力基準</a>（字表・詞語表・語法點表下載頁）。完整說明見同資料夾 README.md。</p>
+  </section>
+</main>
+<footer>華語教學工具箱｜TBCL 資料：國教院（經 LingoAct 轉檔）｜建議用 Chrome / Edge 開啟</footer>
+</section>
+<section class="toolpage" id="page-p1" data-page="p1">
+<header class="top">
+  <div class="crumb"><a href="index.html">華語教學工具箱</a> ／ 基礎必備 1</div>
+  <h1>生詞簡報製作提示詞生成器</h1>
+  <p>填生詞清單 → 產生給 Gamma／Canva／NotebookLM／任何 AI 的完整提示詞（不用金鑰）＋可直接看的頁面地圖</p>
+</header>
+<nav class="sub noprint">
+  <a href="01-vocab-slides.html">1 生詞簡報</a><a href="02-grammar-slides.html">2 語法簡報</a><a href="03-vocab-visual.html">3 示意圖/影片</a><a href="04-level-compare.html">4 等級比對</a><a href="05-info-gap.html">5 資訊差</a><a href="06-tone-listening.html">6 聲調聽辨</a><a href="07-hanzi-family.html">7 漢字描紅</a><a href="08-anno-cards.html">8 注音圖卡</a>
+</nav>
+<main>
+
+
+<section class="card noprint">
+  <h2>1．填寫</h2>
+  <div class="row">
+    <div>
+      <label>學生程度（TBCL）</label>
+      <select id="p1-lv">
+        <option value="1">第 1 級・基礎</option><option value="2">第 2 級・基礎</option>
+        <option value="3">第 3 級・基礎</option><option value="4">第 4 級・進階</option>
+        <option value="5" selected>第 5 級・進階</option><option value="6">第 6 級・精熟</option><option value="7">第 7 級・精熟</option>
+      </select>
+    </div>
+    <div>
+      <label>要貼給哪個工具做簡報？</label>
+      <select id="p1-target">
+        <option value="Gamma">Gamma</option><option value="Canva">Canva</option>
+        <option value="Google Slides / PowerPoint">Google Slides / PowerPoint</option>
+        <option value="NotebookLM">NotebookLM</option><option value="任何 AI 對話工具">任何 AI 對話工具</option>
+      </select>
+    </div>
+  </div>
+  <label>情境主題（讓例句有脈絡，不是孤字）</label>
+  <input type="text" id="p1-theme" placeholder="例如：在夜市點餐（第 2 級）、我的週末旅行（第 3 級）">
+  <label>生詞清單 <span class="hint">一行一個，格式：詞，拼音，意思（逗號可用「，;,；|」任一；拼音、意思可空白）</span></label>
+  <textarea id="p1-vocab" style="min-height:130px">夜市，yè shì，night market
+攤位，tān wèi，stall
+便宜，pián yi，cheap
+好吃，hǎo chī，delicious
+排隊，pái duì，to queue
+老闆，lǎo bǎn，boss</textarea>
+  <div class="row">
+    <div>
+      <label>每詞頁面方式</label>
+      <select id="p1-perWord">
+        <option value="1">每詞 1 頁（大字閃卡式）</option>
+        <option value="2">每詞 2 頁（第 1 頁學詞、第 2 頁例句練習）</option>
+      </select>
+    </div>
+    <div>
+      <label>意思語言</label>
+      <select id="p1-glossLang"><option value="中文解釋">中文解釋</option><option value="英文">英文</option><option value="中文解釋＋英文">中文解釋＋英文</option></select>
+    </div>
+  </div>
+  <label>簡報風格</label>
+  <select id="p1-style"><option>活潑平面插圖、亮色</option><option>寫實照片風</option><option>極簡資訊圖風</option><option>兒童繪本風</option></select>
+  <h3>每詞頁要包含（勾選）</h3>
+  <div id="p1-opts">
+    <label class="inline"><input type="checkbox" value="拼音（聲調符號標示清楚）" checked> 拼音</label>
+    <label class="inline"><input type="checkbox" value="意思（用程度內能懂的詞解釋，不用生字解釋生字）" checked> 意思</label>
+    <label class="inline"><input type="checkbox" value="例句 2 句（情境要與主題相關，例句不得用超出學生程度的詞）" checked> 例句 2 句</label>
+    <label class="inline"><input type="checkbox" value="常見搭配／量詞" checked> 常見搭配</label>
+    <label class="inline"><input type="checkbox" value="易混近似詞提醒（一行即可）"> 易混提醒</label>
+    <label class="inline"><input type="checkbox" value="示意圖提示一行（描述畫面，不要把拼音寫進圖片裡）" checked> 圖片提示</label>
+    <label class="inline"><input type="checkbox" value="老師講授備註（講稿口吻，寫在簡報備註欄）" checked> 講者備註</label>
+  </div>
+  <button id="p1-btnGen" type="button">產生提示詞＋頁面地圖</button>
+  <div id="p1-genMsg" style="display:none"></div>
+</section>
+
+<section class="card noprint" id="p1-promptSec" style="display:none">
+  <h2>2．提示詞（複製貼到右側工具就能做簡報）</h2>
+  <pre class="prompt" id="p1-promptOut"></pre>
+  <button id="p1-btnCopy" type="button">複製提示詞</button>
+  <button id="p1-btnDl" type="button" class="ghost">下載 .md</button>
+  <button id="p1-btnAi" type="button" class="ghost">選配：直接用 Gemini 生成大綱（需金鑰）</button>
+  <div id="p1-aiMsg" style="display:none"></div>
+  <pre class="prompt" id="p1-aiOut" style="display:none"></pre>
+  <h2 style="margin-top:22px">3．頁面地圖預覽（不需 AI 也看得到結構）</h2>
+  <div id="p1-slideMap"></div>
+  <p class="hint">程度把關可搭配 <a href="04-level-compare.html">工具 4 等級比對</a>：貼上例句檢查有無超綱詞。讀音注意：台灣華語「和」作 and/with 讀 hàn、「垃圾」lèsè、「角色」jiǎosè（速查表在既有 tbcl-editor）。</p>
+</section>
+</main>
+<footer>工具 1・生詞簡報提示詞生成器｜資料：TBCL 級別定義（國教院）｜提示詞在本機組裝，不需金鑰</footer>
+
+
+
+</section>
+<section class="toolpage" id="page-p2" data-page="p2">
+<header class="top">
+  <div class="crumb"><a href="index.html">華語教學工具箱</a> ／ 基礎必備 2</div>
+  <h1>語法點簡報製作提示詞生成器</h1>
+  <p>選 TBCL 語法點（範例來自國教院語法表）→ 產生導入、拆解、練習、測驗完整的提示詞</p>
+</header>
+<nav class="sub noprint">
+  <a href="01-vocab-slides.html">1 生詞簡報</a><a href="02-grammar-slides.html">2 語法簡報</a><a href="03-vocab-visual.html">3 示意圖/影片</a><a href="04-level-compare.html">4 等級比對</a><a href="05-info-gap.html">5 資訊差</a><a href="06-tone-listening.html">6 聲調聽辨</a><a href="07-hanzi-family.html">7 漢字描紅</a><a href="08-anno-cards.html">8 注音圖卡</a>
+</nav>
+<main>
+
+
+<section class="card noprint">
+  <h2>1．選語法點</h2>
+  <div class="row">
+    <div>
+      <label>TBCL 級別（語法表收錄第 1–5 級）</label>
+      <select id="p2-lv"><option value="1">第 1 級</option><option value="2" selected>第 2 級</option><option value="3">第 3 級</option><option value="4">第 4 級</option><option value="5">第 5 級</option></select>
+    </div>
+    <div>
+      <label>語法點（選了會自動帶入官方範例）</label>
+      <select id="p2-pointSel"></select>
+    </div>
+  </div>
+  <label>語法點名稱（可改，可填自訂不在表內的點）</label>
+  <input type="text" id="p2-pointName" placeholder="例如：V了1、A比B ……、（雖然）可是">
+  <label>範例句（選表內語法自動帶入；可編輯，請確認例句正確）</label>
+  <textarea id="p2-example" style="min-height:60px">我昨天買了很多書。</textarea>
+  <div class="row">
+    <div><label>對比的易混語法（可空白）</label><input type="text" id="p2-contrast" placeholder="例如：了 vs 過、把字句 vs 被字句"></div>
+    <div><label>情境主題</label><input type="text" id="p2-theme" placeholder="例如：週末去圖書館借書"></div>
+  </div>
+  <label>學生常見錯誤（可空白，寫了會進「改錯」頁）</label>
+  <input type="text" id="p2-errors" placeholder="例如：*我買書了昨天。／*昨天買了很多書了（該用過）。">
+  <label>目標工具</label>
+  <select id="p2-target"><option>Gamma</option><option>Canva</option><option>Google Slides / PowerPoint</option><option>NotebookLM</option><option>任何 AI 對話工具</option></select>
+  <h3>簡報結構（勾選）</h3>
+  <div id="p2-opts">
+    <label class="inline"><input type="checkbox" value="情境導入：一小段對話或故事，先讓學生「猜意思」再點破語法" checked> 情境導入</label>
+    <label class="inline"><input type="checkbox" value="亮相公式：用方塊／箭頭標示結構（誰在公式哪一格）" checked> 公式亮相</label>
+    <label class="inline"><input type="checkbox" value="例句拆解：逐句用顏色標出語法點各部分" checked> 例句拆解</label>
+    <label class="inline"><input type="checkbox" value="正反對照：正確句 vs 常見錯誤句並排" checked> 正反對照</label>
+    <label class="inline"><input type="checkbox" value="替換練習：換主語/動詞/名詞各 2 題，留空格讓學生口頭造句" checked> 替換練習</label>
+    <label class="inline"><input type="checkbox" value="文化與語用提醒：台灣日常用哪一種、正式場合差異（一行）"> 文化語用</label>
+    <label class="inline"><input type="checkbox" value="迷你測驗 4 題＋解答頁（題目不得把答案寫全外洩）" checked> 迷你測驗</label>
+  </div>
+  <button id="p2-btnGen" type="button">產生提示詞＋頁面地圖</button>
+  <div id="p2-genMsg" style="display:none"></div>
+</section>
+
+<section class="card noprint" id="p2-promptSec" style="display:none">
+  <h2>2．提示詞</h2>
+  <pre class="prompt" id="p2-promptOut"></pre>
+  <button id="p2-btnCopy" type="button">複製提示詞</button>
+  <button id="p2-btnDl" type="button" class="ghost">下載 .md</button>
+  <button id="p2-btnAi" type="button" class="ghost">選配：直接用 Gemini 生成大綱（需金鑰）</button>
+  <div id="p2-aiMsg" style="display:none"></div>
+  <pre class="prompt" id="p2-aiOut" style="display:none"></pre>
+  <h2 style="margin-top:22px">3．頁面地圖預覽</h2>
+  <div id="p2-slideMap"></div>
+  <p class="hint">語法點與範例出處：國教院 TBCL 語法點表（本機 tbcl-data.js，共 496 點，第 1–5 級）。要換例句請先到 <a href="04-level-compare.html">工具 4</a> 檢查程度。</p>
+</section>
+</main>
+<footer>工具 2・語法點簡報提示詞生成器｜範例：國教院 TBCL 語法表｜提示詞在本機組裝，不需金鑰</footer>
+
+
+
+</section>
+<section class="toolpage" id="page-p3" data-page="p3">
+<header class="top">
+  <div class="crumb"><a href="index.html">華語教學工具箱</a> ／ 基礎必備 3</div>
+  <h1>生詞示意表徵圖／影片生成器</h1>
+  <p>每個生詞產生：示意圖提示詞（中英）、影片提示詞、負面提示詞、本地預覽卡；有金鑰時可直接生圖</p>
+</header>
+<nav class="sub noprint">
+  <a href="01-vocab-slides.html">1 生詞簡報</a><a href="02-grammar-slides.html">2 語法簡報</a><a href="03-vocab-visual.html">3 示意圖/影片</a><a href="04-level-compare.html">4 等級比對</a><a href="05-info-gap.html">5 資訊差</a><a href="06-tone-listening.html">6 聲調聽辨</a><a href="07-hanzi-family.html">7 漢字描紅</a><a href="08-anno-cards.html">8 注音圖卡</a>
+</nav>
+<main>
+
+
+<section class="card noprint">
+  <h2>1．填寫</h2>
+  <label>生詞清單 <span class="hint">一行一個：詞，拼音，英文意思（英文意思越具體，圖越準；可空白）</span></label>
+  <textarea id="p3-vocab">排隊，pái duì，people queuing in a line
+便宜，pián yi，cheap price tag at a market stall
+夜市，yè shì，Taiwan night market at night
+</textarea>
+  <div class="row3">
+    <div>
+      <label>詞性類型（決定版式）</label>
+      <select id="p3-pos">
+        <option value="noun">名詞・具體物</option>
+        <option value="verb">動詞・動作</option>
+        <option value="adj">形容詞・對比</option>
+        <option value="abstract">抽象概念・生活情境</option>
+      </select>
+    </div>
+    <div>
+      <label>畫風</label>
+      <select id="p3-style"><option value="friendly flat illustration, bright colors">平面插圖（亮色）</option><option value="photorealistic, natural light">寫實照片</option><option value="minimalist infographic style">極簡資訊圖</option><option value="children's picture book style, soft watercolor">繪本水彩</option></select>
+    </div>
+    <div>
+      <label>畫面比例</label>
+      <select id="p3-ratio"><option>16:9</option><option>4:3</option><option>1:1</option><option>9:16</option></select>
+    </div>
+  </div>
+  <label>情境／指定畫面（可空白；抽象詞建議填生活場景）</label>
+  <input type="text" id="p3-scene" placeholder="例如：台北夜市的雞排攤前，學生正在排隊">
+  <label>對比詞（形容詞用，可空白，例如：貴）</label>
+  <input type="text" id="p3-opposite" placeholder="例如：貴（用於左右對比圖）">
+  <button id="p3-btnGen" type="button">產生每詞的圖／影片提示詞</button>
+  <button id="p3-btnAll" type="button" class="ghost" disabled>複製全部提示詞</button>
+  <button id="p3-btnDl" type="button" class="ghost" disabled>下載全部 .md</button>
+  <div id="p3-genMsg" style="display:none"></div>
+  <p class="hint">名詞→單一物件情境圖；動詞→三格連續動作分鏡；形容詞→左右對比雙圖；抽象詞→用生活人物情境暗示（不硬畫符號）。所有提示詞都含「不要把文字/拼音畫進圖裡」，避免生圖亂碼。</p>
+</section>
+
+<section id="p3-outSec" style="display:none">
+  <div id="p3-cards"></div>
+</section>
+</main>
+<footer>工具 3・生詞示意表徵圖／影片生成器｜提示詞在本機組裝；直接生圖為選配（需 Gemini 金鑰，失敗時直接顯示錯誤）</footer>
+
+
+
+</section>
+<section class="toolpage" id="page-p4" data-page="p4">
+<header class="top">
+  <div class="crumb"><a href="index.html">華語教學工具箱</a> ／ 基礎必備 4</div>
+  <h1>教材比對資料庫（TBCL 等級比對）</h1>
+  <p>本機內建國教院 TBCL 字表・詞表・語法表：查詞、查字、查語法、整篇課文超綱檢查＋官方連結</p>
+</header>
+<nav class="sub noprint">
+  <a href="01-vocab-slides.html">1 生詞簡報</a><a href="02-grammar-slides.html">2 語法簡報</a><a href="03-vocab-visual.html">3 示意圖/影片</a><a href="04-level-compare.html">4 等級比對</a><a href="05-info-gap.html">5 資訊差</a><a href="06-tone-listening.html">6 聲調聽辨</a><a href="07-hanzi-family.html">7 漢字描紅</a><a href="08-anno-cards.html">8 注音圖卡</a>
+</nav>
+<main>
+
+<section class="card">
+  <h2>官方資料（國教院）</h2>
+  <p>基準名稱：臺灣華語文能力基準（TBCL，國家教育研究院）。官方頁提供漢字表、三等七級詞語表與語法點表下載：</p>
+  <p><a href="https://coct.naer.edu.tw/page.jsp?ID=4" target="_blank" rel="noopener">國教院 TBCL（臺灣華語文能力基準）官方頁面 ↗</a> <span class="hint">（連結由本機資料檔 tbcl-data.js 檔頭註明之官方網址）</span></p>
+  <p class="hint" id="p4-dbCounts">資料庫載入中…</p>
+  <table class="ref">
+    <tr><th>級別</th><th>定位（TBCL）</th><th>本機資料</th></tr>
+    <tr><td>第 1–3 級</td><td>基礎</td><td>字、詞、語法（語法第 1 級起收錄）</td></tr>
+    <tr><td>第 4–5 級</td><td>進階</td><td>字、詞、語法（語法收錄至第 5 級）</td></tr>
+    <tr><td>第 6–7 級</td><td>精熟</td><td>字、詞（語法表無第 6–7 級資料）</td></tr>
+  </table>
+  <p class="hint">TBCL 第 1–4 級與 CEFR 的對照、題幹字數上限，只引用既有 tbcl-editor 的定義表，見下方「程度定義速查」。第 5–7 級不在該對照範圍內，本頁不另編 CEFR 對應。</p>
+</section>
+
+<section class="card noprint">
+  <h2>1．查字／詞的等級</h2>
+  <label>輸入一個詞或一個字（例如：夜市 / 排隊 / 漢）</label>
+  <input type="text" id="p4-q" placeholder="輸入後按查詢">
+  <button id="p4-btnQ" type="button">查詢</button>
+  <div id="p4-qOut"></div>
+</section>
+
+<section class="card noprint">
+  <h2>2．查語法點（第 1–5 級）</h2>
+  <div class="row">
+    <div><label>級別</label><select id="p4-glv"><option value="1">第 1 級</option><option value="2" selected>第 2 級</option><option value="3">第 3 級</option><option value="4">第 4 級</option><option value="5">第 5 級</option></select></div>
+    <div><label>關鍵字（可空白看全部）</label><input type="text" id="p4-gkw" placeholder="例如：了、比、雖然"></div>
+  </div>
+  <button id="p4-btnG" type="button">查詢語法點</button>
+  <div id="p4-gOut"></div>
+</section>
+
+<section class="card">
+  <h2>3．整篇課文／教材超綱檢查</h2>
+  <div class="row noprint">
+    <div><label>以哪一級為上限？</label>
+      <select id="p4-ceil"><option value="1">第 1 級</option><option value="2">第 2 級</option><option value="3">第 3 級</option><option value="4" selected>第 4 級</option><option value="5">第 5 級</option><option value="6">第 6 級</option><option value="7">第 7 級</option></select></div>
+    <div><label>　</label><button id="p4-btnCheck" type="button">檢查貼上的課文</button></div>
+  </div>
+  <label class="noprint">貼上課文或教材文字（程式用瀏覽器中文分詞，比對詞表；不在詞表的詞再看最難的字）</label>
+  <textarea id="p4-lesson" class="noprint" style="min-height:120px">我昨天去夜市買東西。老闆說雞排很好吃，又便宜。可是要排隊很久，所以我先去看書。</textarea>
+  <div id="p4-checkMsg" style="display:none"></div>
+  <div id="p4-checkOut"></div>
+  <h3>程度定義速查（第 1–4 級，引自既有 tbcl-editor，均以 TBCL 為準）</h3>
+  <table class="ref">
+    <tr><th>級別</th><th>題幹上限</th><th>能讀／能寫什麼</th></tr>
+    <tr><td>第 1 級</td><td>12 字</td><td>問候、名字國家、數字家庭飲食、教室用品、時間價錢；單句 5–10 字；無把被、無連詞、無抽象詞</td></tr>
+    <tr><td>第 2 級</td><td>18 字</td><td>購物交通天氣作息問路點餐；最多兩分句（和、也、然後、可是）；了過要會比；仍無抽象詞</td></tr>
+    <tr><td>第 3 級</td><td>24 字</td><td>學校工作健康旅行；因為所以、雖然但是、如果就可用；最多一個日常抽象詞</td></tr>
+    <tr><td>第 4 級</td><td>32 字</td><td>短文、偏好理由；日常抽象詞可（環境習慣影響經驗文化）；專業學術詞不可</td></tr>
+  </table>
+</section>
+</main>
+<footer>工具 4・教材比對資料庫｜資料：國教院 TBCL 字表・詞表・語法表（經 LingoAct 轉檔，本機 tbcl-data.js）｜超綱演算法與 tbcl-editor 相同</footer>
+
+
+
+</section>
+<section class="toolpage" id="page-p5" data-page="p5">
+<header class="top">
+  <div class="crumb"><a href="index.html">華語教學工具箱</a> ／ 基礎必備 5</div>
+  <h1>Information Gap（資訊差）工作單生成器</h1>
+  <p>兩人各持一半資料、必須開口問才補得完：產生 A 版／B 版工作單＋教師答案鍵（可分開列印）</p>
+</header>
+<nav class="sub noprint">
+  <a href="01-vocab-slides.html">1 生詞簡報</a><a href="02-grammar-slides.html">2 語法簡報</a><a href="03-vocab-visual.html">3 示意圖/影片</a><a href="04-level-compare.html">4 等級比對</a><a href="05-info-gap.html">5 資訊差</a><a href="06-tone-listening.html">6 聲調聽辨</a><a href="07-hanzi-family.html">7 漢字描紅</a><a href="08-anno-cards.html">8 注音圖卡</a>
+</nav>
+<main>
+
+<section class="card noprint">
+  <h2>1．選情境</h2>
+  <div class="row">
+    <div><label>情境範本</label>
+      <select id="p5-scen">
+        <option value="nightmarket">夜市點餐（TBCL 約第 2 級）</option>
+        <option value="schedule">課程表交換（TBCL 約第 2 級）</option>
+        <option value="trip">週末行程協商（TBCL 約第 3 級）</option>
+        <option value="custom">自訂（老師自己填 A／B 資料）</option>
+      </select></div>
+    <div><label>句框程度</label>
+      <select id="p5-lv"><option value="1">第 1 級句框</option><option value="2" selected>第 2 級句框</option><option value="3">第 3 級句框</option><option value="4">第 4 級句框</option></select></div>
+  </div>
+  <div class="row">
+    <div><label>A 同學名字（可空白）</label><input type="text" id="p5-nameA" placeholder="例如：小明"></div>
+    <div><label>B 同學名字（可空白）</label><input type="text" id="p5-nameB" placeholder="例如：小美"></div>
+  </div>
+  <div id="p5-customBox" style="display:none">
+    <label>工作單標題</label><input type="text" id="p5-ctitle" placeholder="例如：圖書館借書任務">
+    <div class="row">
+      <div><label>A 已知資料（一行一項）</label><textarea id="p5-cAknow" style="min-height:110px">我想借《小王子》
+我只有週二下午有空
+我不知道書在哪裡</textarea></div>
+      <div><label>B 已知資料（一行一項）</label><textarea id="p5-cBknow" style="min-height:110px">小王子在兒童區第 3 排
+週二下午 2 點圖書館開門
+借書要帶學生證</textarea></div>
+    </div>
+    <div class="row">
+      <div><label>A 必須問 B 的問題</label><textarea id="p5-cAask" style="min-height:80px">書在哪裡？
+什麼時候開門？
+要帶什麼？</textarea></div>
+      <div><label>B 必須問 A 的問題</label><textarea id="p5-cBask" style="min-height:80px">你想借什麼書？
+你什麼時候有空？
+你有學生證嗎？</textarea></div>
+    </div>
+  </div>
+  <button id="p5-btnGen" type="button">產生 A／B 工作單＋教師鍵</button>
+  <div id="p5-genMsg" style="display:none"></div>
+  <p class="hint">用法：A、B 各拿自己那版，<b>不能互看</b>。照「必須問」開口，聽到答案填進空格，兩邊都補完才算完成。老師列印時按下方按鈕只印該版。</p>
+</section>
+
+<section id="p5-outSec" style="display:none">
+  <div class="sheet sheet-a" id="p5-sheetA"></div>
+  <div class="sheet sheet-b pagebreak" id="p5-sheetB"></div>
+  <div class="sheet teacher-only pagebreak" id="p5-sheetT"></div>
+  <section class="card noprint">
+    <h2>列印／下載</h2>
+    <button id="p5-btnPrintA" type="button">只印 A 版</button>
+    <button id="p5-btnPrintB" type="button" class="ghost">只印 B 版</button>
+    <button id="p5-btnPrintAll" type="button" class="ghost">全部（含教師鍵）</button>
+    <button id="p5-btnCopyT" type="button" class="ghost">複製教師鍵文字</button>
+    <button id="p5-btnDl" type="button" class="ghost">下載全部 .md</button>
+  </section>
+</section>
+</main>
+<footer>工具 5・Information Gap 工作單生成器｜範本情境寫死在程式中，產生過程不需金鑰</footer>
+
+
+</section>
+<section class="toolpage" id="page-p6" data-page="p6">
+<header class="top">
+  <div class="crumb"><a href="index.html">華語教學工具箱</a> ／ 進階決勝・自創 A</div>
+  <h1>聲調聽辨跟讀站（自創 A）</h1>
+  <p>針對「聽得懂字、聽不出聲調」的真實痛點：同音節四聲最小對立組聽寫＋慢速跟讀，語音由瀏覽器合成（免金鑰、免錄音）</p>
+</header>
+<nav class="sub noprint">
+  <a href="01-vocab-slides.html">1 生詞簡報</a><a href="02-grammar-slides.html">2 語法簡報</a><a href="03-vocab-visual.html">3 示意圖/影片</a><a href="04-level-compare.html">4 等級比對</a><a href="05-info-gap.html">5 資訊差</a><a href="06-tone-listening.html">6 聲調聽辨</a><a href="07-hanzi-family.html">7 漢字描紅</a><a href="08-anno-cards.html">8 注音圖卡</a>
+</nav>
+<main>
+
+<section class="card noprint">
+  <h2>痛點與做法</h2>
+  <p class="hint">L2 學習者最常見的聽力卡關不是字彙，而是陰平／陽平／上聲／去聲聽不出來（mā má mǎ mà 全像同一團聲音）。本工具把同一拼音的四聲做成「最小對立組」，先播<b>例詞</b>（如「媽媽」）再選字，並提供慢速→正常速跟讀，讓老師不用自己錄音、不用找音檔。</p>
+  <div class="row">
+    <div><label>聲調組</label>
+      <select id="p6-setSel">
+        <option value="ma">ma：媽 麻 馬 罵</option>
+        <option value="tang">tang：湯 糖 躺 燙</option>
+        <option value="yi">yi：衣 移 椅 意</option>
+        <option value="qing">qing：青 情 請 慶</option>
+        <option value="jia">jia：家 夾 假 價</option>
+        <option value="custom">自訂一組（四聲各一詞）</option>
+      </select></div>
+    <div><label>題數</label>
+      <select id="p6-nq"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div>
+  </div>
+  <div id="p6-customBox" style="display:none">
+    <label>自訂組名（拼音，如：fei）</label><input type="text" id="p6-cName" value="fei">
+    <label>四個詞，一行一個：字 拼音 例詞（例詞是真正播放的詞）</label>
+    <textarea id="p6-cWords" style="min-height:90px">飛 fēi 飛機
+肥 féi 肥皂
+匪 fěi 匪徒
+費 fèi 學費</textarea>
+    <p class="hint">格式：字 拼音 例詞，剛好四行、四個聲調。警告：若四個拼音相同（同聲調），語音聽起來同音，題目不成立，程式會提醒。</p>
+  </div>
+  <div class="row">
+    <div><label>播放速度</label>
+      <select id="p6-rate"><option value="0.7">慢速 0.7（初學）</option><option value="0.85" selected>0.85</option><option value="1">正常 1.0</option></select></div>
+    <div><label>　</label><span class="hint" id="p6-voiceHint">voiceHint</span></div>
+  </div>
+  <button id="p6-btnStart" type="button">開始聽辨測驗</button>
+  <button id="p6-btnShadow" type="button" class="ghost">慢速跟讀本組四聲</button>
+  <button id="p6-btnStop" type="button" class="warn">停止語音</button>
+  <button id="p6-btnPrint" type="button" class="ghost">產生聽寫工作單（列印）</button>
+  <div id="p6-genMsg" style="display:none"></div>
+</section>
+
+<section class="card noprint" id="p6-quizSec" style="display:none">
+  <h2>聽辨測驗</h2>
+  <p class="hint" id="p6-prog"></p>
+  <button id="p6-btnPlay" type="button">▶ 再播一次（聽例詞）</button>
+  <div id="p6-opts" style="margin:12px 0"></div>
+  <div id="p6-feed" class="hint"></div>
+  <p class="hint">聽不出來先聽「例詞」找聲調走向：1 聲平高、2 聲 rising、3 聲先降後升（單用常念半三聲）、4 聲短促下降。選完立刻看對錯，這是練習不是考試。</p>
+</section>
+
+<section id="p6-printSec" style="display:none">
+  <div class="sheet">
+    <h2 class="worksheet-title" id="p6-wsTitle">聲調聽寫工作單</h2>
+    <p class="hint">老師依序播放例詞（用上方測驗或跟讀播放），學生寫下聽到的字。每題例詞與答案只差聲調。</p>
+    <div id="p6-wsList"></div>
+  </div>
+  <div class="sheet teacher-only">
+    <h2>教師答案（不要印給學生）</h2>
+    <div id="p6-wsKey"></div>
+  </div>
+</section>
+</main>
+<footer>工具 6（自創 A）・聲調聽辨跟讀站｜語音：瀏覽器 speechSynthesis（zh-TW 優先，無中文語音時效果因裝置而異）</footer>
+
+
+</section>
+<section class="toolpage" id="page-p7" data-page="p7">
+<header class="top">
+  <div class="crumb"><a href="index.html">華語教學工具箱</a> ／ 進階決勝・自創 B</div>
+  <h1>漢字部件家族描紅習單產生器（自創 B）</h1>
+  <p>針對「認得出部件、寫不出字」的痛點：以共同部件為線索成組一次學六個字，含描紅田字格、圈部件、組詞連連看、聽寫＋教師鍵</p>
+</header>
+<nav class="sub noprint">
+  <a href="01-vocab-slides.html">1 生詞簡報</a><a href="02-grammar-slides.html">2 語法簡報</a><a href="03-vocab-visual.html">3 示意圖/影片</a><a href="04-level-compare.html">4 等級比對</a><a href="05-info-gap.html">5 資訊差</a><a href="06-tone-listening.html">6 聲調聽辨</a><a href="07-hanzi-family.html">7 漢字描紅</a><a href="08-anno-cards.html">8 注音圖卡</a>
+</nav>
+<main>
+
+<section class="card noprint">
+  <h2>痛點與做法</h2>
+  <p class="hint">孤立背字又慢又忘。用「共同部件」成組：看到氵就想到水、看到扌想到手，認字有線索、寫字有理由。本工具產生的每個字都先給部件＋例詞，再描紅、圈部件、組詞、聽寫，一張紙練完「認—描—用—聽」。</p>
+  <label>部件家族（內建範本，部件與例詞由程式寫死，老師可直接用）</label>
+  <select id="p7-fam">
+    <option value="water">氵 水旁：海 河 洗 游 湯 渴</option>
+    <option value="hand">扌 手旁：打 找 拿 排 掛 掃</option>
+    <option value="mouth">口：唱 喝 嗎 問 哪 叫</option>
+    <option value="woman">女：媽 姊 妹 姐 她 好</option>
+    <option value="sun">日：早 明 晚 昨 時 晴</option>
+    <option value="heart">心／忄：想 忙 快 懂 怕 情</option>
+    <option value="food">食旁：飯 餓 館 飲 飽 餐</option>
+    <option value="wood">木：桌 椅 樓 樹 樣 校</option>
+    <option value="shell">貝：貴 買 賣 費</option>
+    <option value="gate">門：開 關 間 門 們 問</option>
+    <option value="custom">自訂（老師填部件與字）</option>
+  </select>
+  <div id="p7-customBox" style="display:none">
+    <div class="row">
+      <div><label>共同部件</label><input type="text" id="p7-cComp" placeholder="例如：氵"></div>
+      <div><label>部件名稱（可空白）</label><input type="text" id="p7-cName" placeholder="水旁"></div>
+    </div>
+    <label>字與例詞，一行一個：字，例詞（例詞可空白）</label>
+    <textarea id="p7-cItems" style="min-height:100px">海，大海
+河，河流
+洗，洗手</textarea>
+    <p class="hint">自訂模式中，共同部件由老師填寫；本工具<b>不自動拆字、不提供筆順編造</b>。筆順請依課本或教育部字典教學。</p>
+  </div>
+  <label>描紅列數（每字：淡紅列＋空格列，田字格每列 6 格）</label>
+  <select id="p7-rows"><option value="1">各 1 列（快速版）</option><option value="2" selected>各 2 列</option><option value="3">各 3 列（低年級加強）</option></select>
+  <button id="p7-btnGen" type="button">產生描紅習單</button>
+  <button id="p7-btnPrint" type="button" class="ghost" disabled>列印習單（Ctrl+P）</button>
+  <div id="p7-genMsg" style="display:none"></div>
+</section>
+
+<section id="p7-outSec" style="display:none">
+  <div class="sheet" id="p7-sheet"></div>
+  <div class="sheet teacher-only">
+    <h2>教師鍵</h2>
+    <div id="p7-teacherKey"></div>
+  </div>
+</section>
+</main>
+<footer>工具 7（自創 B）・漢字部件家族描紅習單｜內建範本部件字為程式寫死資料；自訂模式不拆字、不推筆順</footer>
+
+
+</section>
+<section class="toolpage" id="page-p8" data-page="p8">
+<header class="top">
+  <div class="crumb"><a href="index.html">華語教學工具箱</a> ／ 進階決勝・自創 C</div>
+  <h1>生詞注音圖卡產生器（自創 C）</h1>
+  <p>做一個 ToneOZ「圖片注音編輯／字型注音編輯」風格、但不一樣的版本：大字＋拼音（上方）／注音（靠右直式）、點字改聲調、隱藏注音做測驗、透明底匯出 PNG；不一樣的是<b>免安裝、批次生詞一次全產生、接 TBCL 等級與工具 1 的詞表格式</b>。</p>
+</header>
+<nav class="sub noprint">
+  <a href="01-vocab-slides.html">1 生詞簡報</a><a href="02-grammar-slides.html">2 語法簡報</a><a href="03-vocab-visual.html">3 示意圖/影片</a><a href="04-level-compare.html">4 等級比對</a><a href="05-info-gap.html">5 資訊差</a><a href="06-tone-listening.html">6 聲調聽辨</a><a href="07-hanzi-family.html">7 漢字描紅</a><a href="08-anno-cards.html">8 注音圖卡</a>
+</nav>
+<main>
+
+
+<section class="card noprint">
+  <h2>1．輸入</h2>
+  <div class="modetabs">
+    <button type="button" id="p8-tabBatch" class="on">批次生詞圖卡（像工具 1 的詞表）</button>
+    <button type="button" id="p8-tabSingle" class="ghost">單句編輯（像 ToneOZ 逐句編輯）</button>
+  </div>
+
+  <div id="p8-batchBox">
+    <label>生詞清單 <span class="hint">一行一個，格式：詞，拼音，意思（與工具 1、3 相同格式；拼音請依字標聲調，如 nǐ hǎo）</span></label>
+    <textarea id="p8-batchText" style="min-height:120px">夜市，yè shì，night market
+攤位，tān wèi，stall
+便宜，pián yi，cheap
+好吃，hǎo chī，delicious
+排隊，pái duì，to queue
+老闆，lǎo bǎn，boss</textarea>
+    <button type="button" id="p8-btnGenBatch">產生批次圖卡</button>
+  </div>
+
+  <div id="p8-singleBox" style="display:none">
+    <label>句子（可含標點）</label>
+    <textarea id="p8-singleText" style="min-height:64px">你好嗎？我要買晚飯。</textarea>
+    <label>拼音行 <span class="hint">只填漢字對應的音節，用空格分隔；標點不用填。無聲調符號視為輕聲。音節數必須與漢字數一致，否則系統會警告，不會亂標。</span></label>
+    <input type="text" id="p8-singleAnno" value="nǐ hǎo ma wǒ yào mǎi wǎn fàn">
+    <button type="button" id="p8-btnGenSingle" style="margin-top:10px">產生單句圖卡</button>
+  </div>
+
+  <h3>2．注音編輯設定（對應 ToneOZ 的圖像／字型注音編輯，但全在網頁裡改）</h3>
+  <div class="row3">
+    <div>
+      <label>注音方式</label>
+      <select id="p8-annoMode">
+        <option value="py">拼音（字上方）</option>
+        <option value="zy">注音（字靠右直式）</option>
+        <option value="both" selected>雙標（拼音＋注音）</option>
+        <option value="none">不顯示注音（只看字）</option>
+      </select>
+    </div>
+    <div>
+      <label>字型</label>
+      <select id="p8-fontSel">
+        <option value="'Noto Serif TC','PMingLiU',serif">明朝體（教學字卡推薦）</option>
+        <option value="'Noto Sans TC','Microsoft JhengHei',sans-serif">黑體</option>
+        <option value="'DFKai-SB','KaiTi',serif">楷體</option>
+      </select>
+    </div>
+    <div>
+      <label>背景</label>
+      <select id="p8-bgSel">
+        <option value="white">白底</option>
+        <option value="alpha" selected>透明底（棋盤格預覽，匯出真透明 PNG）</option>
+        <option value="dark">深色簡報底</option>
+        <option value="board">黑板綠底</option>
+      </select>
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label>字大小：<span id="p8-sizeVal">96</span>px</label>
+      <input type="range" id="p8-sizeRange" min="44" max="150" step="4" value="96" style="width:100%">
+    </div>
+    <div>
+      <label>顯示內容</label>
+      <label class="inline"><input type="checkbox" id="p8-showGloss" checked> 英文意思</label>
+      <label class="inline"><input type="checkbox" id="p8-showLv" checked> TBCL 等級徽章（工具 4 同源資料）</label>
+    </div>
+  </div>
+  <div id="p8-genMsg" style="display:none"></div>
+  <p class="hint">誠實揭露（與 ToneOZ 的差異）：本工具<b>不自動識別／猜測讀音</b>，拼音由老師在詞表填入；它只負責「對齊、轉注音、改聲調、隱藏、匯出」。多音字與筆順請依課本／教育部字典，本頁不編造筆順動畫（筆順教學搭配工具 7）。</p>
+</section>
+
+<section class="card noprint" id="p8-editSec" style="display:none">
+  <h2>3．編輯（點任意漢字改聲調；也可整卡隱藏做測驗）</h2>
+  <div class="tonebar" id="p8-toneBar">
+    <span id="p8-selInfo" class="hint">尚未選字</span>
+    <button type="button" data-tone="1">1 聲</button>
+    <button type="button" data-tone="2">2 聲</button>
+    <button type="button" data-tone="3">3 聲</button>
+    <button type="button" data-tone="4">4 聲</button>
+    <button type="button" data-tone="5">輕聲</button>
+    <span class="hint">改完上方圖卡即更新，老師給的原拼音、系統轉出的注音會同步變。</span>
+  </div>
+  <button type="button" id="p8-btnHideAll" class="ghost">全部隱藏注音（測驗版）</button>
+  <button type="button" id="p8-btnShowAll" class="ghost">全部顯示注音</button>
+  <button type="button" id="p8-btnPrint" class="ghost">列印圖卡（Ctrl+P）</button>
+  <span class="hint">測驗版列印時注音是空白佔位（看不到答案），原頁面點「顯示」或重新產生即可恢復。</span>
+</section>
+
+<section id="p8-outSec" style="display:none">
+  <div id="p8-preview"></div>
+</section>
+
+<section class="card">
+  <h2>使用指南（本工具版，對照 ToneOZ 指南的三段）</h2>
+  <h3>一、圖像注音：一行一詞批次產生，不必逐句「組合詞組」</h3>
+  <p>1. 在「批次生詞圖卡」貼上工具 1 的詞表格式（詞，拼音，意思），按「產生批次圖卡」。拼音音節數與字數一致時，每字自動對齊一格注音；對不齊的詞會標紅警告並以整詞拼音顯示，請老師核對，不會亂標。</p>
+  <p>2. 在「單句編輯」則像 ToneOZ：在上方填句子、下方填拼音行（標點不填），按「產生單句圖卡」。</p>
+  <p>3. 注音方式選「注音（靠右直式）」看台灣教學慣用版式；選「雙標」拼音在上、注音在右同時出現；字型／字大小／背景在第 2 節直接調整，預覽即時更新。</p>
+  <h3>二、改聲調、隱藏拼音（測驗版）</h3>
+  <p>1. 改聲調：點預覽中任一漢字（外框標示選中），按上方聲調鈕 1／2／3／4／輕聲。原本只填了無調號或標錯的音節，在這裡逐字修正。</p>
+  <p>2. 隱藏拼音：按「全部隱藏注音（測驗版）」或每張卡的「隱藏注音」鈕，學生看字猜音；老師點「顯示」即恢復。列印測驗版時保持隱藏狀態即可。</p>
+  <p>3. 聽發音：每張卡有「聽發音」鈕，用瀏覽器中文語音念出該詞／句（效果依系統語音包，同工具 6）。</p>
+  <h3>三、匯出透明底圖片，貼進簡報或 Word</h3>
+  <p>1. 背景選「透明底」後，按該卡「下載 PNG」，得到真透明底圖片（不是棋盤格），可直接貼到 PowerPoint／Word／Canva 疊在任何底色上。</p>
+  <p>2. 想做字型注音版的 Word 文件時，把下載的 PNG 貼進 Word 即可；或直接在本頁列印圖卡。</p>
+  <h3>與澳聲通 ToneOZ 的差異總表</h3>
+  <table class="ref">
+    <tr><th>項目</th><th>ToneOZ（澳聲通）</th><th>本工具（自創 C）</th></tr>
+    <tr><td>取得方式</td><td>進澳聲通網站使用圖像注音編輯</td><td>免安裝、免帳號，雙擊本 HTML 離線可用</td>
+    <tr><td>輸入</td><td>逐句輸入，自動識別讀音，框選「組合詞組」</td><td>批次貼詞表一行一詞（接工具 1 格式）；拼音由老師填，系統負責對齊與轉注音，不猜讀音</td>
+    <tr><td>改聲調</td><td>選單中改變聲調 1234、改字換音</td><td>點字後按聲調鈕 1–4／輕聲，拼音與注音同步更新</td>
+    <tr><td>隱藏注音</td><td>可把要隱藏的詞拼音關閉</td><td>整批一鍵隱藏測驗版＋逐卡切換，列印空白不露答案</td>
+    <tr><td>去背匯出</td><td>匯出成透明背景生詞／句子</td><td>逐卡下載透明 PNG，貼簡報／Word 疊底</td>
+    <tr><td>筆順</td><td>可顯示筆順動畫／字卡</td><td>不提供筆順資料（依課本與教育部字典；描紅見工具 7）</td>
+    <tr><td>整合</td><td>獨立工具</td><td>同頁顯示 TBCL 等級徽章，詞表與工具 1／3 共用格式</td>
+  </table>
+</section>
+</main>
+<footer>工具 8（自創 C）・生詞注音圖卡產生器｜拼音由老師填入、注音由系統依拼音轉換（轉不出來時以拼音原文顯示並警告）；等級徽章來自本機 tbcl-data.js；建議用 Chrome／Edge 開啟</footer>
+
+
+
+</section>
+</main>
+<footer>華語教學工具箱（單檔版）｜TBCL 資料：國教院（經 LingoAct 轉檔）｜建議用 Chrome / Edge 開啟｜由工具箱八頁合併產生，功能與各分頁相同</footer>
+<script>
+// tbcl-data.js -- converted for browsers from LingoAct
+// source: LingoAct-1.0.17/supabase/functions/_shared/tbcl-levels.generated.ts
+// origin: National Academy for Educational Research TBCL tables (see scripts/build-tbcl-levels.mjs)
+// Generated by scripts/build-tbcl-levels.mjs — do not edit by hand.
+//
+// 臺灣華語文能力基準 (TBCL), published by 國家教育研究院 at
+// https://coct.naer.edu.tw/page.jsp?ID=4 — 漢字表, 三等七級詞語表 and 語法點表.
+// Re-run the script against freshly downloaded spreadsheets to update this.
+//
+// Levels are 1 to 7: 基礎 1-3, 進階 4-5, 精熟 6-7.
+
+// Space-separated so the module parses as three strings rather than as
+// seventeen thousand object keys; the sets are built once on first use.
+const CHARACTERS_BY_LEVEL = {
+  1: '一 七 三 上 下 不 中 久 九 也 事 二 五 些 亮 人 什 今 介 他 以 件 休 位 低 住 作 你 來 便 係 個 們 候 做 像 元 先 兒 兩 八 公 六 共 再 冒 冰 冷 出 分 別 到 前 功 動 包 十 千 午 半 去 又 友 口 句 只 叫 可 台 台／臺 右 吃 同 名 吧 告 呢 周 和 咖 哥 哪 唱 唸 問 啡 喜 喝 嗎 嘴 四 因 國 園 在 地 坐 塊 外 多 夠 大 天 太 女 奶 她 好 妳 妹 姊 姐 姓 媽 子 字 孩 學 它 安 定 宜 室 家 容 寫 對 小 少 就 山 工 左 己 巴 師 帶 常 年 幾 床 店 廳 弟 張 影 很 後 得 從 心 忙 快 念 怎 怕 思 息 您 想 意 愛 感 慢 懂 應 我 房 所 手 打 找 拜 拿 教 文 新 方 旁 日 早 明 易 星 昨 是 時 晚 書 最 會 月 有 朋 服 期 末 本 朵 杯 東 果 枝 校 桌 椅 樂 樓 樣 機 歌 歡 歲 每 比 氣 水 沒 法 湯 漂 灣 火 為 然 熱 爸 牛 王 玩 現 球 甚 甜 生 用 男 畫 病 痛 瘦 白 百 的 看 真 真／眞 眼 睛 睡 知 短 矮 碗 禮 程 空 穿 站 筆 等 筷 紅 紙 累 紹 給 美 老 考 耳 聽 肉 胖 能 腦 腳 自 臺 舊 舒 舞 花 英 茶 菜 萬 藥 號 蛋 衣 裏 裡 裡／裏 西 要 見 視 覺 計 訴 試 話 該 說 誰 課 請 謝 讀 豬 貴 買 走 起 跟 路 跳 身 車 輛 近 這 週 進 運 過 道 還 邊 那 都 酒 醫 錢 錯 鐘 長 門 開 間 關 附 雙 雞 難 雨 電 非 面 鞋 頭 題 風 飛 飯 飽 餐 餓 馬 體 高 魚 麵 麼 黑 點 鼻',
+  2: '世 乾 了 交 付 份 伯 但 信 借 停 健 備 光 內 全 其 典 冬 刀 利 剛 劃 力 加 助 努 化 北 匙 南 卡 原 參 叉 叔 司 各 向 吵 呀 味 哭 商 啊 啤 啦 喂 單 回 圖 址 堡 報 場 境 壞 士 夏 夜 奇 套 如 始 姨 完 客 宿 寄 局 屋 差 已 市 希 帽 幫 平 床／牀 庭 康 往 德 必 忘 怪 情 慣 成 或 戴 戶 才 把 拉 拍 掉 掛 接 換 搬 支 收 放 故 敢 斤 旅 春 景 更 替 望 木 李 板 林 條 梯 棒 楚 業 樹 次 正 步 母 毛 汁 池 決 汽 河 油 治 注 泳 洗 活 海 淇 淋 淨 清 渴 游 準 滿 漢 澡 炒 炸 烤 照 煩 燈 父 爺 片 牙 物 特 狗 玉 班 瓜 瓶 田 界 當 發 皮 盒 盤 直 相 石 碼 祝 票 秋 租 種 窗 笑 笨 第 算 箱 節 簡 籃 米 糕 糖 級 結 經 綠 網 緊 練 總 績 罐 羊 習 聊 聰 聲 肚 背 脫 腿 臉 臭 興 舍 色 苦 草 華 著／着 蕉 藍 蘋 處 行 街 表 袋 被 裙 褲 親 言 記 許 詞 認 語 講 識 護 變 讓 豆 貓 貨 賣 賽 超 越 足 跑 踏 踢 較 輕 轉 辛 辣 辦 迎 送 通 遠 部 郵 酸 重 野 金 銀 錶 鏡 闆 阿 院 陽 隻 雖 雞／鷄 離 雪 零 需 青 音 顏 願 餃 館 饅 香 騎 驗 髮 鳥 鹹 麵／麪 麻 黃',
+  3: '丁 且 丟 主 乘 乳 亂 京 代 何 例 保 俱 倍 假 偷 傘 傢 傳 傷 價 兄 克 入 具 切 初 刷 刻 務 區 危 厭 及 反 取 受 另 史 合 命 咳 品 哇 哈 員 喔 嗽 器 嚴 困 圓 土 圾 垃 城 夕 夢 夫 失 妻 姑 娘 婆 婚 存 季 孫 害 寒 寓 實 寸 封 尤 居 展 層 巧 巾 布 帥 底 府 度 座 廁 廚 建 弄 式 形 律 急 性 惜 戲 托 抓 折 拖 括 拼 捷 授 排 提 搭 摩 擇 擔 改 救 散 整 數 料 於 晴 暑 朵／朶 村 束 枕 架 染 查 根 案 梨 極 概 標 橘 櫃 此 歷 死 殺 民 求 汗 汙 污 沐 沙 泉 泡 洋 派 流 浴 消 涼 深 淺 減 溫 溼 演 漿 濕 烏 無 煙／烟 熟 燒 爬 猜 獅 珍 珠 理 環 由 留 畢 番 皂 目 眉 着 瞭 研 破 示 社 祖 神 究 立 答 管 簽 精 紀 約 終 統 線 義 者 而 聖 聞 肥 育 腐 膏 臥 舅 舉／擧 般 船 芒 茄 莓 萄 著 葡 蔥 虎 蚊 衛 裝 襪 覽 觀 解 訂 訊 討 誌 誕 談 論 證 議 象 貌 費 貼 資 趕 趣 軍 農 逛 速 連 遇 遊 遍 適 遲 選 鄉 鄰 醬 里 量 鎖 鐵 鑰 除 陪 陰 陸 隊 隨 險 雜 雲 響 須 領 顆 類 顧 颱 食 飲 餅 髒 鬆 鬧 鮮 鳳 鹽 麗 齒 龍',
+  4: '丈 丙 並 丸 之 乎 乒 乓 乖 乙 互 井 亞 亡 享 仁 仍 仔 仗 令 任 企 伸 似 佈 佳 使 供 俗 修 倒 值 值／値 偉 偏 偶 億 優 充 免 兔 兵 冊 制 刺 則 剩 剪 創 劇 勇 勝 勞 勢 勵 勸 匹 升 協 博 印 即 卷 卻 卻／却 厚 厲 古 吉 吐 吞 否 含 吳 吸 吹 呆 呼 咬 哎 哦 哲 唉 唐 善 喉 喊 喲 嗨 嗯 嘆 嘗 嘛 噢 噴 嚇 嚏 嚐 嚨 固 圍 團 均 型 域 基 堂 堅 堆 塑 塗 塞 填 增 壁 壓 壯 壺 央 奮 妝 姻 娃 娶 婦 媒 嫁 嫂 嬤 嬰 孔 孝 守 宗 官 宣 宮 宵 密 富 察 寧 寬 寶 將 專 尊 導 尖 尺 尾 岸 島 川 州 巷 帖 帳 幅 幕 幣 幸 幹 幼 庫 廟 廠 廣 引 弱 強 強／强 彈 彎 彩 待 復 微 忍 志 忽 怖 怨 恐 恢 恨 恭 悉 悲 悶 惡 惱 愉 態 慮 慶 憐 憶 懶 懷 戀 戚 戰 扇 扔 扣 扮 批 承 技 投 抬 抬／擡 抱 抽 拌 拒 拔 招 拳 持 指 按 挑 挖 捉 掃 採 推 握 搖 搶 摸 撞 操 據 擠 擡 擦 擺 攤 政 效 敏 敗 敬 敲 敵 斯 斷 族 旗 既 旦 昏 晨 普 晶 智 暖 暗 暫 曆 曉 曲 曾 未 材 格 桃 梳 棄 棋 棟 森 棵 植 椒 槍 模 橋 檔 檢 檬 檯 檸 權 欠 欣 款 歉 歐 止 武 段 毒 氛 永 江 污／汙 沖 況 洞 洲 浪 涕 淚 淡 渡 測 港 湖 源 溜 溝 滑 滾 漁 漫 漸 潑 潮 激 濃 濕／溼 濟 灘 炎 烈 煎 煙 煮 熊 熬 燙 營 爭 爾 牆 版 牌 牠 犯 狀 狂 狼 猴 獎 獨 率 玻 琴 璃 瓦 產 甲 申 略 異 疑 疼 瘋 盛 省 眠 眾 砍 硬 碟 碰 確 礎 祥 禁 禍 福 私 科 秒 移 稚 稱 積 穩 突 窮 竟 章 童 端 競 竹 策 範 篇 築 粉 粗 粽 糊 糟 系 純 素 紫 細 組 絕 絡 絲 編 縣 縮 織 繼 續 缺 罩 罪 置 罵 羣 群 群／羣 羽 翻 耐 聚 聯 職 肖 肯 胡 脖 脾 腰 膚 膠 膩 膽 臨 至 與 舉 舌 良 若 菸 落 葉 蒜 蓋 蔬 薦 薪 藏 藝 虧 蛇 蝦 血 術 衝 衫 補 裹 製 複 襯 規 角 觸 訓 訝 訪 設 診 評 詩 詳 誠 誤 調 諒 謎 警 譯 讚 豐 貝 負 財 販 貪 責 貿 賞 質 賺 購 贏 趁 趟 距 躲 躲／躱 躺 軟 載 輪 輸 迅 迷 追 退 逃 途 造 達 避 邀 郊 郎 配 醉 醋 醒 醜 釋 針 釣 鉛 銅 鋼 錄 鍊 鍋 鎮 閃 閒 閱 降 限 陣 陳 階 隔 際 雄 集 雷 震 露 靜 靠 頁 頂 項 順 預 頓 颳 養 餵 首 騙 驚 鬍 鬼 鴨 鹿 麥 鼓 鼠 齊 齡',
+  5: '串 乏 予 仇 仙 仰 仲 仿 伍 伙 估 伴 佔 佛 佩 侄 依 侵 侶 促 俊 倆 倉 倦 偵 傅 傍 傑 催 傲 傻 僅 僑 儀 儉 儒 儘 儲 允 兇 兼 冠 准 凍 几 凡 凶 凸 凹 刊 划 列 判 刪 刮 券 剔 副 割 劉 劍 劣 勉 勤 勿 匆 匠 匯 占 叛 叨 召 叭 叮 吋 后 吩 吻 吼 咐 咦 咱 哀 哩 哼 唆 唇 售 唯 啟 喇 喘 喪 喻 嗦 嘮 嘲 嘻 嘿 噁 噓 噪 囉 圈 坡 坦 坪 垮 埋 執 培 堵 塌 塔 墓 墨 墮 墾 壽 夥 夾 奏 奔 奪 妒 妙 妝／粧 妨 委 姪 姿 威 娛 婷 婿 媳 嫉 嫌 孕 孟 孤 宅 宇 宋 宙 宰 宴 寂 寞 審 寵 寺 射 尋 尚 尬 尷 尼 尿 屁 屆 屜 屬 岩 岳 峰／峯 峽 崇 巨 巫 帝 席 干 幻 幽 序 廂 廉 廊 廢 延 弊 弓 彙 彼 徐 徑 徒 循 徵 徹 忌 忠 怒 怡 恩 恰 悄 悅 悔 悟 悠 患 惰 愁 愈 愚 慌 慎 慎／愼 慕 慘 慧 慰 慾 憂 憑 憤 憾 懲 懼 戒 截 扁 扎 扶 抄 抖 抗 披 抵 抹 押 拆 拋 拚 拾 挨 挫 振 挺 捐 捕 捨 捲 掌 掙 探 控 掩 揉 描 插 揚 揮 援 損 搜 搞 摔 摘 撈 撐 撥 播 撿 擁 擊 擋 擎 擴 擾 攔 攜 攝 攪 攻 斑 斜 斥 斧 施 旋 旱 昂 昌 昔 映 晃 晒 晒／曬 暈 暴 曬 朗 朝 朱 杜 松 析 某 柔 柱 柳 柴 核 桶 梅 棉 棍 楊 楣 榜 榮 構 樸 橫 櫥 櫻 欲 欺 歎 歧 歸 殊 殖 殘 毫 毯 氏 沈 沉 沾 沿 泛 波 泣 泥 泰 浩 浮 液 混 淹 添 溪 滅 滋 滴 滷 漠 漲 潔 潛 潤 澈 瀑 灰 灸 災 炭 炮 焦 燃 燕 燭 爆 爐 爛 爪 爽 牢 牧 牽 犬 狐 狸 猛 猶 獲 獵 獸 獻 玫 玲 珊 瑰 甘 疲 疾 症 痕 痠 療 癌 癢 癮 登 皆 皇 皺 盃 盆 益 盜 盟 盡 監 盯 盲 盼 盾 睜 督 瞌 瞎 瞧 瞪 矛 矩 碌 碎 碩 磨 礙 礦 祕 祭 禱 秀 秘 秩 稅 稍 稻 穫 穴 窄 窩 符 筋 筒 箭 篷 簿 籍 籠 籤 粒 粥 糧 糾 納 紛 綁 綜 維 綿 緒 緣 緩 縫 縱 繁 繞 繩 繪 繫 罕 罰 署 罷 羅 羞 羡 羨 翁 翅 耍 耽 肅 肌 肝 股 肢 肩 肺 胃 胎 胞 胸 脅 脆 脈 脣 腎 腕 腫 腸 腹 膀 膝 臂 臟 致 舟 航 艘 艱 芝 芬 芳 芽 苗 荷 莉 莊 莫 菇 菌 葷 蒐 蒸 蒼 蓮 薄 薑 薩 薯 藉 蘭 虐 虛 蛙 蜂 蜜 蝴 蝶 融 螞 螢 蟲 蟻 蠟 衡 袖 裁 裂 裔 裕 覆 託 註 詐 詢 誇 誓 誼 諧 諷 諾 謀 謂 謊 謙 謹 譬 谷 豪 豫 豹 貢 貧 貸 賀 賊 賓 賠 賦 賭 賴 贈 贊 赤 趙 趴 跌 跡 跤 跨 跪 踐 踩 蹈 蹟 蹤 蹲 躍 軌 輔 輩 輯 辨 辭 返 迫 述 透 逐 逢 逮 逼 違 遙 遞 遣 遭 遵 遷 遺 邏 鄭 酗 酥 酷 采 鈔 鈴 銳 銷 鋒 錦 鍛 鍵 鎊 鑽 閉 閣 閩 闖 阱 防 阻 陌 陶 陷 隆 障 隱 雀 雅 雕 霧 靈 革 靴 鞭 頰 頻 額 顯 飄 飆 飢 飼 飾 餘 饑 駁 駕 駛 驕 驟 驢 骨 鬥 鬱 魅 魔 鵝 鷹 黏 默 黨 齣',
+  6: '丐 丑 丘 丫 丹 乃 乞 于 亦 伏 伐 伺 佐 佑 佣 併 侈 侍 侮 侯 侷 俏 俐 俘 俠 倔 倖 倘 倚 倡 倫 側 偽 傭 債 傾 僕 僚 僥 僱 僵 僻 儕 償 兆 兮 冗 冤 冥 凌 凝 凰 凱 凳 函 刃 刑 削 剝 劈 劑 劫 劾 勁 勃 勒 募 勻 勾 匪 匱 匿 卑 卓 卦 卵 叢 吊 吏 君 吝 吟 吶 吾 呂 呃 呈 呵 呻 咀 咆 咒 咕 咪 哄 哨 哮 啃 啞 啟／啓 啥 啼 喃 喚 嗅 嗇 嗓 嗜 嘀 嘔 嘯 嘶 噸 嚀 嚮 嚷 嚼 囑 囚 坊 坑 垂 埔 堤 堪 塘 塵 墅 墊 墟 墳 壇 壟 壤 奈 奉 契 奠 奢 奧 奴 奸 妄 妓 妖 妥 妮 婪 嫩 嬌 嬸 宏 宛 寡 寢 屈 屍 屎 屑 屠 屢 履 峙 峰 崖 崗 崛 崩 嶄 嶼 巔 巡 巢 帆 帕 幟 庸 廈 廓 廷 弛 彌 彥 彰 彷 役 彿 征 徊 徘 徨 徬 忱 怠 怯 恆 恍 恕 恥 恿 悍 悴 惋 惑 惕 惚 惟 惠 惶 惹 愣 愧 慈 慚 慨 慫 慷 憊 憋 憎 憔 憫 憲 懇 懈 懊 懦 懸 懺 戳 扛 扭 扯 抉 抑 抨 拇 拎 拐 拓 拘 拙 拭 拯 挪 挽 捆 捍 捏 捧 捶 掀 掏 掘 掠 措 揀 揍 揭 搏 搐 搓 搗 摟 摧 摯 撒 撓 撕 撤 撫 撰 撲 撼 擂 擅 擬 擱 擲 攀 敘 敞 敷 斗 斬 旨 旬 旺 昆 昇 昧 昭 晉 晝 晤 晰 暇 暢 暨 曖 曝 曰 曹 朦 朧 朽 杆 杖 枉 枚 枯 柄 柏 柚 柵 株 栽 框 桿 梁 械 棕 棘 棺 椎 楓 楷 樁 樑 檻 欄 欸 欽 歇 歪 歹 殆 殼 殿 毀 毅 毆 氓 氧 氾 汰 汲 沛 沫 沮 沸 泄 泌 洛 津 洩 洪 洶 洽 浸 涉 涯 涵 淆 淑 淒 淘 淪 淵 渦 渺 渾 湊 湧 溢 溯 溶 溺 滔 滯 滲 漆 漏 漩 潢 潭 潰 澄 澆 澤 濁 濤 濫 濾 瀉 瀏 瀕 瀟 瀰 灌 灑 炫 烊 烹 烽 焉 焚 焰 煌 煞 煤 熄 燉 燥 燦 爍 爵 爹 牲 犧 狠 狡 狹 狽 猾 獄 琢 瑕 瑞 瑣 瓷 甥 甦 甩 畏 畜 畸 疇 疊 疏 疤 疫 疵 痊 痘 痣 痴 痴／癡 痺 瘓 瘟 瘡 癒 癡 癥 癱 盧 盪 眨 眶 眺 睏 睞 睦 睹 瞄 瞇 瞞 瞥 瞬 矚 砂 砰 砲 砸 硯 碑 碧 碳 磅 磚 祀 祈 禦 禪 禿 秦 稀 稽 稿 穀 穎 窒 竅 竊 竿 笆 笛 箇 篆 篩 簾 籌 籬 籲 粵 粹 糗 糙 糞 紊 紋 紓 紡 索 紮 紳 絞 綱 綴 綻 綽 締 緻 縛 繃 繳 纂 纏 纖 缸 罹 翌 翔 翠 翹 翼 耀 耕 耗 耘 聆 聘 聳 聾 肘 肪 脂 脊 脣／唇 脹 腔 腥 膛 膨 臘 臣 舔 舖 艙 芹 苛 茁 茂 范 茫 荒 菁 菠 菩 萎 萱 董 葬 蒂 蒙 蓄 蓓 蓬 蔓 蔔 蔣 蔭 蕩 蕭 蘇 蘿 虔 虜 蚵 蛀 蜀 蜒 蜿 蟬 蠅 蠢 蠻 衍 衰 衷 袍 袱 裳 裸 褒 褪 襟 襲 覓 訕 訟 訣 詛 詫 詭 詮 誘 誡 誦 誨 諜 諮 諱 諸 諺 謠 謬 譏 譜 譴 譽 豈 豎 豔／艷 貫 貶 賂 賃 賄 賜 賢 賤 賬 贖 赫 赴 趨 踴 蹄 蹋 蹤／踪 躁 躬 軀 軸 輝 輾 輿 轄 轎 轟 辜 辮 辯 辰 辱 迄 迴 逆 逍 逗 逝 逾 遂 遛 遮 遼 邁 邦 邪 郁 郭 鄙 酬 酵 醃 醇 醞 釀 釁 釘 鈍 鈕 鉢／缽 銘 銜 鋪 鑑 閡 閥 闊 闡 闢 陋 陡 陵 隘 隙 隧 隸 雁 雇 雌 雛 霉 霜 霸 鞏 鞠 韌 韓 韻 頌 頑 頒 頗 頸 顛 顫 飢／饑 飩 飪 餒 餛 餡 饋 饒 馨 馭 馳 駐 駝 騰 騷 驅 骯 骼 髓 髦 鬚 魁 魂 魄 魯 魷 鳩 鳴 鴉 鴿 鵲 黎 黝 黯 龐 龜',
+  7: '乍 云 亢 亨 亭 仆 仕 伊 伎 伶 佇 余 佯 侃 俄 俑 俯 俸 倪 偌 偎 偕 傀 傭／佣 僧 儡 儼 兀 兌 兜 兢 冕 冶 凋 凜 刁 刨 剃 剌 剎 剖 剷 剿 劊 勘 勳 勺 卉 卒 卜 卯 卸 厄 叩 吆 吭 吮 咄 咋 咎 咧 咫 咽 哆 哉 哺 哽 唬 唾 啄 啕 啜 啻 喋 喧 喬 嗆 嗑 嗚 嗣 嗤 嘈 嘉 嘍 嘖 嘟 嘩 噗 噥 噩 噬 嚎 嚥 囂 囊 囔 囤 囪 圭 坎 坤 坷 垢 埃 塾 墜 壘 壩 壹 夭 夷 奄 奕 奚 妃 妾 姆 姦 娓 娟 婉 媚 媲 嫻 嬉 孀 孜 孰 孽 宕 宦 寐 寥 寨 尉 屏 屹 岌 岔 峨 峭 峻 崎 嵌 嶇 嶺 巍 巒 幢 庇 庶 廝 弗 弘 弦 弧 弭 彆 彬 徙 御 忐 忑 忖 忡 忪 忿 怔 恙 恣 恤 恫 悖 悚 悵 悸 悼 悽 惆 惘 惦 惺 愕 愜 慄 慵 憚 憧 憩 憬 懟 懣 懾 戮 戾 扈 扒 扳 扼 抒 拂 拄 拈 拗 拮 拱 拴 拷 挾 捅 捌 捩 捫 据 捺 掬 揄 揣 揪 揶 搔 搥 搪 摒 摺 摻 撇 撩 撮 撻 擄 擒 擢 擰 擻 攏 攙 攣 攫 攬 攸 敝 敦 斂 斃 斐 斟 旭 晌 晦 晾 暄 暮 暱 曇 曙 曠 曦 曳 朕 杏 枷 柒 柢 栗 栩 桂 桎 桑 梆 梏 梢 梧 梭 棗 棚 棲 榔 榨 榷 榻 槓 槳 槽 樞 橙 橡 橢 檳 櫫 殃 殲 殷 毋 汝 汪 沃 沌 沼 泊 浹 涎 涮 涸 淖 淤 淫 渙 渝 渠 渣 渥 渲 湃 湍 湛 溉 滄 滌 漓 漣 漪 潦 潺 澀 澎 澱 澳 濘 濛 濱 濺 瀆 瀚 瀾 灶 灼 炕 炙 烘 烙 煉 煥 熾 燴 燼 牡 牴 犀 犁 犒 狩 猖 猙 猿 獗 獰 獷 玄 玖 琳 瑚 瑩 瑯 璀 璧 璨 瓏 瓢 瓣 甄 甫 甭 甸 畔 畝 疆 疙 疚 疹 痔 痙 痰 瘁 瘠 瘤 瘧 瘩 癇 癖 癲 皙 皿 盅 盈 盎 盔 盞 眈 眩 眷 睫 睬 睽 睿 瞅 瞟 瞠 瞰 瞳 瞻 矇 矗 矜 矢 矣 矯 砌 砥 磁 磋 磐 磕 礁 礪 祂 祇 祉 祟 祿 禽 秉 秤 稜 稟 稠 稷 稼 穆 穢 窖 窘 窟 窠 窺 窿 竄 竭 筍 筵 箏 篤 篳 簇 簍 簣 簧 簷 簸 粟 糯 紉 紐 紗 絆 絢 絨 絮 綑 綢 綵 緘 緝 緞 緬 縈 縝 縷 繆 繚 繡 繭 繹 繽 纜 羈 羔 羹 翩 翱 耶 耿 肆 肓 胳 脯 腆 腑 腮 膊 膜 膺 膾 膿 臀 臆 臬 臻 臼 舀 舖／鋪 舵 艇 艦 艷 艾 芋 芥 芭 苔 苟 茅 茉 茲 荊 荔 荼 莖 莞 莽 菊 菲 萃 萌 萍 葛 葫 蒞 蔑 蔗 蔚 蔽 蕪 蕾 薦／荐 薰 藤 藩 藹 藻 蘆 蘊 蘸 虞 虹 蚓 蚤 蚯 蛛 蛻 蜘 蜷 蝕 蝸 螂 螃 蟑 蟹 蠕 蠱 蠶 衙 袒 裊 褸 褻 襤 覦 覬 覷 訐 詆 詔 詣 詼 誅 誣 誹 諂 諄 諉 諛 諦 諭 諳 謐 謗 謾 譁 譎 譚 豁 豌 豔 豚 豢 貞 貯 貳 贅 贓 赦 趾 跋 跚 跛 跺 踉 踞 踮 踱 踵 踹 蹂 蹊 蹌 蹙 蹣 蹦 蹬 蹶 蹺 躇 躊 躋 躡 躪 軋 軒 軼 輒 輟 輻 轅 轍 迂 迢 迥 迪 迭 逅 逕 逞 逸 遏 遐 遑 遜 遢 遨 遴 遽 邂 邃 邋 邸 酌 醺 釐 鈞 鈣 鉅 鉤 銬 鋁 鋌 鋤 鋸 錘 錫 錮 鍍 鍥 鍾 鏗 鏘 鏟 鑄 鑑／鑒 鑣 鑲 鑼 鑿 陛 陲 隅 隋 雍 霄 霆 霍 霎 霞 霹 霾 靂 靡 靦 頃 頹 顱 颶 餌 餚 餬 饗 饞 馴 駙 駭 駿 騁 驀 骸 魏 魘 鮪 鮭 鯉 鯨 鱗 鱷 鴛 鴦 鴻 鵡 鶯 鶴 鸚 鹼 麓 麾 黜 鼎 鼾 齋',
+}
+
+const WORDS_BY_LEVEL = {
+  1: '一 一些 一共 一定 一月 一樣 一起 一點 一點兒 一點點 七 三 上 上午 上課 下 下午 下課 下雨 不 不錯 中1 中午 中文 久 九 也 事 二 五 人 什麼 今天 今年 介紹 他 他們 以前 以後 件 休息 位 低 住 你 你們 來 便宜 個 們 做 像 元 先 先生 兒子 兩 八 公園 公車 六 共 再 再見 冰 冷 出 分 分鐘 別 到 前 前天 前年 前面 功課 包子 十 千 午飯 午餐 半 去 去年 又 句子 只 叫 可以 可是 可能 台灣 台灣人 右 右邊 吃 吃飯 同學 名字 吧 告訴1 呢 周末 和1 咖啡 哥 哥哥 哪1 哪兒 哪裏 哪裡 唱 唱歌 唸 問 問題 喜歡 喝 嗎 嘴 嘴巴 四 因為 國 國家 在 地方 坐 塊 外 外國 外頭 多 多久 多少 夠 大 大學 大家 天 天氣 太 太太 女 女兒 她 好1 妳 妹 妹妹 姊 姊姊 姐 姐姐 姓 姓名 媽 媽媽 字 孩子 學 學校 學生 它 家 家人 容易 寫 對 對不起 小 小吃 小姐 小孩 小孩子 小時 少 就 山 工作 左 帶 常 常常 年 幾 床 店 弟 弟弟 張 很 後 後天 後年 得1 得2 從 忙 快 快樂 念 怎麼 怎麼樣 怕 您 想 意思 愛 感冒 慢 懂 應1 應該 我 我們 房子 房間 所以 手 手機 打 找 拿 教1 教室 新 方便 旁 旁邊 日 早 早上 早安 早飯 早餐 明天 明年 星期 星期一 星期天 星期日 昨天 是 時候 時間 晚 晚上 晚安 晚飯 晚餐 書 最 會 月 有 有一點 有時 有時候 有點 有點兒 朋友 本 杯 杯子 東西 枝 桌 桌子 椅 椅子 樓 歌 歲 每 比 水 水果 沒 沒有 沒關係 湯 漂亮 火車 為什麼 然後 熱 爸 爸爸 牛 牛奶 玩 現在 球 甚麼 甜 生日 生病 用 男 畫 病 痛 瘦 白 百 的 看1 看到 看病 看見 真 真的 眼睛 睡覺 知道 短 矮 碗 禮拜天 空氣 穿 站 筆 等 筷 筷子 紅 紙 累1 給 美 老 老師 考試 耳朵 聽 聽見 肉 胖 能 腳 自己 臺灣 臺灣人 舊 舒服 花1 英文 茶 菜 萬 藥 號1 蛋 衣 衣服 裏 裏面 裡 裡面 要 見 覺得 計程車 話 說 說話 誰 課 請 請問 謝謝 讀 豬 貴 買 走 走路 起來 起床 跟 路 跳 跳舞 身體 車 車子 輛 這 這兒 這裏 這裡 週末 進 運動 過 還1 還是 邊 那 那兒 那裏 那裡 都 酒 醫師 醫生 錢 錯 鐘頭 長1 門 門口 開 開車 附近 雙 雞 難1 雨 電影 電腦 電視 電話 非常 鞋 鞋子 頭 風 飛機 飯 飽 餐廳 餓 馬上 高 魚 麵 麵包 黑 點 鼻 鼻子',
+  2: '一下 一下子 一半 一塊 一塊兒 一會 一會兒 一直 三明治 上學 上班 上網 下班 下雪 不好意思 不客氣 不見了 不過 世界 中間 乾淨 事情 交 付 以為 份 伯 伯伯 但 但是 作業 便利商店 信 信用卡 借 健康 全 全部 公共汽車 公司 其他 其它 冬 冬天 冰塊 冰淇淋 冰箱 冷氣 刀 刀子 別人 別的 剛 剛剛 加 加油 努力 包 北 北部 匙 十字路口 南 參加 叉 叉子 叔 叔叔 句 可愛 可樂 台 司機 各 名 向 呀 味 味道 哪2 哭 唸書 商店 啊 啤酒 啦 喂 回 回到 圖 圖書館 地1 地2 地圖 地址 報紙 場 壞 夏 夏天 外套 夜市 大人 大樓 大衣 大門 奇怪 女生 奶奶 奶茶 好像 如果 字典 學習 客人 客廳 客氣 室友 家庭 宿舍 寄 對面 小學 小心 小時候 小朋友 屋 屋子 差不多 已經 巴士 市 市場 希望 帽 帽子 幫 幫助 幫忙 平常 年級 年輕 往 後來 從前 德文 心 忘 念書 怎麼辦 想法 慢跑 成績 或是 戴 房東 房租 所 所有 手表 手錶 才 打算 找到 把 拉 掉 掛 接 搬 搬家 支 放 故事 敢 文化 新年 方法 旅行 旅館 日文 日語 春 春天 更1 書包 書店 書房 替 最後 最近 有名 有意思 有用 有的 有空 有錢 本來 本子 東 果汁 條 棒 棒球 樓上 樓下 樓梯 樣子 樹 機場 機會 次 歡迎 比方 比方說 比賽 比較 決定 汽水 汽車 河 法文 注意 洗 洗手間 洗澡 活動 海 清楚 渴 游 游泳 游泳池 湯匙 準備 漢堡 火 火腿 炒 炸1 烤 照片 照相 熱狗 燈 爺爺 片 特別 狗 班 瓶 瓶子 甜點 生氣 用功 男生 當1 當然 病人 發現 白天 百貨公司 皮包 盒 盒子 盤 盤子 相信 相片 眼鏡 祝 票 禮拜 秋 秋天 租 種1 空1 窗 窗子 窗戶 笑 笨 第一 算 簡單 籃球 糖 紅茶 經過 經驗 綠 網球 網站 網路 緊張 練習 總 總是 罐 罐子 習慣 老人 老板 老闆 考 聊 聊天 聰明 聲1 聲2 聲音 聽到 聽說 肚 肚子 背包 能力 脫 腳踏車 臉 臭 臺 色 苦 英語 茶館 草 菜單 藍 蘋果 號碼 蛋糕 行1 行2 街 表1 袋 袋子 被 裙 裙子 褲 褲子 西 西瓜 要是 見面 計劃 計畫 記得 試 認為 認識 語 語言 課本 講 護士 變 讓 貓 賣 超商 超市 超級市場 足球 跑 跑步 路口 踢 車站 較 輕 轉1 辛苦 辣 辦公室 辦法 近 送 這麼 週一 週日 進步 過年 道1 遠 還2 那麼 部 部份 部分 郵局 郵票 酸 醫院 重1 重要 野餐 銀行 錢包 錶 長2 門票 開始 開學 間1 關 阿姨 隻 雖 雖然 離 離開 難過 雪 零 電 電梯 需 需要 青菜 音樂 頭髮 顏色 願意 風景 飛 飯店 飯廳 餃 餃子 餐 饅頭 香 香蕉 馬 馬路 騎 高中 高興 髮 鳥 鹹 麻煩 黃 點心',
+  3: '一切 一般 上床 上衣 不但 不停 不只 不同 不得了 不必 不用 不管 且 丟 中學 中式 中心 主人 乘 也許 乾1 亂 了解 交通 以上 以下 伯母 伯父 位子 低頭 住址 作文 作法 例 例如 例子 便當 保護 信封 信箱 倍 假1 假日 做到 做法 做生意 停 停車場 偷 傘 傢俱 傳 傳統 兄弟 光 入口 內 公路 其中 其實 出口 出國 出生 出門 利用 到處 刷 刷卡 剛好 剛才 加上 加班 動 包括 半夜 危險 原來 原因 參觀 口 口袋 另 另外 只好 只要 叫做 可怕 可惜 台語 合作 合適 同意 同時 同樣 同班 吵 咳 咳嗽 哇 商人 嚴重 回信 回答 困難 國小 圓 地鐵 地點 垃圾 城 城市 報告 壞處 外公 外婆 外祖母 外祖父 多麼 夜 夜晚 夢 大學生 大概 大陸 太陽 套 套餐 好處 姑 姑姑 姑媽 子 存 季 季節 孫女 孫子 學期 學生證 安全 完 完全 客滿 害怕 家具 寒假 封 小費 尤其 居留證 層 工人 左右 巧克力 差1 已 市區 帥 帶來 年紀 底 底下 店員 度 座 座位 廁所 廚房 廳 建議 弄1 影響 得到 從來 心情 必須 忘記 急 情形 意見 感覺 成功 或 或者 房 房屋 手套 打工 打折 抓 拍 拍照 拖鞋 拼音 捷運 排隊 接着 接著 提 換 搭 摩托車 擔心 收 改 放假 放心 教授 教書 教育 散步 整 數 文法 新聞 新鮮 方 方向 方面 日子 日用品 日記 早點 星星 春假 春季 春節 時 時差 時鐘 晴天 暑假 書架 書桌 書法 最好 月亮 月台 有趣 服務 木瓜 朵 東方 枕頭 查 校園 極 標準 樣 橘子 機車 櫃 櫃子 正 正好 正常 正式 步 歷史 死 母親 母語 毛 毛巾 毛衣 汁 汗 汙染 污染 沐浴乳 沒想到 沙拉 沙發 油 法律 泡 泡麵 洋蔥 洗衣機 洗髮精 派對 流 流汗 流行 浴室 海鮮 消息 涼 涼快 深 淺 減 溫泉 溼 滿 漢字 濕 烏龍茶 無聊 照顧 煩 熟 熱鬧 爬 爬山 父母 父親 牙刷 牙膏 牛排 班次 現代 環保 環境 生意 生活 生活費 留 留下 畢業 番茄 畫家 當中 當時 發燒 發生 皮鞋 目的 直接 相當 看法 看起來 眼 睡衣 瞭解 知識 研究 破 社會 禮物 禮貌 程度 空2 立刻 等到 等等 答 答案 箱 箱子 節日 簡訊 簽證 籃 籃子 米 精神 糖果 約 約會 結婚 結束 結果 經常 美麗 老太太 老板娘 老闆娘 而且 耳機 聖誕老人 聞 肥皂 背1 背2 能夠 腿 臉色 臥室 臥房 自然 自由 自行車 臺語 興趣 舞 船 芒果 花2 草莓 華人 華語 葡萄 藥局 藥房 蚊子 行李 衛生紙 衣架 裝 襪子 要求 訂 訂位 討論 許多 詞 認真 談 請客 讀書 豆 豆子 豆漿 豆腐 資料 起 越 趕快 身邊 身高 輕鬆 辦 這樣 逛 逛街 速度 速食 連 週 遊戲 遍 適合 遲到 選 選擇 還好 那樣 郵件 鄉下 鄰居 醬 金色 鎖 鐘1 鐘2 鑰匙 長大 開心 開會 開玩笑 關係 關心 院 院子 除 除了 除夕 陪 陰天 雜誌 雨傘 雨衣 零用錢 零錢 電影院 須 頭痛 顆 題 題目 類 颱風 食物 飲料 餅 餅乾 餐桌 香味 髒 高級 鬧鐘 鳳梨 鹽 黑板 鼻水',
+  4: '一再 一同 一向 一天到晚 一帶 一方面 一旁 一時 一生 一般來說 一邊 一陣子 丈夫 三角形 上班族 上街 下棋 不免 不如 不安 不幸 不得不 不斷 不當 不行 不見得 不論 不足 世紀 並 並且 中2 中年 中文系 主任 主動 主意 主管 主要 主角 主題 之中 之前 之後 之間 乒乓球 乖 乘客 了不起 事實 事業 互動 互相 亞洲 交換 交流 享受 亮 人們 人口 人家1 人才 人數 人民 人生 人行道 人類 今後 今日 仍 仍然 仔細 付出 代 代名詞 代表 以來 任何 任務 企業 休閒 伸 位置 住戶 住院 作夢 作家 作者 使用 來不及 來回 來得及 來源 來自 例外 便利 保持 保證 信件 信任 信心 修 修理 個人 個子 個性 倒1 倒2 倒是 值得 假2 假如 假期 假裝 偉大 做出 做夢 停止 偶爾 偶而 傳來 傳真 傳說 傷 傷害 傷心 價值 價格 價錢 優點 元宵 元旦 兄 充滿 充電 光線 免費 兒童 兔 兔子 入 入境 內容 內心 內衣 內褲 全家 全球 全身 公共 公分 公寓 公尺 公平 公斤 公里 公開 共同 具體 典型 典禮 再三 冰涼 冷門 出版 出現 出產 出發 出租 出院 分享 分別 分手 分數 分開 切 初 初一 初中 到底 到期 到達 制度 刺激 前進 剩 剩下 剪 剪刀 創意 創新 創造 力氣 功夫 功能 加入 加強 加熱 勇敢 勇氣 動作 動物園 動詞 勝利 勸 包含 包裹 化妝 匹1 區 區域 十分 千萬 升級 半天 協助 博士 博物館 卡車 卡通 印象 危機 即使 卻 厚 原則 原味 原本 原諒 厲害 參考 及格 反 反對 反應 反正 叔父 取 受 受不了 受傷 受到 受得了 受騙 口味 口水 口罩 口音 古代 只是 叫醒 可 可憐 可笑 可靠 台幣 各式各樣 各自 合理 合約 吉他 同事 同情 名叫 名片 名牌 名稱 名詞 吐1 吐2 否則 吵架 吸 吸引 吸收 吸菸 吹 周圍 周年 呼吸 命令 命運 和平 咬 品牌 品質 哈 哈欠 哎呀 哎喲 員工 哦 哲學 唉 商量 問好 問號 喉 喉嚨 喊 喔 喜事 喜帖 喜愛 喜酒 喝醉 單純 嗨 嗯 嘗試 噢 嚇 嚇一跳 嚴 嚴格 四周 四處 回想 回收 回頭 因此 因素 固定 國中 國內 國外 國語 國際 圓形 圖書 圖畫 團 團隊 團體 土 土地 在乎 地下室 地位 地區 地攤 地板 地球 地理 地震 基礎 堆 報名 塑膠 塞車 填 增 增加 壓 壓力 外表 外語 多半 多數 夢想 大名 大小 大廳 大方 大洋洲 大約 大自然 大量 天生 天空 太極拳 夫妻 夫婦 失戀 失敗 失望 女士 女子 女性 奶油 好2 好動 好奇 好學 好運 如今 妻 妻子 姨媽 娃娃 婆婆 婚姻 婚禮 婦女 媒體 嫁 嫂嫂 嬰兒 子女 字幕 存檔 學位 學問 學會 學者 學費 學院 安排 安靜 完成 完整 完美 宗教 官員 客戶 客運 宣佈 宣布 室內 室外 害 宵夜 家事 家教 家鄉 家長 家電 密碼 實現 實用 實際 寧可 寧願 寫作 寬 寶 將來 將近 專家 專心 專業 專門 對待 對手 對方 對話 對象 導演 小偷 小提琴 小氣 小說 小販 少女 少年 少數 尖 就算 尺 居民 居然 屋頂 展覽 岸 島 工具 工廠 工程師 差一點 差別 差異 差點 巷 巷口 巷子 布 帥哥 帳單 帳號 常見 常識 幅 平 平均 平安 平日 平時 平板電腦 平等 平靜 年代 年糕 年齡 幸好 幸福 幸虧 幸運 幼兒園 幼稚園 幾乎 度假 度過 廣告 建築 弄錯 引起 弟妹 弱 張開 強1 強大 彈 形容 形容詞 形狀 影 影像 影印 影子 影片 往往 待會 待會兒 律師 後果 從事 從小 從此 微笑 必要 必需 忍 快速 忽 忽然 忽略 思考 急忙 急診 性別 性格 怪 怪不得 恐怕 恐怖 恢復 恨 恭喜 悶熱 情況 想像 想像力 想念 想起 愉快 意外 愛好 愛心 愛情 感到 感動 感情 感謝 態度 慢用 慶祝 懂得 應當 懶 懶得 懷疑 戀愛 成 成人 成就 成年 成果 成熟 成立 成長 或許 戰爭 戶外 手指 手指頭 手術 打包 打噴嚏 打字 打扮 打招呼 打掃 打架 打聽 扔 扣子 扮演 批評 找錢 承認 技巧 技術 投 投資 折扣 抬 抱 抱怨 抱歉 抽煙 抽菸 拉肚子 拉鍊 拍手 拒絕 招手 拜年 拜拜 拜訪 拿出 拿手 持續 指 指導 指頭 按 按照 挑1 挑戰 挖 掃 掃地 掃把 排 排球 掛號 採 採用 接下來 接受 接觸 接近 推 推動 推薦 提供 提到 提醒 提高 握 握手 搖 搶 摸 操場 據 據說 擠 擡 擦 擺 攤位 攤子 攤販 支持 收入 收費 收集 改善 改天 改變 放下 放學 放棄 放鬆 政府 政治 政策 故意 故鄉 效果 效率 救 救護車 教2 教堂 教學 教師 敲 整天 整理 整體 數字 數學 數量 文 文件 文具 文字 文學 文章 斤 新台幣 新娘 新臺幣 新郎 方式 方形 於是 旅遊 旗子 既然 日出 日圓 日常 日期 早晨 明星 明白 春聯 時代 時常 時期 普通 普遍 景色 暖和 暖氣 暗 暫時 曉得 曾 曾經 最初 會話 會議 月光 月餅 有關 服裝 期待 期望 期間 木 木頭 未來 末 本2 本人 材料 林 果然 架 校長 根 根據 根本 格子 案 案子 條件 梯子 梳子 棟 森林 棵 業務 槍 樂團 樂觀 樂趣 樹木 橋 機器 檢查 檸檬 櫃台 櫃檯 櫃臺 權利 欣賞 款式 歌唱 歌手 歌詞 歐元 歐洲 止 正確 此 死亡 段 殺 毒 比2 比如 比如說 毛病 毛筆 民主 民宿 民族 民眾 民間 氣候 氣功 氣氛 氣溫 氣象 水準 永遠 求 汗水 江 決心 沒(有)用 沙 沙子 沙灘 油膩 洞 活 活力 活潑 派 流利 浪漫 浪費 海報 海外 海洋 海灘 消夜 消失 淋浴 淚 淡 深刻 深夜 清 清早 減少 減肥 渡過 測驗 湖 湯圓 準 準時 溜冰 溝通 溫 溫度 溫暖 溼度 滑 滑雪 滿意 滿足 演出 演員 演講 漢語 漸 漸漸 潮溼 潮濕 激烈 濃 濕度 為1 無論 煎 煙 煙火 煩惱 煮 煮飯 熊 熟悉 熬夜 熱心 熱情 熱量 熱門 燒 燙 爭 牌 牌子 牙 牙醫 牙齒 牛仔褲 牠 特性 特色 特點 犯 犯罪 猜 猴 猴子 獎 獎學金 獨立 玉米 王 玩具 玻璃 班機 現場 現實 現象 現金 球賽 球隊 理想 理由 理髮 瓦斯 甚至 生 生命 生產 生肖 生詞 生長 產生 用具 用力 用心 用處 用餐 田 由 由於 申請 男士 男子 男性 留學 留念 留言 畫面 當作 當做 當初 當地 當天 當年 當成 疼 疼痛 病情 病房 痛苦 瘋 發 發出 發展 發明 發炎 發表 發財 發音 的確 皮 皮帶 皮膚 目前 目標 目的地 直 直到 相反 相同 相處 相關 省 看不起 看來 看出 看得起 真實 真正 眼光 眼前 眼淚 睡眠 石 石頭 砍 研究所 破壞 硬 碰 碰到 碰見 碰面 確定 社區 祖母 祖父 神 科學 科技 科系 秒 秒鐘 租金 移動 移民 種2 種類 稱為 積極 穩定 空中 空間 突然 窗口 窮 竟 竟然 章 童年 端 競爭 竹 竹子 笑容 笑話 笨蛋 筆2 筆記 筆記本 等待 答應 算了 算是 管 管理 節 節慶 節目 範圍 篇 簡直 簽名 米粉 米飯 粉 粉紅 粗 粽子 糊塗 糟 系 紀念 紀錄 紅包 紅綠燈 級 素食 紫 細 終於 組 組合 結合 結論 絕對 統一 絲 經濟 經理 網 網友 緊 線 編 練 縮水 總共 總統 總統府 繼續 缺點 罵 羊 羊肉 美元 美味 美好 美容院 美洲 美金 美食 羣 群 翻 翻譯 老公 老婆 老年 老是 老虎 老鼠 考卷 考慮 而已 耐心 耳 聚 聚餐 聯絡 聲調 職業 聽話 肉類 肉鬆 肥胖 肯 肯定 背後 背心 背景 胖子 胡椒 脖 脖子 脾氣 腦 腦子 腦袋 腰 腳步 膠帶 膩 臉紅 自來水 自信 自助 自動 自在 自從 自我 自殺 至多 至少 臺幣 舅 舅媽 舅舅 與 興奮 舉 舉例 舉手 舉行 舉辦 舞台 舞臺 良好 色彩 花園 花生 花費 若是 英雄 茶葉 草地 菸 葉 葉子 著急 蒜 蓋 蓋子 蔥 蔬菜 薪水 藏 藝術 虎 處1 處理 蝦 蝦子 血 血型 街道 衝1 衝突 表2 表哥 表妹 表情 表格 表演 表現 表示 表達 表面 被子 補習班 製 製造 複習 複雜 襯衫 西元 西裝 要不是 要不然 要緊 見到 規則 規定 規模 親人 親切 親密 親愛 親戚 觀光 觀光客 觀念 觀眾 角色 解決 解釋 訂婚 訂購 計算 討厭 訓練 記 記憶 記者 記錄 訪 訪問 設備 設計 話題 詳細 認得 語法 誤點 說不定 說出 說明 說法 課堂 課文 課程 調整 調查 談戀愛 請假 請教 論文 講價 講話 證據 證明 警察 譯 護照 讀者 變化 變成 豐富 負責 貨 責任 貴姓 買單 買賣 費 費用 貼 貿易 資本 資源 資訊 賣座 賺 賺錢 購物 購買 賽跑 贏 起飛 趁 超級 超過 趕 趕緊 趟 足夠 距 距離 路線 身 身份 身分 身材 躲 躺 車庫 車禍 軍隊 軟 載1 輕便 輸 辣椒 辦事處 農曆 農藥 迅速 近年 迷人 迷路 追 追求 退 退休 退步 逃 通 通常 通知 通過 造成 連續 週年 進一步 進入 進口 遇到 遇見 運氣 過份 過分 過去 過夜 過敏 過期 道德 道理 道路 達到 適應 適當 避免 邀請 郊區 郊外 部門 郵差 都市 鄉村 配合 酒吧 醉 醋 醒 醜 醫 醫學 醬油 重2 重大 重視 重點 量1 金錢 釣魚 鉛筆 銀 鋼琴 錯誤 鍋子 鏡 鏡子 鐵 鐵路 長短 門市 開動 開放 開水 開花 閱讀 關於 關門 阿公 阿媽 阿嬤 降低 限 限制 陣 除非 陽光 陽台 陽臺 隊 階段 隔壁 隨便 隨時 隨身碟 集中 雙方 離婚 難得 難忘 難怪 難道 雲 零食 電器 電子 電扇 電池 電燈 電視劇 電視台 電視臺 電風扇 露營 青少年 青年 靜 非洲 靠 靠近 面 面前 面對 面試 面談 音樂家 響 頁 順便 順利 預報 預期 預習 頓 領 願望 類型 顧客 颳 飲食 養 餐點 餵 首 首先 首都 香水 香菸 騙 騙人 騙子 驚訝 體力 體重 高大 高速 高鐵 高麗菜 髮型 鬆 鬍 鬍子 鬼 鴨 鴨子 麥 麵粉 黑暗 點頭 鼓勵 鼠 鼻涕 龍',
+  5: '一乾二淨 一口氣 一旦 一早 一模一樣 一流 一清二楚 一致 一般而言 一連 一連串 丈 上下 上升 上台 上司 上場 上市 上演 上漲 上當 上癮 上臺 上述 上鎖 下列 下台 下場 下巴 下跌 下降 不便 不利 不可思議 不妨 不得已 不敢當 不料 不明 不止 不滿 不然 不知不覺 不顧 世代 丟臉 中古 中央 中性 中斷 中暑 中毒 中獎 中等 中級 中華民國 中藥 中途 中醫 中風 串 主修 主婦 主導 主席 主廚 主張 主持 主流 主演 主編 主義 主見 主觀 主辦 主體 之 之所以 之餘 乘坐 乾脆 亂七八糟 事件 事先 事務 事實上 事故 事項 互助 五花八門 五顏六色 井 亞軍 交代 交友 交往 交易 交談 人事 人員 人士 人家2 人山人海 人工 人心 人性 人情味 人格 人權 人民幣 人氣 人潮 人緣 人選 人間 人際 人體 仍舊 他人 代價 代替 代溝 代理 代課 令 以 以免 以及 以往 仲介 任 仿冒 企業界 休假 伙伴 估計 伴侶 伴手禮 伴隨 似 似乎 但願 佈置 低級 低聲 低落 住宅 住家 住宿 佔 佔有 佔領 何必 何況 佛 作客 作弊 作為 作用 佩服 佳 佳節 使 使得 侄兒 侄子 來臨 來電 供應 供給 依據 依照 依舊 依賴 依靠 促使 俗氣 俗話 保存 保守 保留 保管 保重 保障 保險 信仰 信徒 信用 信號 信賴 修改 修正 俱樂部 倉庫 個別 倒數 倒楣 倒退 借用 值錢 假使 偉人 偏 偏見 做客 停留 停頓 健全 健身 健身房 偵探 偶像 偶然 偷偷 偷懶 偷看 偷聽 傍晚 傑出 傢伙 催 傳奇 傳播 傳教 傳染 傳送 傳達 傷口 傷腦筋 傻 傻事 傻瓜 僅 僅僅 價值觀 儀器 儘 儘快 儘管 儘量 優先 優秀 儲存 允許 充份 充分 充實 充足 兇手 先前 先天 先後 先進 光明 光臨 光芒 克服 免 免得 兒時 入學 內向 內在 內外 內行 全然 全職 全面 全體 八成 公主 公事 公佈 公克 公公 公升 公布 公民 公眾 公立 兵 其次 其餘 具備 具有 典範 兼職 冊 冊子 再度 冒 冒險 冠軍 冰冷 冷冰冰 冷凍 冷淡 冷漠 冷靜 准 凍 凡事 凶手 出兵 出名 出境 出外 出差 出席 出手 出海 出版社 出生率 出自 出色 出血 出走 出路 出身 出軌 出錯 分散 分析 分裂 分辨 分配 分離 分類 刊登 划 划算 列 初步 初級 判斷 利 利息 利潤 利益 刮 制定 制服 制訂 刺 刻 則 前往 前後 前輩 前途 剩餘 副 副本 副總統 割 創作 創業 創立 創辦 劃 劇情 劇本 劇烈 劍 力量 功勞 功效 功用 加倍 加工 加速 助理 勉強 動不動 動人 動力 動手 動機 動畫 動聽 動身 勞動 勞工 勢力 勸告 勿 包圍 包裝 匆忙 化學 北極 匯款 區分 區別 十全十美 十足 升 升學 午夜 半路 半途 協會 協辦 南極 占 占有 占領 卡 印 印度洋 印章 危急 卷 原住民 原來如此 原先 原則上 原始 原料 厭惡 去世 參與 及 友善 友好 友情 友誼 反抗 反映 反省 反而 反面 反駁 取代 取得 取消 受害 受苦 口才 口氣 口號 口語 口頭 古人 古典 古典樂 古怪 古老 古跡 古蹟 召集 叮 可信 可口 可惡 可見 吃力 吃苦 吃虧 吃驚 各行各業 合 合成 合法 合計 吋 同伴 同年 同志 同性戀 同理 同行1 同行2 同鄉 名單 名聲 名貴 向來 吞 否定 否認 吩咐 含 吵鬧 吸毒 吹牛 吻 吼叫 呆 告 告別 告白 告知 周 周刊 味精 味覺 命名 和好 和諧 咦 咱們 品味 品嘗 品嚐 品種 哎 哩 哭泣 哼 唇 售 唯一 問候 啟動 善良 喇叭 喘 喘氣 喜劇 喜好 喜悅 單 單一 單位 單價 單獨 單親 單身 喲 嘆 嘆氣 嘗 嘮叨 嘲笑 嘴唇 嘴脣 嘿 噁心 噓 器具 器官 噪音 噴 嚇人 嚐 嚴厲 嚴肅 囉唆 囉嗦 四方 回味 回復 回憶 回應 回覆 因而 困 困境 困擾 圈1 國旗 國會 國民 國營 國王 國立 國籍 圍 圍巾 圍繞 圍裙 圓圈 圓滿 圖案 圖章 團圓 團結 團聚 在場 在意 地帶 地形 地瓜 坦白 坪 垮 埋 執照 執行 培養 基因 基地 基本 基金 堂 堅固 堅定 堅強 堅持 堅決 報刊 報到 報導 報復 報案 報警 場合 場地 場所 場景 場次 堵塞 堵車 塌 塔 塗 塞 增進 增長 墨 墮胎 壓歲錢 壓迫 壞蛋 士兵 壯 壺 壽命 夏令營 夕陽 外交 外人 外來 外出 外向 外在 外地 外型 外形 外界 外行 外貌 外遇 外銷 多元 多餘 夜景 夜間 夥伴 大便 大半 大地 大夫 大師 大排長龍 大會 大清早 大王 大眾 大腦 大膽 大致 大街小巷 大西洋 大象 天下 天亮 天使 天堂 天性 天才 天災 天然 天真 天賦 天黑 太平洋 太空 太空人 夫人 失去 失業 失蹤 夾 奇妙 奇特 奇異 奇蹟 套房 奪 女婿 好在 好奇心 好客 好心 好意 好感 好手 好比 好轉 如何 如同 如意 如此 妙 妝 始終 姑丈 姑娘 委員 姪兒 姪女 姪子 姿勢 姿態 威力 威脅 娘家 娛樂 娶 婆家 婚事 婦人 媳婦 嫉妒 嫌 子孫 字條 字母 字體 存在 存款 孝順 孤兒 孤單 孤獨 孩童 學士 學業 學歷 學派 學科 學術 宇宙 守護 安全帶 安定 安心 安慰 完蛋 定時 定期 定義 客 客觀 宣傳 害羞 害處 家園 家境 家家戶戶 家屬 家族 宿醉 寂寞 密切 富有 富裕 寒冷 實力 實在 實習 實話 實踐 實驗 寧靜 寬廣 寵 寶貝 寶貴 寸 寺 寺廟 封閉 封面 射 將 專人 專制 專注 專輯 專長 尊敬 尊重 尋找 尋求 對付 對抗 對於 對比 對立 小伙子 小便 小夥子 小子 小看 小組 尖叫 就學 就業 就讀 尷尬 尺寸 尾 尾巴 尿 局 屁 屁股 居住 屆 展示 展開 屬 屬於 山坡 山腳 山谷 岳母 岳父 崇拜 州 工夫 工程 工資 巧 巧妙 巨 巨大 差距 已婚 市民 布置 師傅 師父 師長 帳戶 帳篷 帶路 帶領 幫手 干擾 平價 平凡 平原 平衡 年幼 年節 年長 幹 幹部 幻想 幼兒 幼年 幼稚 幽默 床單 庫 庭園 庭院 廚師 廟 廠商 廢氣 廢水 廢話 廣 廣場 廣大 廣播 廣泛 延後 延續 延長 建立 建設 建造 式樣 引擎 引用 引發 弟子 弱點 強人 強化 強壯 強權 強烈 強盜 強調 強迫 彈性 彎 彎曲 形式 形象 彩色 影展 影本 影集 彼此 往事 往來 往常 往後 待 待遇 後世 後代 後悔 後者 後退 得意 得知 從頭到尾 復原 循環 微妙 微風 徵求 徹底 心事 心力 心動 心得 心思 心意 心愛 心理 心痛 心目中 心臟 必備 必定 必然 忌妒 忍受 忍耐 志工 志願 忙碌 快遞 忽視 思念 思想 急救 性命 性感 性質 怨言 怪獸 恐懼 恰當 悄 悄悄 患 悲傷 悲劇 悲哀 悲慘 悲觀 悶1 情人 情侶 情勢 情報 情感 情景 情節 情緒 惡劣 惡化 惡夢 想必 愉悅 意義 意識 意願 愛惜 愛護 感人 感受 感恩 感想 感染 感激 慘 慘重 慢吞吞 慾 慾望 憂慮 憂鬱 憑 憤怒 懂事 應付 應徵 應有盡有 應用 懲罰 懶惰 懷孕 懷念 懷抱 成份 成分 成名 成員 成就感 成效 成本 成為 成語 戒 戒指 截止 戰場 戰術 戲劇 戲院 戶 戶頭 所謂 扁 扇 手下 手冊 手勢 手工 手心 手忙腳亂 手掌 手段 手續 手背 手腕 手臂 手電筒 才能 才華 打仗 打動 打擊 打敗 打斷 打氣 打獵 打瞌睡 打破 打賭 扶 扶手 批 承諾 技能 抄 把握 抓住 抓狂 投手 投票 投降 抗拒 抗議 折 披 披薩 抬頭 抵抗 抹 抹布 押金 抽 抽屜 抽空 抽象 拆 拋棄 拌 拍攝 拔 拖 拖延 拚命 招呼 招待 招牌 拜 拜託 拳 拳頭 拼 拼命 拼圖 持 指令 指定 指引 指揮 指教 指甲 指示 按摩 按時 挑剔 挑選 挨打 挨罵 挨餓 挫折 振作 挺 捉 捐 捐款 捨不得 捨得 捲 掃除 掉落 掌控 掌握 排列 排斥 排行 排行榜 排除 掙扎 採取 採訪 採購 探討 接待 接收 控制 推出 推廣 推測 推理 推翻 推銷 揉 描寫 描繪 描述 提前 提及 提問 提早 插 插嘴 揮 損壞 損失 搖晃 搖頭 搜尋 搞 搞不好 搞定 搬運 搭乘 搭配 搶奪 摔 摔跤 摘 撐 撞 撥 播放 撿 擁抱 擁有 擊敗 擋 操作 擔任 擔憂 擴大 擴張 擺脫 攔 攜帶 攝影 攝氏 攪 支付 支出 支援 支票 收拾 收穫 收藏 改編 改造 改進 改革 攻打 攻擊 放屁 放手 故障 效應 敏感 敏銳 救命 教導 教徒 教會 教材 教練 教育部 教訓 散1 散心 散發 敬酒 整整 整齊 敵人 敵意 數位 數據 數目 文人 文憑 文明 料理 斜 新奇 新進 斷 方言 於 旅程 旅行社 旅途 旋轉 族群 既有 日夜 日益 日落 早年 早日 早晚 旱災 昂貴 明亮 明日 明明 明確 明顯 昏 昏倒 昏迷 昨日 是否 是非 時光 時刻 時機 時空 時速 晒 晚年 晚輩 景氣 景象 景點 晴朗 智慧 暈1 暈倒 暑期 暗中 暗示 暴力 暴露 曆 曬 曲1 曲子 更加 更換 更改 書信 書寫 書本 書籍 書面 替代 最終 月分 有利 有力 有害 有形 有心 有意 有機 有限 服務業 服從 期刊 期限 木柴 未 未婚 未必 本事 本土 本性 本能 本身 本錢 本領 材質 村 村子 束 枝葉 架構 某 染 柔軟 柴 校友 核心 核能 根源 格 格外 桃子 案件 案例 桶 桶子 梅 梨 梳 棉 棉花 棋 棍 棍子 概況 構想 構成 構造 樂器 樂園 樂意 樂隊 標籤 標題 模仿 模型 模樣 模特兒 模糊 樣式 樹林 樹枝 樹葉 機構 機率 橫1 檔案 檢討 檢驗 櫻桃 權力 權勢 欠 次女 次子 次數 欲望 欺負 欺騙 歌星 歌曲 歎 歡喜 歡樂 歡笑 正向 正月 正面 此外 此後 步道 步驟 武功 武器 歧視 歲數 歲月 殖民 殘忍 殘酷 段落 殺價 殺害 每當 毒藥 比例 比喻 比率 毛毛雨 毛髮 毯子 民意 民營 民調 氣味 氣質 水份 水分 水平 水庫 水溝 水災 水管 永久 求婚 求學 決策 決賽 汽油 沈 沈重 沈默 沉 沉重 沉默 沖 沙漠 河流 治理 治病 治療 沾 沿 法子 法官 法庭 法院 波 泥土 泥巴 注視 注重 洋裝 活該 活躍 派遣 流傳 流動 流浪 流淚 流產 流程 流血 流露 浮 海岸 海峽 海浪 海運 海關 消化 消極 消毒 消滅 消費 消費者 消除 涼爽 淋 淚水 深入 深遠 混 混亂 混合 添 清晨 清洗 清涼 清淡 清潔 清潔工 清理 清醒 減低 減輕 測試 港 港口 源自 準確 溪 溫和 溫帶 溫柔 滅亡 滋味 滑動 滑鼠 滴 滷 滾 漁民 漂白 演唱 演奏 演戲 演技 演說 演變 漫畫 漲1 漲2 漲價 潑 潛力 潮流 澈底 激動 瀑布 火光 火山 火災 灰 災害 災難 炎熱 炭 炸2 為何 為止 烤箱 無 無助 無形 無形中 無情 無意 無所謂 無數 無法 無疑 無知 無窮 無論如何 無趣 無關 無限 焦慮 焦點 然而 照常 照樣 照舊 煩人 熊貓 熱帶 熱愛 熱烈 燃燒 燈光 燈泡 燈火 燒香 營業 營養 燭光 爆炸 爆發 爛 爭取 爭吵 爭執 爭奪 爭論 爭議 牆 牆壁 片刻 版 版本 牙科 物價 物理 物質 物體 特地 特定 特徵 特有 特殊 特產 特質 牽 犯法 犯規 犯錯 狀態 狀況 狂 狐狸 狼 猛 猛然 猜想 猜測 猶豫 獅 獅子 獎勵 獎金 獨子 獨特 獨自 獲 獲利 獲勝 獲得 率領 玉 王國 王子 玩樂 玩耍 玫瑰 珍惜 珍珠 珍貴 珠子 班級 現今 現代化 現成 球迷 球鞋 理性 理所當然 理智 理解 理論 琴 甜美 甜蜜 生動 生存 生態 生火 生理 產地 產業 產量 用來 用途 田地 田野 留意 畢竟 番 異常 當2 當今 當代 當兵 當場 當局 當心 當日 當選 當面 疑問 疲倦 疲勞 疼愛 疾病 病床 病患 病毒 病痛 症狀 痕跡 痛哭 痛快 痛恨 痛罵 痠痛 瘋子 瘋狂 癌 癌症 癢 癮 登 登山 登記 發動 發呆 發問 發抖 發揮 發瘋 發育 發脾氣 發行 發覺 發言 發誓 發起 發達 白日夢 皆 皇后 皇帝 皺 盃 盆 益處 盜版 盡 盡力 盡快 盡量 監督 監視 目光 盯 直線 相互 相似 相對 相愛 相比 相親 相近 相遇 盼望 眉 眉毛 眉頭 看2 看診 真心 真理 真相 真空 真誠 眼看 眼神 眾人 眾多 瞎子 瞧 瞪 矛盾 知名 知覺 短暫 短處 矮小 石子 石油 研發 破損 破產 破舊 硬幣 硬體 碎 碟 碩士 碰巧 確保 確信 確實 確立 確認 磨 示範 社交 社團 社工 社群 祕密 祕書 祖先 祝福 祝賀 神仙 神奇 神祕 神秘 神經 神聖 神話 祭拜 禁不住 禁止 福氣 禮儀 禮服 禱告 私下 私事 私人 私底下 私立 科 秘密 秘書 秩序 稅 稅制 程式 稍 稍微 種子 種族 稱1 稱呼 稱讚 穩 究竟 空地 空手 空白 空運 空閒 空難 穿著 穿越 突出 突破 窄 窩 立即 立場 站立 競賽 競選 笑嘻嘻 符合 符號 笨重 等不及 等候 等於 策略 算命 算帳 管子 管道 箭 箭頭 節奏 節省 節能 簡介 簡便 簡報 簡短 簡稱 簽字 簽約 籠 粉絲 粒 粗心 粥 精力 精彩 精心 精確 精采 糟糕 糧食 系統 糾紛 約定 納入 純 紙張 紙條 紙鈔 紛紛 累積 細心 細菌 細雨 終身 終點 組織 結 結尾 結局 結構 絕望 統治 統計 綁 經歷 經濟學 經營 經由 經費 綜合 維持 維護 網絡 緊密 緊急 線條 緣份 緣分 緣故 編劇 編輯 緩慢 縣 縫1 縮小 總之 總公司 總理 總算 總而言之 總裁 績效 繁榮 繞 繩 繩子 繪畫 繫 繼承 缺 缺乏 缺失 缺少 缺席 缺陷 罐頭 罕見 罪 罪惡 罰 罰款 罷了 罷免 罷工 美妙 美容 美感 美景 美滿 羡慕 群眾 群體 羨慕 義務 義工 翅 翅膀 習俗 翻臉 老人家 老大 老天 老天爺 老家 老實 老舊 老頭 老頭子 老鷹 考取 考量 考驗 而 耐 耐性 耳環 耽誤 聚會 聚集 聯合 聯合國 聯想 聯盟 聯繫 聲響 職位 職務 職場 職責 聽從 聽眾 聽覺 肉體 肉麻 肌肉 肝 股 股市 股票 肢體 肥 肩 肩膀 肺 胃 胃口 背叛 背影 胎 胡說 胸 能幹 能源 能量 脆弱 脣 脫離 腎 腎臟 腦筋 腫 腳印 腳尖 腹 膚色 膝蓋 膽 膽子 膽小 臉孔 臉頰 臨時 自 自主 自傳 自尊 自己人 自私 自稱 自行 自願 至 至於 致命 興建 興起1 舉動 舌 舌頭 舒適 舞台劇 舞蹈 航空 船隻 艘 良心 艱難 色情 芝麻 花心 花朵 苗條 苦惱 英俊 英里 英鎊 草原 荷花 菜色 華僑 華裔 萬一 萬事如意 萬分 落 落伍 落後 葷 蒐集 蒸 蒼白 蓋章 薄 薑 薪資 藉口 藝人 藥丸 虐待 處方 處罰 蛇 蜂 蜂蜜 蜜月 蜜蜂 蝴蝶 融入 融化 融合 螞蟻 螢幕 蟲 蟲子 蠟燭 血壓 血液 血管 行事曆 行動 行政 行業 行為 行程 行走 行銷 街頭 衛生 衝動 衣櫥 表明 表決 袖 袖子 被動 裁判 裂 補充 補習 補課 裝作 裝做 裝置 裝飾 製作 製造商 複製 西洋 西醫 要命 要好 要素 見解 見識 規律 規矩 視為 視線 視覺 視野 親 親友 親口 親子 親情 親手 親熱 親眼 親自 親身 親近 觀察 觀看 觀賞 觀點 角 角度 角落 解渴 解答 解說 解開 解除 言行 言論 訂單 訂製 計 訊息 訊號 討 記號 記載 訝異 訪談 設定 設法 設立 許願 訴苦 診所 診斷 註冊 詐騙 評估 評價 評審 評論 評量 詞彙 詢問 試驗 詩 詩人 該 誇 誇張 誇獎 認同 認定 認錯 誕生 語文 語氣 誠實 誤會 誤解 說服 說謊 課業 調1 調2 調味 談話 談論 請求 諷刺 謊話 謎 謙虛 講台 講究 講義 講臺 講解 謹慎 證件 證實 證書 警告 警察局 警衛 譬如 譬如說 變動 讚 讚美 象 貓熊 負 負擔 負面 財務 財富 財產 貢獻 貧 貧窮 貨車 販賣 貪 貪心 貴族 貴重 貸款 費力 費時 資格 資深 資產 資金 賊 賓客 賞 賠 賣力 賭 賭博 賭場 贈 贈送 贊同 贊成 贏家 贏得 走動 走廊 走道 起初 起碼 起身 起點 趁早 超人 超出 超越 趕忙 足以 趴 跌 跌倒 跑道 跟隨 跨 跨國 跪 路段 路過 踏 踩 蹲 身影 身心 身旁 車廂 車輛 車道 軍 軍事 軍人 軟弱 軟體 輔導 輕微 輕聲 輩 輩子 輪 輪子 輪椅 輪流 輪胎 轉2 轉動 轉告 轉帳 轉彎 轉換 轉播 轉眼 轉移 轉角 轉變 轉身 辦公 辦理 辨識 辭職 農場 農夫 農家 農村 農民 迎接 近代 近來 近視 返回 迷你 迷信 迷糊 追尋 追蹤 退出 逃生 逃跑 逃避 透 透明 透過 透露 逐步 逐漸 通俗 通往 通用 通訊 通通 通風 造型 逢 連忙 連接 連線 連繫 連續劇 逮捕 週刊 進展 進度 進攻 進行 逼 遊玩 遊行 遊覽 運動會 運用 運送 過世 過度 過於 過癮 過程 過量 過頭 道2 道地 道歉 道謝 遙遠 遞 適用 遭受 遭遇 遲早 遵守 遷移 選手 選民 選用 選票 選舉 選舉權 遺傳 遺忘 遺憾 遺產 避開 避風港 邏輯 部位 部屬 鄉 鄉親 配 配偶 配角 酒店 酒精 酗酒 酸痛 醫治 醫療 醫藥 重建 重心 重新 重現 重病 重組 重複 重要性 重量 野心 量2 金子 金屬 金牌 金融 金額 針 針灸 釣 鈔票 銅 銷售 銷路 錄 錄取 錄影 錄影帶 錄音 錄音帶 錢財 錯過 鍋 鍵盤 鎮 鏡頭 鐵馬 鑽1 長久 長壽 長女 長子 長處 長輩 長途 長遠 門診 門鈴 閃 閉 閉嘴 開刀 開創 開幕式 開戶 開發 開關 開除 開頭 閒 閒聊 閒談 閒逛 間接 闖 闖禍 關懷 關注 關聯 關鍵 關閉 防守 防止 阻止 阻礙 陌生 降1 降價 降落 限量 除外 除此之外 陪伴 陪同 陰 陰影 陰謀 陳述 陷阱 陸地 陸續 隊伍 階級 隔 隔天 障礙 隨口 隨地 隨意 隨手 隨機 隨著 隨身 隱形 隱形眼鏡 隱藏 集合 集團 集體 雙胞胎 雙親 雜 離職 難以 難免 難受 難為情 難說 難題 雲端 零件 雷 電信 電動 電線 需求 震動 震驚 霧 露 露出 靈感 靈活 青春 青蛙 非 非法 面具 面向 面子 面積 面臨 面貌 革命 靴 靴子 音效 頂 頂多 頂樓 項 項目 項鍊 順 順序 順眼 順道 預 預備 預先 預告 預定 預測 預算 預約 預言 預訂 預計 預賽 預防 領先 領子 領導 領帶 領袖 頭條 頭皮 頭腦 頻率 頻繁 額外 額頭 願 類似 類別 顧問 顯得 顯然 顯現 顯示 顯著 風俗 風氣 風水 風趣 風險 飄 飛快 飛行 食材 飢餓 養份 養分 養家 養成 養生 養老 餐具 餘 饑餓 香氣 香腸 馬桶 馬鈴薯 馬馬虎虎 駕 駕駛 驕傲 驚人 驚喜 驚奇 骨 骨頭 體型 體會 體溫 體育 體貼 體驗 高層 高手 高明 高爾夫球 高等 高貴 高跟鞋 高階 鬧 鬼臉 魅力 魔術 魔鬼 鮮明 鮮花 鵝 鷹 鹿 麥克風 黃昏 黃金 黏 黑夜 黑心 黑白 默 默認 默默 點名 點子 鼓 鼻孔 齣',
+  6: '一事無成 一五一十 一併 一味 一塌糊塗 一夕 一如 一帆風順 一度 一律 一心 一心一意 一手 一概 一無所有 一無所知 一舉 一舉一動 一舉兩得 一貫 一路 一路順風 一體 一點一滴 一齊 丁 七嘴八舌 三更半夜 三言兩語 上上下下 上任 上天 上好 上揚 上映 上流 上游 上空 上級 上訴 上路 上進 上門 下令 下屬 下意識 下手 下文 下毒 下流 下游 下滑 下落 下達 不以為然 不公 不凡 不切實際 不動產 不及 不可或缺 不單 不堪 不外 不外乎 不妥 不宜 不對勁 不屑 不已 不平 不復 不惜 不折不扣 不時 不朽 不法 不由得 不由自主 不知所措 不禁 不等 不約而同 不經意 不至於 不致 不致於 不覺 世事 世人 世俗 世家 世間 丙 丟人 丟棄 並肩 丫頭 中指 中止 中產階級 中立 主宰 主打 主旨 主軸 乃 乃是 乃至 久而久之 久遠 之類 乏味 乖巧 乘機 乙 乞丐 乾旱 乾燥 乾糧 亂世 予以 事宜 事變 事蹟 二氧化碳 于 互補 五官 些微 些許 亡國 交互 交付 交叉 交情 交戰 交接 交替 交涉 交織 交錯 交際 交集 亦 享有 享樂 享用 亮光 亮晶晶 亮眼 亮麗 人世 人命 人影 人情 人手 人文 人次 人為 人群 人脈 人質 人身 人造 人道 人頭 人馬 仁慈 仁義 仇 仇恨 介入 介意 介面 仗 仙女 以便 以至 以至於 以致 以致於 以身作則 以防 仰望 仰賴 任命 任性 任意 任憑 任教 任期 任用 任由 任職 企劃 企圖 企畫 休 休養 估算 伸展 伺候 似的 佈告欄 佈滿 位於 低下 低估 低廉 低沉 低潮 低調 佔據 何以 何嘗 何等 何謂 佛家 佛經 作主 作伴 作對 作怪 作息 作戰 作畫 作答 作證 作風 佣人 使勁 使命 使節 使者 來往1 來往2 來意 來歷 來賓 例行 供奉 依序 依循 依然 依附 侮辱 侵入 侵害 侵犯 侵略 侵襲 侷限 便 便於 係 促成 促進 促銷 俏麗 俐落 俗稱 俗語 俘虜 保佑 保健 保全 保密 保衛 保養 信函 信奉 信念 信服 修剪 修建 修復 修行 修補 修訂 修長 修飾 修養 俱 倉促 個中 個案 個體 倒塌 倒閉 倔強 倘若 倫理 值班 假定 假想 假設 假象 偏偏 偏僻 偏向 偏好 偏差 偏愛 偏遠 偏離 偏食 做主 做人 做伴 做官 做答 做證 停滯 側 偵辦 偷渡 偷竊 偷襲 偽 偽裝 偽造 傑作 備受 備用 催促 催眠 傭人 傲慢 傳導 傳承 傳授 傳聞 傳言 傳記 傳遞 債 債務 傷亡 傷勢 傷感 傷痛 傻笑 傾向 傾斜 傾聽 傾訴 僅有 像樣 僕人 僥倖 僱主 僱用 僵 僵局 僵硬 儀式 儒家 優劣 優勢 優待 優惠 優異 優美 優良 優越 優雅 儲備 元氣 元素 元首 兄長 充斥 充沛 充當 充裕 兇 兇狠 先例 先行 先鋒 先驅 光亮 光彩 光榮 光滑 光輝 光陰 光顧 克制 免不了 免於 免疫 免除 兒女 入侵 入圍 入獄 入睡 入超 入門 入關 內側 內幕 內建 內情 內戰 內涵 內臟 內閣 全方位 全權 全盤 全神貫注 全集 兩極 兩難 八卦 公 公務 公告 公子 公式 公投 公正 公然 公益 公認 公關 共事 共享 共和 共存 共產 共識 共通 共鳴 兵馬 其 其後 其間 具 兼 兼任 兼具 兼顧 再生 再者 冒充 冒煙 冒犯 冗長 冤大頭 冤枉 冥想 冷卻 冷戰 冷汗 冷落 冷酷 准許 凌晨 凝聚 凝視 凡 凡是 凳 凳子 凶 凶狠 凸顯 出世 出乎意料 出事 出人頭地 出任 出入 出動 出售 出場 出奇 出嫁 出家 出征 出擊 出於 出爐 出獄 出發點 出眾 出聲 出賣 出超 出遊 出面 出頭 出馬 刀刃 分佈 分割 分子 分工 分布 分心 分擔 分明 分校 分歧 分泌 分派 分頭 切斷 切片 切記 切除 刊載 刑 刑事 划不來 划得來 列強 列舉 列車 判定 判決 別墅 利器 利害 刪除 到手 到頭來 制止 制約 刺痛 刺眼 刺耳 刺鼻 刻劃 刻意 刻板 刻畫 刻苦 刻薄 削 削弱 前人 前傾 前夕 前提 前景 前科 前程 前線 前者 前言 前身 前述 前額 剝 剝削 剝奪 剪接 副作用 創傷 創建 劃分 劇場 劇院 劈 劑 力求 力道 功利 功名 功臣 加以 加深 加碼 加緊 加重 劣勢 助人 助手 助益 助長 劫 勁 勇士 勇於 勒索 動亂 動向 動員 動彈 動態 動搖 動用 動盪 動線 動靜 務實 務必 勝任 勝負 勝過 勞累 募款 勢必 勤勞 勤奮 勤快 勸說 勸阻 勾 勾結 包容 包袱 化解 化身 匪 匯 匱乏 匿名 區區 區隔 十字架 千古 千變萬化 千辛萬苦 千金 升值 升官 升遷 升高 半信半疑 卑鄙 卓越 協商 協定 協調 協議 博物院 占據 印刷 印證 危及 危害 即 即位 即便 即刻 即可 即將 即時 卵 原創 原告 原地 原型 原文 原有 原狀 原理 原著 厭倦 厭煩 厲聲 去路 去除 參照 參閱 及早 及時 友人 反倒 反叛 反問 反射 反常 反彈 反思 反感 反擊 反覆 反觀 取勝 取名 取向 取悅 取捨 取決 取笑 取締 取而代之 取自 受挫 受損 受益 受訓 受限 叛亂 叛變 叛逆 叢 叢書 叢林 口吻 口哨 口碑 口腔 口述 口齒 另類 叫喊 叫好 召喚 召見 召開 叮嚀 可恥 可悲 可想而知 可疑 可行 可觀 可謂 可貴 台詞 台階 史實 史料 司法 合乎 合併 合力 合情合理 合格 合算 吉利 吊 同仁 同儕 同居 同業 同步 同盟 同等 同胞 同輩 名人 名利 名堂 名氣 名義 名著 名言 名譽 君主 君子 吝嗇 否決 含意 含糊 含義 吶喊 吸取 吸食 吻合 吼 吾 呃 呈 呈現 告一段落 告狀 告訴2 告誡 告辭 周到 周轉 周遭 呵護 呻吟 呼喊 呼喚 呼嘯 呼應 呼籲 命案 咀嚼 咆哮 和2 和善 和尚 和氣 和睦 和解 咒 咒罵 哀傷 哀求 品 品德 品格 品行 哄1 哄2 員 唯 唯有 唯獨 啃 商務 商場 商家 商標 商機 商議 問世 問卷 啞 啟發 啟示 啟程 啟蒙 啥 喃喃 喃喃自語 善惡 善意 善於 喘息 喚起 喚醒 喜怒哀樂 喜樂 喪事 喪失 喪生 喪禮 單元 單單 單行道 單調 嗅 嗅覺 嗓子 嗓門 嗓音 嗜好 嘀咕 嘆息 嘔吐 嘲弄 嘲諷 嘴角 嘶吼 嘶喊 器材 噸 嚇壞 嚮導 嚮往 嚴密 嚴苛 嚴謹 嚷 嚼 囑咐 囚犯 囚禁 四海 四肢 四面八方 回合 回報 回憶錄 回歸 回程 回音 回顧 回饋 回首 因人而異 因子 因應 因果 因緣 困惑 困苦 固執 固有 固然 固體 圈子 國事 國土 國度 國防 圍攻 圍牆 圍觀 園丁 圖像 圖形 圖表 團團轉 土壤 在世 在位 在在 在於 在野 地主 地利 地勢 地域 地平線 地步 地毯 地獄 地盤 均 均勻 均衡 坊間 坐牢 坐落 坑 坦承 坦然 坦率 坦言 坦誠 垂 垂直 型態 埋伏 埋怨 埋葬 埋藏 城堡 城牆 執 執政 執法 執著 培育 培訓 基層 基於 堅信 堅守 堅毅 堅硬 堆積 堆積如山 堤防 堪稱 報仇 報應 報答 報酬 場面 堵 塑造 填補 塵土 境界 墓 墓地 墓碑 增添 墨水 墮落 墳 墳墓 壁爐 壓低 壓制 壓抑 壟斷 壯大 壯觀 壽星 夕 外匯 外圍 外泄 外洩 外甥 外籍 外號 外觀 外資 多加 多寡 多情 多方 多虧 多采多姿 多重 夜色 夢境 夢幻 夥 大不了 大作 大使 大力 大勢 大吃一驚 大同小異 大喜 大夥 大夥兒 大大小小 大局 大幅 大廈 大意 大戶 大抵 大敗 大權 大氣 大漢 大為 大略 大綱 大舉 大錯特錯 大開眼界 大驚小怪 大體 天份 天分 天地 天底下 天敵 天文 天王 天色 天花板 太平 失利 失常 失意 失控 失明 失火 失眠 失禮 失落 失衡 失調 夾雜 奇才 奉命 奉獻 奉行 奏效 契機 契約 奔波 奔走 奔跑 奔馳 套用 奠定 奢侈 奢華 奧祕 奧秘 奪取 奪魁 奮力 奮戰 奮鬥 女神 女郎 奴隸 奸 好似 好惡 好意思 好漢 好評 如期 如願 妄想 妓女 妖怪 妥協 妥善 妥當 妨礙 姑且 姓氏 委屈 委託 威嚴 威權 媒人 媒介 嫌疑 嫩 嬌小 子宮 子弟 子彈 孔 孔雀 孕育 字樣 字眼 存心 存有 存活 存貨 孝子 孤立 學制 學堂 學子 學徒 學說 學識 守法 守舊 守衛 安危 安寧 安撫 安穩 安置 安裝 安頓 完備 完善 完工 完畢 宗 宗旨 官 官僚 官兵 官司 官場 官方 官職 定位 定型 定居 定律 宛如 宣告 宣揚 宣示 宣稱 宣言 宰 家世 家務 家產 容器 容忍 容納 容許 容貌 寂靜 寄宿 寄託 密 密不可分 密度 密集 富強 富翁 富豪 富貴 富足 寓言 察看 察覺 寡 寡婦 實例 實務 實地 實情 實戰 實施 實況 實行 實證 實質 實體 審判 審查 審核 審視 寫實 寬厚 寬大 寬容 寬恕 寬敞 寬闊 寵愛 寶座 寶石 寶藏 寺院 封建 封鎖 射擊 將軍 將領 專利 專屬 專案 專欄 專權 專用 專科 專程 專題 尊 尊嚴 尊貴 尋常 尋覓 對岸 對峙 對應 對決 對準 對照 對白 對稱 對策 導入 導向 導師 導引 導致 小丑 小人 小巧 小徑 小心翼翼 小指 少爺 少許 尖端 尖銳 尚 就任 就地 就職 就近 就醫 尺度 尾聲 局勢 局部 局面 居家 居於 屆時 屈服 屍體 屎 展現 展露 屠殺 屢次 層次 層級 層面 履行 屬下 屬性 山丘 山峰 山林 山水 山洞 山羊 山脈 山莊 山頭 岩石 島嶼 峽谷 崇尚 崇高 崖 崗位 崛起 崩 崩潰 嶄新 巔峰 州立 巡視 巡迴 巡邏 巢 工匠 工地 工藝 工讀 左右為難 巧合 差2 差事 差勁 差錯 巴掌 市面 布告欄 布滿 帆船 帝國 帥氣 師範 席 席次 帶兵 帶動 帶頭 常客 常態 常規 幅度 幕 幕僚 幕後 幣值 干涉 干預 平台 平和 平坦 平息 平民 平淡 平穩 平行 平面 年少 年度 年邁 年間 年頭 年齡層 幹活 幻覺 幼小 幼童 幽靈 店家 店面 座落 庫存 康復 廉價 廟宇 廢墟 廢棄 廢除 廣為 廣義 廣闊 延伸 延期 延緩 延誤 延遲 建構 弄2 弓 引人注目 引導 引爆 引誘 引述 引進 引領 弟兄 弱勢 張力 張望 張貼 強制 強力 強勢 強悍 強盛 強硬 強行 彈劾 彈奏 彌漫 彌補 彎腰 形勢 形態 形成 彩繪 彰顯 彷彿 役 彼 往日 往昔 往生 往返 征服 後人 後續 後遺症 後院 徒 徒弟 得主 得以 得力 得失 得罪 得體 徘徊 從容 從而 復仇 復活 復甦 復興 徬徨 微不足道 微小 微弱 徵兆 徵收 徵詢 徹夜 心不在焉 心地 心境 心安 心性 心態 心智 心滿意足 心甘情願 心疼 心碎 心聲 心胸 心腸 心虛 心血 心跳 心靈 心頭 心願 忌 忌諱 忍心 忍無可忍 忍痛 志向 志氣 忠告 忠實 忠心 忠誠 快感 快活 念念不忘 念頭 怒吼 怒氣 怒火 思潮 思索 思維 思緒 思路 急促 急切 急於 急躁 急速 性向 性子 性情 性慾 性能 性行為 怨恨 怪異 怪罪 恍惚 恍然大悟 恐嚇 恐慌 恨不得 恩愛 恭敬 恭維 息息相關 恰到好處 恰好 恰巧 恰恰 悅耳 悠久 悠閒 悲痛 悶2 悶悶不樂 情境 情操 情書 情結 情誼 情趣 情願 惋惜 惟 惟獨 惡作劇 惡意 惡毒 惡習 惡魔 惱怒 想見 想開 惹 愁 愈 意味 意圖 意志 意念 意想不到 意料 意涵 意象 愚昧 愚蠢 愛國 愛慕 感傷 感嘆 感性 感慨 感應 感歎 感知 愣 慈善 慈悲 慈愛 慌 慌亂 慌張 慌忙 慎重 慚愧 慣例 慫恿 慰勞 慰問 慶典 慶幸 慶賀 慷慨 憂傷 憂心 憂愁 憋 憎恨 憐憫 憑藉 憔悴 憲法 懇求 應2 應對 應變 應酬 懊惱 懦弱 懶散 懷裏 懷裡 懸 懸崖 懸掛 懺悔 懼怕 戀情 成交 成全 成千上萬 成因 成天 成家 成形 成群 成衣 成見 成親 戒心 或多或少 截 截然不同 截至 戰 戰事 戰功 戰勝 戰役 戰敗 戰略 戰鬥 戳 房地產 所作所為 所在 所幸 所得 手帕 手槍 手法 手稿 手肘 手腳 手藝 手足 手頭 才幹 才智 扎 打交道 打從 打擾 打烊 打發 打轉 打造 打量 打針 打鬥 托 托盤 扛 扣 扭 扭曲 扭轉 扯 扶持 批准 批判 找尋 承受 承擔 技藝 抉擇 抑制 投保 投入 投奔 投射 投機 投注 投身 投靠 抖 抗戰 抗爭 折合 折斷 折磨 折騰 抨擊 抬高 抱持 抱負 抵 抵制 抵擋 抵達 抽搐 抽查 抽樣 拆除 拇指 拉扯 拉票 拋 拍賣 拍馬屁 拎 拐 拐杖 拓展 拘束 招 招募 招式 拯救 拾 持久 指南 指控 指數 指望 指標 指派 指紋 指責 指點 按鈕 挑起 挑釁 挖掘 挪 挫敗 振奮 挺直 挽回 挽救 捆 捉弄 捍衛 捏 捏造 捐贈 捕捉 捧 捨棄 捲入 捶 捷徑 掃描 授權 授課 掌權 掌管 掌聲 掏 排名 排擠 掙脫 掠過 採光 採納 採買 採集 探望 探究 探索 探險 接二連三 接任 接吻 接手 接替 接獲 接納 接見 接連 控告 控訴 推展 推崇 推斷 推舉 推行 推論 推進 掩 掩蓋 掩飾 措施 揀 揍 提倡 提升 提名 提告 提拔 提昇 提案 提示 提議 提防 插圖 插手 插曲 換取 換言之 揭幕 揭發 揭開 揭露 揮舞 援助 援手 損傷 損害 搏鬥 搓 搖動 搖擺 搖籃 搗蛋 搜查 搜索 搜集 搭檔 搭訕 搶先 搶劫 搶救 摘要 摟 摧毀 摩擦 摸索 撈 撒1 撒2 撒謊 撕 撞擊 撤退 撤銷 撤離 撫慰 撫摸 撫養 撰寫 撲 擁擠 擁護 擅自 擅長 操 操心 操控 操縱 擔1 擔2 擔子 擔當 據點 擦拭 擬 擬定 擱 擲 擴充 擴展 擴散 擺放 擺設 擾亂 攀 攝取 攤 攤開 支撐 支柱 支配 收容 收復 收成 收留 收益 收縮 收買 收購 收錄 收養 改寫 改正 改組 改良 改行 改觀 攻勢 攻讀 攻陷 放任 放大 放寬 放火 放眼 放縱 放置 放聲大哭 放過 政事 政務 政壇 政績 政變 政黨 故 效忠 效法 效用 效益 效能 敏捷 救援 救贖 敘述 教條 教科書 教義 教誨 教養 敞開 散2 散佈 散布 散播 散文 散落 敬佩 敬意 敬畏 敬重 敲打 整修 整合 整潔 整頓 敵對 敵軍 敷 敷衍 數值 文書 文武 文獻 文筆 文藝 文藝復興 斑 料到 斥責 斧 斧頭 斬 新手 新知 新穎 新興 新陳代謝 斷定 斷斷續續 斷然 斷絕 斷裂 方位 方才 方案 方針 施加 施展 施工 施行 旁人 旁聽 旁觀 旋律 旗下 旗幟 既定 日漸 日趨 旺 旺盛 昆蟲 明智 明瞭 明知 昏暗 易 昔日 星光 星球 時下 時分 時勢 時尚 時效 時日 時段 時節 時而 時辰 時髦 晃1 晃2 晉級 晚宴 晝夜 晤談 普及 景觀 智商 智能 暖身 暗殺 暗淡 暗自 暢銷 暨 暫停 暴動 暴行 暴躁 暴雨 暴風 曖昧 曝光 曲折 曲線 更新 會合 會計 會談 會面 有別 有助（於） 有史以來 有如 有幸 有情 有成 有所 有期徒刑 服侍 服氣 服用 服藥 服飾 朗讀 望遠鏡 朝1 朝2 朝代 朝野 期盼 期許 朦朧 木材 木板 未免 未知 末日 末端 本份 本分 本意 本質 村民 村莊 村落 束手無策 束縛 東張西望 松 松樹 板 枚 果實 果斷 果真 枯燥 架子 架設 柄 柏 柔和 查看 查詢 柱 柱子 柳 柵欄 株 核 核子 根基 格局 格式 栽 栽培 桃花 框 框架 桿 條例 條款 條理 條約 條紋 棄權 棋子 棘手 棺 棺材 業界 業績 業餘 極其 極力 極度 極端 極致 極限 極點 概念 榜樣 榮幸 榮耀 榮譽 構思 樁 樂於 樂曲 標示 標記 標誌 標語 模式 模擬 模範 樣本 樣貌 樸實 樸素 樹叢 樹幹 樹立 樹蔭 橋梁 橋樑 機制 機密 機智 機械 機緣 機能 機關 橫2 橫行 橫越 橫跨 檔 檢察官 檢測 檢視 櫥窗 欄 欄杆 權威 權益 欠缺 次序 次於 次日 次要 欣喜 欣慰 欣然 欲 欺侮 欽佩 款 款待 歉意 歌劇 歎息 歡呼 歡心 正午 正巧 正當1 正當2 正直 正統 正經 正義 正規 正視 步伐 步行 步調 武俠 武藝 武裝 歪 歷代 歷任 歷屆 歷年 歷時 歷程 歷經 歷練 歸 歸功 歸納 歸還 歸類 歹徒 死刑 死心 死神 死者 殆盡 殘暴 殘留 殘破 殘障 殺手 殼 殿堂 毀滅 毅力 毆打 每每 毒手 毒素 比對 比擬 比重 民俗 民心 民生 氛圍 氣勢 氣呼呼 氣喘 氣息 氣憤 氣概 氣派 氣色 氣餒 氣體 氧氣 水域 水手 水桶 水泥 水流 水源 永恆 永續 氾濫 求助 求情 求援 求救 求生 江山 江湖 池塘 汲取 決戰 決議 沉思 沉浸 沉睡 沉迷 沐浴 沒收 沒落 沙啞 沮喪 河川 沸騰 油漆 治國 治安 治癒 沿岸 沿海 沿用 沿途 況且 泉 泉水 法人 法令 法則 法寶 法師 法案 法治 法規 泛 泡沫 波動 波浪 波濤 注入 注定 注釋 洋溢 洞穴 津津有味 津貼 洩漏 洪水 洶湧 活化 活命 活性 活期 活活 活生生 洽商 洽談 派上用場 派兵 派系 流域 流失 流暢 流氓 流水 流浪漢 流言 流通 流逝 浪潮 浮現 海拔 海軍 浸 浸泡 消耗 消逝 消遣 消防 涉入 涉及 液體 涵蓋 淑女 淒涼 淘汰 淨化 淪為 深信 深切 深厚 深山 深思 深情 深沉 深淵 深知 混淆 混蛋 混雜 淹 淹沒 添加 清單 清新 清晰 清淨 清澈 清爽 清白 清脆 清除 清靜 清香 減緩 渡 測量 渴望 渴求 游牧 渺小 渾身 湊 湊巧 源於 源源不絕 源頭 準則 溜 溪流 溫室 溫馨 溺愛 滅絕 滑稽 滑落 滔滔不絕 滿心 滿懷 滿月 滿頭大汗 漁夫 漂 漂浮 漆 漆黑 漏 漏洞 演化 演練 漢朝 漩渦 漫步 漫長 漸進 潔白 潛在 潛意識 潛水 潛能 潛藏 潭 澄清 澆 激勵 激怒 激情 激發 激盪 激起 激進 濃厚 濃密 濃縮 濃郁 濫用 瀉 瀏覽 瀕 瀕臨 瀟灑 瀰漫 灌 灑 灘 火把 火氣 火焰 火爆 火箭 火花 灰塵 灰心 災禍 炫耀 炮 炸彈 為2 為人 為數 為期 為生 為難 烈 烏雲 烏鴉 烏黑 烏龜 烹調 烹飪 焚 焚燒 無不 無力 無可奈何 無名 無名指 無奈 無妨 無家可歸 無常 無從 無心 無恥 無所不在 無所事事 無時無刻 無期徒刑 無比 無為 無盡 無私 無能 無能為力 無視 無言 無辜 無關緊要 無非 焦 焦急 焦躁 煎熬 煙霧 煞車 煤 照亮 照射 照料 照明 照護 煩心 煩躁 熄 熄滅 熟知 熟練 熟識 熬 熱中 熱切 熱忱 熱潮 熱血 熱衷 燃料 燃起 燈籠 燉 燕子 營 營利 營地 營造 營運 燦爛 爐 爐子 爪1 爪2 爪子 爭相 爭辯 爵士 爽快 片段 牢 牢記 牢騷 牧師 物件 物種 物資 牲畜 特意 特異 牽制 牽涉 牽連 犧牲 犬 狀 狀元 狂歡 狂熱 狂風 狠 狠狠 狡猾 狹小 狹窄 狹隘 狼狽 猛烈 猶如 猶豫不決 獎賞 獎項 獨一無二 獨到 獨家 獨處 獨裁 獲准 獲取 獻 率 率先 玩伴 玩弄 珍藏 珠寶 現任 現況 現狀 現行 現身 理念 理會 理財 琢磨 瑕疵 瑞典 瑣事 瑣碎 環 環節 環繞 環顧 瓦解 瓶頸 瓷器 甘 甘心 甘願 甚 甜言蜜語 生前 生平 生效 生機 生死 生殖 生母 生涯 生育 生計 產值 甦醒 用人 用以 用兵 用意 用戶 用語 甩 田園 田徑 由來 甲 甲板 男子漢 界定 界線 界限 畏懼 留心 畢生 略 畫作 畫像 畫分 異口同聲 異國 異性 異議 當下 當前 當家 當真 當眾 畸形 疊 疏忽 疏散 疏遠 疏離 疑心 疑惑 疑慮 疤痕 疫苗 疲憊 疲累 疾 病例 病因 病態 病症 病變 症候群 痊癒 痛心 痴 瘟疫 瘡 療效 癡 癥結 癱瘓 登場 登陸 發亮 發佈 發作 發光 發射 發布 發怒 發愁 發掘 發放 發洩 發火 發狂 發病 發聲 發芽 發酵 發霉 白痴 白癡 白白 白費 百姓 皺紋 盛 盛大 盛行 盛開 盜 盟友 盡心 盡情 盡頭 監控 監獄 盤旋 盤算 目不轉睛 目擊 目睹 目瞪口呆 目錄 盲 盲從 盲目 盲點 直徑 直立 直覺 直言 相仿 相傳 相容 相差 相應 相會 相符 相等 相繼 相見 相識 相貌 相較 相通 相連 相隔 看中 看守 看待 看板 看穿 看透 看重 真情 眨眼 眺望 眼珠 眼珠子 眼界 眼皮 眼眶 眼睜睜 眼紅 眼見 眼角 睜開 瞄 瞇 瞎 瞞 瞥見 瞧不起 瞬間 矚目 知己 知性 知情 知曉 知足 短線 短缺 石塊 石碑 研判 研讀 砰 砲 破爛 破碎 破裂 破解 破除 砸 硬碟 碰撞 碰觸 確切 碼 碼頭 磅 磚 磨練 礦產 示威 示意 祈求 祈禱 祕訣 祖國 祖宗 神情 神態 神明 神父 神經質 神色 祥和 票房 祭 祭祀 禁忌 福利 福音 禪 禮節 秀 私心 科幻 科目 秘訣 租賃 移居 移植 稀奇 稀少 稀有 稅收 程 程序 種植 種田 稱得上 稿 稿子 穀 積蓄 穩固 穩重 空前 空想 空檔1 空洞 空蕩蕩 空虛 空軍 穿透 突如其來 突發 突顯 窒息 窗簾 窮困 窮苦 立志 立法 立足 立體 章節 童話 笑咪咪 笨手笨腳 笨拙 筆下 筆友 筆墨 筆直 筆者 筆跡 等同 等級 筋 答覆 策劃 策畫 箇中 算數 管制 管家 管教 管用 管轄 節儉 節制 節約 範例 範疇 篇幅 篩選 簡化 簡潔 簡陋 簽署 簽訂 籌備 籌劃 籌畫 籠子 籠罩 籬笆 粉碎 粗暴 粗糙 粗魯 精 精密 精明 精準 精簡 精細 精緻 精美 精英 精華 精通 精進 精髓 糞 糟蹋 糧草 系列 糾正 糾纏 紀律 約束 紊亂 納悶 紓解 純淨 純潔 純真 純粹 紛爭 素材 素質 素養 紡織 索取 索性 累計 細微 細節 細緻 細胞 細膩 紳士 終場 終日 終極 終止 終生 終究 終結 結交 結實1 結實2 結巴 結帳 結晶 結業 結盟 結識 絕 絕佳 絕妙 絕非 絞 給予 統合 統統 絲毫 綁架 經典 經理人 維他命 維修 維生 維生素 維繫 綻放 綽號 緊繃 緊要 緊迫 線性 線索 緣 緣由 緣起 編寫 編織 編纂 編號 緩和 緩解 縫2 縫隙 縮 縮寫 縮短 縱1 縱2 縱使 縱容 縱橫 縱然 總監 總結 繁忙 繁殖 繁華 繁複 繩索 繪製 繳 繼 繼任 繼位 繼母 繼父 繼而 纏 纖維 缸 罩 罪名 罪犯 罪行 置身 署名 罷休 罹患 罹難 美德 美術 美術館 美觀 美貌 羞恥 羞愧 羞辱 羽毛 翌年 習得 習性 翹 翹課 翻身 翻閱 耀眼 老子 老手 老爹 老爺 老百姓 考察 考證 耍 耕作 耕種 耕耘 耗盡 耗費 耳光 耳目 耽擱 聆聽 聖人 聖經 聘用 聘請 聚焦 聞名 聯手 聯結 聯貫 聯邦 聲勢 聲明 聲望 聲稱 聲譽 聽信 肌膚 肖像 肚皮 股份 股東 背誦 背負 胎兒 胡亂 胡思亂想 胡說八道 胡鬧 胸口 胸懷 胸膛 胸襟 能耐 脂肪 脆 脈搏 脈絡 脊椎 脫口而出 脫手 脫身 脹 腐化 腐敗 腐爛 腔 腔調 腦海 腰帶 腸 腸子 膚淺 膨脹 膽固醇 膽怯 膽量 臉皮 臉譜 臉龐 臥 臥床 臥病 臨 臨床 臨終 自以為是 自動自發 自卑 自古以來 自大 自如 自始至終 自律 自此 自治 自然而然 自由自在 自發 自知 自立 自覺 自言自語 自豪 自負 自身 至極 致 致使 致力 致勝 致意 致敬 致死 致謝 臺詞 與其 與會 與生俱來 與眾不同 興致 興隆 興高采烈 舉世 舉止 舉足輕重 舒暢 舒緩 舔 舖1 舖2 舞動 舟 航海 航行 般 艱困 艱苦 艱辛 花樣 花紋 芳香 苗 若干 若有所思 若無其事 若非 苦心 苦悶 苦練 苦難 苦頭 英勇 茁壯 茫然 茫茫 草叢 草坪 草案 草稿 草藥 荒唐 荒廢 荒涼 荒謬 荒野 荷包 荷爾蒙 莊園 莫 莫名 莫名其妙 莫大 莫非 菁英 菩薩 華麗 萎縮 萬歲 萬能 萬萬 落地窗 落實 落差 落空 著1 著2 著作 著名 著實 著想 著手 著火 著迷 著重 董事 葬 葬禮 蒼蠅 蓄意 蓬勃 蓮花 蔓延 蕭條 薄弱 藉 藉機 藉由 藍圖 藥方 藥材 蘿蔔 虔誠 處2 處世 處事 處分 處境 處於 處死 處置 虛假 虛偽 虛弱 虛心 虛擬 虛榮 虛構 號召 號子 號稱 虧 虧損 蛋白質 蜿蜒 蝦米 融洽 蠟 蠢 蠻 血汗 血統 血緣 血腥 血跡 行事 行人 行列 行善 行徑 行情 行禮 行蹤 行進 行駛 衍生 術語 街角 衛星 衝2 衝刺 衝擊 衡量 衣著 衣衫 衣裳 表態 表露 衰弱 衰老 衰退 被告 裂縫 補償 補助 補救 補給 裝備 裝扮 裝潢 裸體 裹 褪色 襲擊 要領 要點 覆蓋 見聞 見證 規劃 規格 規畫 規範 視 視而不見 視聽 親信 親吻 親生 親筆 覺察 覺悟 覺醒 觀 觀感 觀望 解放 解救 解散 解析 解約 解脫 解讀 解體 觸動 觸及 觸控 觸摸 觸碰 觸覺 言語 訂定 計謀 計較 討價還價 討好 託 記憶體 記敘 記述 訣竅 設想 設施 設置 許 許久 許可 訴求 訴訟 訴說 診治 註定 註解 註釋 詐 評斷 評語 詛咒 試圖 試探 詩句 詩意 詩歌 詫異 詭異 詭計 詮釋 話筒 話語 該死 詳情 詳盡 誇大 認可 認清 認知 認輸 誓言 誘人 誘惑 語調 語音 誠信 誠如 誠心 誠意 誠懇 誠摯 誤導 說教 說穿 說笑 課題 調和 調皮 調節 調適 談判 請辭 諒解 論述 論點 諮商 諮詢 諸位 諸多 諸如 諺語 諾言 謀殺 謀生 謀略 謊言 講師 講座 講求 講理 講述 謝 謝天謝地 謝意 謠言 證人 證券 證券行 譏笑 譜 警報 警官 警惕 警覺 警訊 譯本 譯註 議員 議會 議論 議題 譴責 變形 變態 變換 變數 變更 變通 變遷 變革 讓步 讚嘆 讚揚 讚歎 讚許 讚賞 谷 豈 豎 豐收 豐滿 豐盛 象徵 豪傑 豪宅 豪華 豹 貝殼 負債 負荷 財主 財政 財經 貧乏 貧困 貧苦 貨幣 貨真價實 販售 貪婪 貪污 貫徹 責備 責怪 責罵 貴賓 貶值 買主 費心 貼切 貼心 貼身 貼近 賄賂 資助 資歷 賜予 賞識 賠償 賣命 賤 賦予 質問 質地 質疑 賬 賭注 賴 贊助 走私 赴 起伏 起先 起勁 起居 起步 起源 起火 起訴 趁機 超乎 越發 趕路 趣味 趨 趨勢 足足 足跡 跟前 跟蹤 跟進 跡象 跨越 路徑 路程 路途 跳脫 跳躍 踏實 蹄 蹤影 蹤跡 身世 身亡 身形 身為 身處 身軀 躲藏 躲避 軀體 軌跡 軌道 軍官 軍師 載2 輔佐 輔助 輕快 輕易 輕柔 輕率 輕而易舉 輕視 輕重 輝煌 輪廓 輪船 輸入 輸出 輸血 輾轉 輿論 轉化 轉型 轉折 轉機 轎 轎子 轎車 轟動 轟炸 辛勞 辜負 辨別 辨認 辭去 辮子 辯解 辯論 辯護 迄 迎合 迎面 近乎 近代史 近似 近況 返國 迫不及待 迫使 迫切 迫害 述說 迴避 迷失 迷宮 迷思 迷惑 迷戀 追問 追捕 追擊 追查 追殺 追溯 追究 追趕 追逐 追隨 退化 退縮 退讓 退路 送行 逃亡 逃命 逃脫 逃離 逃難 逆 逆轉 逍遙 逐一 逐年 途徑 逗 通信 通報 通紅 通行 通貨膨脹 通路 通車 通道 逝世 造反 造就 造訪 連任 連同 連夜 連帶 連結 連署 連聲 連貫 連連 連鎖 進修 進化 進程 進而 進軍 進食 進駐 逼真 逼近 逼迫 逾 遂 遇害 遊說 運作 運行 運輸 運轉 遍佈 遍及 遍布 過人 過問 過失 過往 過時 過活 過渡 過濾 過錯 過關 道具 道別 道士 道家 達成 違反 違法 違約 違背 遠大 遠景 遠見 適中 適宜 適度 適時 遮 遲 遲疑 遲緩 遲鈍 遵循 遵照 選定 選拔 選項 遺失 遺棄 遺漏 遺體 遼闊 避暑 避難 邀約 邊境 邊界 邊緣 邪 邪惡 部下 部署 部落 部隊 鄉土 鄉民 鄰近 配備 配對 配樂 配音 酒席 酷 醃 醒目 醜惡 醜聞 醜陋 醞釀 醫術 醫護 釋放 里 里程碑 重任 重創 重整 重演 重用 重疊 重責大任 重逢 重重 野 野外 野獸 野生 野蠻 量化 釘1 釘2 釘子 針對 鈴 銀子 銀幕 銅板 銳利 鋒利 鋪1 鋪2 鋼 錯亂 錯失 錯覺 鍛鍊 鎖定 鎮壓 鎮定 鎮靜 鑑定 鑽石 長久以來 長官 長年 長相 長線 長老 門戶 門檻 閃亮 閃光 閃爍 閃耀 閃閃 閃閃發光 閃電 閉幕 開啟 開場 開展 開幕 開張 開懷 開戰 開拓 開支 開明 開朗 開業 開槍 開盤 開端 開設 開辦 開銷 開闊 開闢 閒暇 閒話 間2 間諜 間隔 閣樓 關切 關卡 關愛 關照 關節 關連 關頭 闡述 防備 防禦 防範 防衛 防護 阻塞 阻撓 阻擋 附加 附和 附屬 附帶 附著 附錄 降臨 限定 限度 限於 陡 陣容 陣營 陰暗 陰陽 陳列 陶器 陶瓷 陶醉 陷 陷入 陷害 陸 陸軍 陽性 隆重 階 階層 階梯 隔年 隔絕 隔閡 隔離 際 隧道 隨之 隨即 隨後 隨從1 隨從2 隨心所欲 險 險惡 隱含 隱居 隱瞞 隱私 隱約 隱隱 隸屬 雁 雄 雄偉 集 集會 集權 集結 集郵 雇主 雇用 雌 雕 雕像 雕刻 雕塑 雙重 雜亂 雜草 離別 離奇 離譜 難2 難以置信 難堪 難民 難關 雪花 零星 雷射 電台 電報 電臺 震撼 霜 露天 露面 霸道 靈 靈巧 靈性 靈敏 靈魂 青 青山 青睞 靜坐 靜悄悄 靜態 靜止 靜默 非凡 面孔 面容 面目 面色 革新 鞏固 鞠躬 鞭子 韌性 音響 韻律 響亮 響應 響聲 頂尖 頂端 頂點 順勢 順從 順手 順暢 須知 預估 預感 預料 預知 預見 預設 預警 頑固 頑強 頑皮 頒 頒佈 頒布 頒獎 頒發 頓時 頗 領土 領域 領悟 領會 領軍 領隊 頭子 頭巾 頭緒 頭號 頭銜 頸 頸子 頻道 頻頻 題材 額度 願景 顛倒 顛覆 顧及 顧忌 顧慮 顫動 顫抖 顯出 顯微鏡 顯而易見 顯赫 顯露 風光 風向 風味 風土 風度 風情 風暴 風格 風波 風流 風浪 風潮 風聲 風行 飛奔 飛彈 飛揚 飛翔 飛舞 食慾 食指 食欲 食用 飲水 飼養 飽受 飽滿 飾演 養活 養育 餘地 饒 首席 首相 首要 首領 首飾 香噴噴 馬匹 馬虎 駐 駐紮 駕馭 駝背 騎士 騷動 騷擾 驅使 驅動 驅逐 驗證 驚嘆 驚嚇 驚恐 驚慌 驚歎 驚異 驚醒 驚險 驢 骨肉 骨骼 骯髒 髒兮兮 體制 體操 體格 體現 體積 體系 體認 體諒 體質 高下 高低 高原 高尚 高峰 高昂 高潮 高聳 高超 高雅 高齡 鬆弛 鬆懈 鬆散 鬍鬚 鬥爭 鬧事 鬧劇 魂 魄力 魔法 鮮 鮮活 鮮美 鮮血 鳳 鳳凰 鳴 鴿子 麻 麻木 麻痺 麻醉 麻雀 黎明 黑名單 黑社會 黑道 默契 黝黑 點滴 點燃 點綴 黨派 黯淡 鼓動 鼓吹 鼓掌 鼓舞 鼓起 齊 齊全 龍頭 龐大 龜',
+  7: '一動也不動 一團糟 一塵不染 一屁股 一席之地 一廂情願 一意孤行 一成不變 一技之長 一拍即合 一掃而空 一擁而上 一敗塗地 一文不值 一望無際 一朝 一本正經 一氣呵成 一溜煙 一無所獲 一無是處 一發不可收拾 一目了然 一眨眼 一知半解 一窩蜂 一竅不通 一等 一籌莫展 一統 一絲不苟 一網打盡 一聲令下 一臂之力 一落千丈 一見鍾情 一視同仁 一言一行 一走了之 一蹶不振 一針見血 一隅 一頭霧水 一飲而盡 一鳴驚人 三國演義 三思 三部曲 上乘 上吊 上尉 上昇 上書 上校 上策 上蒼 上陣 下人 下凡 下功夫 下嚥 下廚 下榻 下沉 下海 下筆 下級 下肚 下葬 下詔 下載 下風 不二法門 不亦樂乎 不以為意 不住 不偏不倚 不動聲色 不勝枚舉 不厭其煩 不可一世 不可同日而語 不可理喻 不可言喻 不可開交 不合時宜 不吝 不啻 不在話下 不均 不堪一擊 不堪設想 不失為 不容 不容置疑 不寒而慄 不屈不撓 不屑一顧 不愧 不懷好意 不拘 不捨 不擇手段 不支 不敵 不渝 不為所動 不為過 不由 不盡然 不相上下 不省人事 不知所云 不絕 不羈 不肖 不虞 不計其數 不謀而合 不足為奇 不遺餘力 不齒 世故 世襲 世道 世面 丘陵 丟失 並行 並行不悖 並進 並駕齊驅 中世紀 中傷 中和 中庸 中意 中樞 中用 中肯 中興 中葉 串連 主人翁 主將 主政 久留 乍 乍現 乘勢 乘涼 乘車 九霄雲外 乞求 乞討 乾2 乾坤 乾枯 乾涸 亂竄 了不得 了得 了然 了結 事例 事半功倍 事態 事端 事與願違 二話不說 互信 互惠 互通 五光十色 五彩 五彩繽紛 五金 五體投地 井井有條 井水 井然有序 亡命 亡故 亢奮 交保 交加 交差 交會 交界 交疊 交融 交配 交鋒 亦步亦趨 享福 京城 京師 亮相 人云亦云 人來人往 人像 人和 人品 人心惶惶 人本 人煙 人種 人稱 人跡 人面 仇敵 仇視 介 介於 仕途 他鄉 仗義 付諸 仙境 代勞 以期 以防萬一 仰仗 仰天 仰慕 仰頭 份外 仿效 仿照 企盼 伊 伍 伎倆 休學 休想 休憩 休止 伙計 伙食 伯爵 估量 伴奏 伶俐 伸張 伸直 伺機 似是而非 似曾相識 佇立 佈局 位居 低劣 低垂 低迷 低階 住手 佐證 佔上風 佔用 何其 何去何從 何妨 何故 何苦 余 佛法 佛門 作亂 作勢 作嘔 作樂 作物 作祟 作罷 作詩 佩帶 佯裝 佳人 佳作 佳話 佳餚 併吞 併發症 使力 使喚 使臣 侃侃而談 來來往往 來勢洶洶 來日 來龍去脈 例證 侍候 侍奉 侍從 侍衛 供養 依依不捨 依偎 依存 依戀 依樣 依次 依稀 侵擾 侵蝕 侷促 便條 俊俏 俊美 俏皮 保姆 保守派 保暖 保育 信以為真 信守 信息 信步 信誓旦旦 信譽 修整 修煉 修築 修練 修習 修道院 俯瞰 俯視 俯身 俯首 俸祿 倉皇 個頭 倍增 倒影 倒流 倒轉 倒過來 倖免 候補 倚賴 倚重 倚靠 借助 借宿 借貸 借重 借鏡 倡導 倦怠 值 假借 假冒 假名 假意 假扮 假說 偌大 偏執 偏激 偏袒 偏重 偏頗 偕 做作 做工 停擺 停放 停歇 停泊 健在 健壯 健將 健忘 健行 側目 側身 側門 偵察 偵查 偶數 偶發 偷偷摸摸 偷窺 偽善 傀儡 備感 傳世 傳人 傳令 傳喚 傳宗接代 傳神 傳輸 債券 傷疤 傷痕 傷透 傾倒1 傾倒2 傾吐 傾心 傾注 傾盆大雨 傾身 傾軋 僧侶 價位 僻靜 儀容 儀態 儀表 儉樸 償還 優厚 優柔寡斷 優渥 儲蓄 儼然 兀自 允諾 元帥 元朝 元老 充其量 充耳不聞 充飢 兆頭 兇惡 兇猛 先人 先機 先決條件 先見之明 光天化日 光影 光復 光明正大 光景 光澤 光環 光碟 光禿禿 光譜 光采 光頭 光鮮 克敵 兌現 免職 兒戲 兜 兜售 兜風 兢兢業業 入伍 入微 入手 入迷 內亂 內人 內政 內斂 內省 內陸 全力以赴 全盛 全貌 全軍覆沒 兩頰 八字 公使 公允 公家 公文 公爵 公約 公義 公諸於世 公道 公頃 兵器 典故 典籍 兼備 兼差 兼程 冒昧 冠 冠冕堂皇 冤家 冤屈 冰凍 冰山一角 冷不防 冷嘲熱諷 冷清 凋零 凌亂 凌辱 凌駕 凍結 凜然 凝固 凝望 凝神 凝結 凝重 凡夫俗子 凶惡 凶猛 凸 凹 出人意表 出使 出其不意 出土 出師 出庭 出息 出戰 出氣 出汗 出沒 出示 出神 出籠 出道 出醜 出關 出類拔萃 刁難 分外 分寸 分居 分工合作 分攤 分支 分段 分水嶺 分發 分解 分身 分道揚鑣 分門別類 分際 切割 切勿 切合 切實 切忌 切磋 切身 刑法 刑罰 列隊 初衷 判處 別出心裁 利他 利刃 利己 利弊 利誘 刮目相看 制衡 制裁 刺探 刺殺 刺穿 刺繡 刺骨 刻骨銘心 剃 削減 前世 前仆後繼 前功盡棄 前因後果 前座 前所未有 前所未見 前瞻 前衛 剎那 剔除 剖 剖析 剖開 剛強 剛毅 剝皮 剪報 剪裁 割捨 割據 割草 創始 創舉 創見 剷除 劃時代 劈頭 劊子手 力不從心 力圖 力行 功不可沒 功勳 功德 功成名就 功績 功虧一簣 加害 加油添醋 加薪 助教 勃然大怒 勇往直前 勇猛 勉力 勉勵 勒令 動容 動工 動彈不得 動怒 動筆 動能 動脈 動輒 勝仗 勝出 勝利在望 勝地 勝算 勞苦 募集 勢利 勢如破竹 勤儉 勤勉 勤於 勳章 勵志 勸導 勺 勻稱 勾勒 勾引 勾當 包涵 包管 包紮 包覆 匆促 匆匆 化作 化做 化為烏有 匪夷所思 匯票 匯集 匹2 匹敵 匹配 千奇百怪 千方百計 千真萬確 千秋 千篇一律 千言萬語 千載難逢 千里迢迢 千鈞一髮 升天 升降 半島 半晌 半途而廢 卑劣 卑微 卑賤 卒 卓著 協力 南瓜 南轅北轍 博取 博學 博愛 卜 卯足 印行 印製 印記 危難 即興 卸 卸任 卻步 厄運 厚實 厚道 厚顏 原動力 原委 原子筆 原封不動 原形 原生 原稿 原貌 原野 去向 參 參天 參差不齊 參拜 參考書 參訪 友愛 反動 反悔 反撲 反攻 反胃 反覆無常 取暖 取樣 受創 受寵若驚 受惠 受教 受用 受罪 受罰 受辱 受阻 受雇 受難 受驚 叛徒 叢生 口口聲聲 口徑 口紅 口舌 口角 口頭禪 古籍 古董 句點 另當別論 另行 叩 叫喚 叫囂 叫座 召來 召回 召集人 叮囑 可取 可望 可蘭經 史無前例 右臂 司令 司空見慣 吃喝玩樂 吃緊 吃香 吆喝 合十 合唱 合而為一 合身 吉祥 同僚 同化 同夥 同好 同心 同心協力 同義詞 名下 名作 名列前茅 名副其實 名勝 名士 名家 名望 名次 名正言順 名流 名目 名號 名門 名額 吐露 向心力 吞吞吐吐 吞噬 吞嚥 吞沒 吟唱 吟詩 含淚 含笑 含蓄 吭聲 吸吮 吸納 吹口哨 吹噓 吹奏 吹捧 吹毛求疵 吹灰之力 吼聲 呆板 呆滯 呈報 告密 告發 告示 告終 告退 周全 周密 周延 周旋 周朝 周詳 呼救 命脈 命題 咄咄逼人 咋舌 和樂 和緩 和藹 和藹可親 和顏悅色 咒語 咧嘴 咬定 咬牙 咬牙切齒 咬緊牙關 咽喉 哀嚎 哀怨 哀悼 哀愁 哀痛 哀號 哄堂大笑 哄騙 哆嗦 哉 哭哭啼啼 哭笑不得 哲人 哲理 哺乳動物 哽咽 唇舌 唐朝 唬 唯恐 唾棄 唾沫 啄 商朝 商榷 商談 問罪 啜 啜泣 啞口無言 啞巴 啟事 啟用 啟迪 啟齒 啼 啼笑皆非 善事 善後 善解人意 喉頭 喊話 喋喋不休 喜出望外 喜氣洋洋 喜訊 喝采 喧嘩 喧囂 喧鬧 喪命 喪氣 單向 單據 單薄 單身漢 單車 嗆 嗑藥 嗚呼 嗜 嗤之以鼻 嘆為觀止 嘈雜 嘉許 嘖嘖稱奇 嘟噥 嘟囔 嘴臉 嘶啞 嘻嘻哈哈 噗 器械 器皿 器重 噩耗 噴射 噴泉 嚇唬 嚎啕大哭 嚥 嚴刑 嚴加 嚴守 嚴寒 嚴峻 嚴正 嚴酷 囂張 囊括 四分五裂 四散 四書 四溢 回敬 回溯 回絕 回聲 回響 囤積 困窘 困頓 固守 圈2 圈套 國君 國庫 國情 國父 國界 圍剿 圍困 圍城 園地 園藝 圓潤 圓融 圖樣 圖謀 圖騰 土匪 土木 土生土長 土著 在所難免 在職 在行 圭臬 地基 地標 地段 地窖 地表 地道 地雷 坎坷 坐姿 坐立不安 坐立難安 坐視 坐鎮 垂掛 垂死 垂涎 垂頭喪氣 型式 埋沒 埋頭 埋頭苦幹 埋首 城池 執意 執拗 執掌 執教 執業 執筆 執行不力 培根 培植 基準 基調 堂兄 堂堂 堂而皇之 堅實 堅忍 堅稱 堅韌 堆疊 堆砌 堡壘 報以 報信 報償 報考 報表 塊頭 塑像 塗鴉 塵世 塵埃 塵封 境地 境況 境遇 墊子 墜落 增援 壓垮 壓榨 壓縮 壓軸 士氣大振 壯年 壯志 壯烈 壯碩 壯闊 壹 壽終正寢 夏朝 多媒體 多愁善感 多才多藝 多疑 多端 多難 夜幕 夜深人靜 夠格 夢寐以求 夢遊 夢鄉 夢魘 夥計 大亨 大內 大剌剌 大功告成 大可不必 大同 大名鼎鼎 大器 大失所望 大屠殺 大度 大庭廣眾 大惑不解 大手筆 大搖大擺 大本營 大業 大爺 大理石 大發雷霆 大相逕庭 大義 大老 大肆 大臣 大興土木 大難 大驚失色 大麻 天仙 天南地北 天命 天國 天壤之別 天子 天意 天方夜譚 天旋地轉 天昏地暗 天涯 天涯海角 天災人禍 天理 天皇 天經地義 天線 天翻地覆 天職 天花亂墜 天衣無縫 天資 天際 天馬行空 天鵝 太后 太子 太監 太祖 太陽穴 夫婿 夭折 央求 失事 失傳 失守 失序 失態 失手 失措 失聲 失職 失色 失足 夷平 夾帶 夾擊 夾攻 奄奄一息 奇事 奇幻 奇數 奇景 奇觀 奇遇 奈何 奉 奉勸 奉承 奉養 奏摺 奏章 契合 奔放 奔流 奔逃 奔騰 奚落 奠基 奢望 奧妙 奪目 奮不顧身 奮勇 奮發 奮起 奴役 奴才 奸臣 奸詐 好受 好歹 好生 好端端 好色 好說 好逸惡勞 如出一轍 如實 如常 如影隨形 如數家珍 如日中天 如法炮製 如火如荼 如釋重負 如願以償 妒忌 妙用 妙計 妾 始作俑者 始料未及 始末 始祖 始終如一 委任 委婉 姻緣 威信 威勢 威嚇 威望 威武 威風 威風凜凜 娓娓道來 娘 婉拒 婉轉 婚約 媲美 嫉惡如仇 嫌惡 嫌棄 嫌犯 嫻熟 嬉戲 嬉鬧 嬌 子嗣 子民 字形 字裡行間 字跡 字面 存亡 存留 存疑 孜孜不倦 孝心 孝敬 孝道 孤僻 孤兒院 孤寂 孤島 孤苦 孤身 孤軍 孤零零 孩子氣 孩提 孰 學分 學年 學理 學養 學齡 宅邸 守候 守口如瓶 守護神 守門 安分 安居樂業 安息 安插 安放 安於 安樂 安然 安然無恙 安眠藥 安詳 安身立命 安逸 宋朝 完結 宏亮 宏偉 宏大 宗師 官吏 官府 官能 官邸 定局 定案 定睛 定罪 定論 定額 定點 宜人 客套 宣判 宣導 宣戰 宣洩 宣讀 宦官 宮廷 宮殿 宰割 宰相 宴席 宴請 家務事 家喻戶曉 家居 家常 家常便飯 家徒四壁 家業 家畜 家破人亡 家計 家門 容光煥發 容顏 宿 宿命 寄予 寄居 寄望 寄生 寄生蟲 密友 密室 密密麻麻 密布 密謀 富含 富庶 富於 富饒 富麗堂皇 寒心 寒意 寒暄 寒氣 寒顫 寓意 寓所 察言觀色 寥寥 寥寥無幾 實事求是 實惠 寨 審問 審慎 審理 審訊 審議 寫照 寬慰 寵信 寵兒 寶劍 寶島 封號 射殺 將士 專攻 專文 專橫 專精 專職 尊卑 尊崇 尊榮 尊稱 尋思 尋訪 對望 對症下藥 對聯 導航 導覽 導讀 導遊 小名 小品 小節 小題大作 少之又少 少婦 少校 尖酸 尚且 尚可 就事論事 就寢 就緒 尾端 尾隨 局外人 居心 居高臨下 屈從 屈膝 屈辱 屋簷 屍首 屍骨 屏息 屏障 展望 展翅 屢屢 屢見不鮮 層出不窮 履歷 屬實 山岳 山嶺 山巒 山河 山珍海味 山腰 山野 山麓 屹立 岌岌可危 岩壁 峭壁 崇敬 崎嶇 崩塌 嵌 嶄露頭角 巍峨 川流不息 巢穴 工整 左右手 左思右想 左派 左鄰右舍 巧思 巧遇 巨著 巫婆 巫師 差遣 已然 巴不得 巴結 市井 市容 市郊 布局 布條 帆布 帖 帝王 師資 席捲 帳目 帶過 常年 常情 常理 幢 幫派 平分 平反 平定 平實 平平 平庸 平復 平心靜氣 平房 平易近人 平淡無奇 平生 平白 平素 平緩 平衡點 平順 年事 年復一年 年華 幸災樂禍 幹練 幻影 幻滅 幻燈片 幽暗 幽靜 庇護 床舖 床鋪 序 序列 序幕 序曲 序言 底子 底細 店主 店舖 店鋪 府上 座右銘 座談 庶民 庸俗 廊 廝殺 廟堂 廢寢忘食 廢止 廣博 廳堂 延宕 延攬 建言 弊病 弊端 式微 引人入勝 引介 引以為傲 弦 張口 張揚 張牙舞爪 張羅 強2 強加 強勁 強固 強姦 強求 強項 彆扭 彈簧 彈藥 彈跳 彙編 形塑 形形色色 形影不離 形貌 形體 彬彬有禮 影射 影藝 彼時 往年 征戰 待人接物 待命 律動 後事 後勤 後塵 後宮 後患 後生 後盾 後裔 後記 後輩 徐徐 徒勞無功 徒增 徒步 徒然 得3 得不償失 得了 得宜 得心應手 得志 得意忘形 得意洋洋 得當 得逞 得道 從天而降 從容不迫 從政 從業 從軍 御史 御用 復古 復發 循序漸進 微乎其微 微薄 徵召 德性 德行 徹頭徹尾 心不甘情不願 心儀 心切 心力交瘁 心口 心安理得 心平氣和 心弦 心志 心念 心悅誠服 心慌 心房 心曠神怡 心機 心灰意冷 心照不宣 心煩意亂 心眼 心知肚明 心神不寧 心窩 心結 心緒 心肝 心腹 心花怒放 心血來潮 心術 心路歷程 心軟 心酸 心防 心驚肉跳 忍氣吞聲 忐忑不安 志同道合 志士 志業 忘卻 忘恩負義 忘情 忘懷 忠厚 忠心耿耿 忠於 忠臣 忠貞 忿忿不平 怒氣沖沖 怒目 怒罵 怔 思忖 思慮 思量 怠惰 怠慢 急劇 急功近利 急轉直下 急迫 急遽 性交 怨天尤人 怨懟 怨氣 怪胎 怪誕 怯懦 恐懼症 恐龍 恣意 恥笑 恥辱 恩師 恩怨 恩情 恩惠 恩賜 恫嚇 恰如其分 悄悄話 悄然 悉心 悉數1 悉數2 悔恨 悔改 悠哉 悠悠 悠揚 悠然 悠遊 患難 悲壯 悲情 悲憤 悲苦 悵然 悶氣 悸動 悼念 悽慘 情不自禁 情事 情場 情急 情意 情慾 情懷 情欲 情理 情調 惆悵 惟恐 惡名 惡果 惡棍 惡狠狠 惡行 惡言 惦記 惱人 惱火 惱羞成怒 惶恐 惹惱 惹禍 惺忪 愁容 愁眉苦臉 愁苦 愈發 意境 意旨 意氣 意氣風發 意謂 愕然 愚笨 愛不釋手 愛恨 愛戴 愛撫 愛滋病 愜意 感佩 感召 感同身受 感官 感念 感觸 愧疚 慈母 慈祥 態勢 慘不忍睹 慘劇 慘死 慘烈 慘狀 慘白 慢條斯理 慣 慣性 慣於 慧眼 慨然 慰藉 慵懶 憂心忡忡 憎惡 憐惜 憐愛 憑空 憤世嫉俗 憤恨 憤慨 憤憤不平 憤懣 憧憬 懇切 懈怠 應允 應急 應戰 應聲 應運而生 應邀 應驗 懊悔 懦夫 懲治 懲處 懶洋洋 懷恨 懷舊 懸殊 懸疑 成事 成婚 成性 成文 成群結隊 成行 我行我素 戒備 戒嚴 戒律 戒慎 截斷 戰亂 戰友 戰士 戰局 戰慄 戰戰兢兢 戰果 戰況 戰火 戰線 戰艦 戲弄 戲曲 戲碼 戲稱 戳破 所以然 所向無敵 所有人 所見所聞 手杖 手筆 手舞足蹈 手足無措 手銬 才子 才學 才氣 才貌雙全 扎根 扒1 扒2 打住 打垮 打壓 打拚 打拼 打探 打滾 打理 打結 打趣 打退堂鼓 打雷 打點 扣除 扭頭 扯上 扳 批發 扼殺 扼腕 扼要 承接 承繼 承蒙 承載 承辦 抄襲 抄錄 把戲 把手 把持 把柄 把玩 抑或 抑揚頓挫 抑鬱 抒情 抒發 投宿 投擲 投稿 抗生素 抗衡 折服 折衷 折返 披肩 披露 抬頭挺胸 抱頭 抵押 抵消 抵禦 抵銷 抹殺 抹煞 押 抽動 抽取 抽筋 抽籤 抽絲剝繭 抽身 拂 拄 拆散 拆穿 拆解 拈 拉攏 拍案 拐彎抹角 拔擢 拔腿 拔腿就跑 拔除 拖拖拉拉 拖累 拘泥 拘禁 拘謹 拙劣 招惹 招搖 招收 招數 招架 招致 拜會 拜讀 拮据 拱 拱手 拳打腳踢 拳擊 拴 拷打 拼湊 拿捏 持之以恆 持家 持平 指使 指指點點 指日可待 指明 指正 指稱 指認 指針 按兵不動 按捺 按理 按部就班 按鍵 挑2 挑撥 挑逗 挖苦 挨家挨戶 振動 振振有詞 振興 挺拔 挺立 挺身而出 挽 挽留 挾持 捅 捆綁 捉拿 捉摸 捌 捐獻 捕獲 捧場 捫心自問 掀 掃興 掃蕩 掃視 授予 掉以輕心 掉頭 掌 掌心 排山倒海 排序 排放 排解 排遣 掙1 掙2 掛帥 掛念 掠奪 採收 採行 探問 探尋 探查 探求 探測 探聽 探視 探親 探訪 探詢 探頭 接口 接掌 接洽 接濟 接管 接縫 接續 接聽 接踵而來 接踵而至 接軌 控管 推卸 推想 推手 推敲 推波助瀾 推演 推移 推算 推諉 推辭 推陳出新 掩埋 掩藏 掩護 措手不及 措詞 措辭 描 提取 提心吊膽 提振 提攜 提煉 提筆 插話 揚棄 揚言 揚長而去 揣摩 揣測 揪 揭曉 揭櫫 揭示 揭穿 揮之不去 揮灑 揮霍 援引 揶揄 搓揉 搔 搖搖欲墜 搖曳 搖身一變 搗 搗亂 搜刮 搞混 搞砸 搥 搪塞 搬遷 搭建 搭救 搶眼 摒棄 摒除 摧殘 摩登 摯友 摯愛 摸黑 摻 摻雜 撇1 撇2 撇開 撐腰 撒嬌 撒手 撕裂 撞見 撤回 撥弄 撫育 播種 撮 撰文 撰述 撲克牌 撲滅 撲通 撲鼻 撻伐 撼動 撿拾 擁戴 擁立 擄 擄獲 擅於 擊垮 擊潰 擊破 擊退 操勞 操守 擒 擔保 擔負 據以 據實 據悉 擰1 擰2 擱下 擱置 擴建 擴音器 擺佈 擺布 擺明 擺盪 攀升 攀登 攀談 攔截 攙扶 攜手 攪和 攫取 攬 支支吾吾 支流 支離破碎 收割 收場 收尾 收據 收支 收斂 攸關 改口 改嫁 改建 改頭換面 攻佔 攻克 攻訐 放大鏡 放射 放映 放牧 放肆 放蕩 放逐 政令 政敵 政見 政體 故人 效勞 救星 救濟 敗壞 敗退 敗露 敘舊 教主 教化 教士 教父 敝 散漫 敦促 敦厚 敬仰 敬業 敲定 敲擊 敲詐 整治 整裝 敵不過 敵手 敵視 數一數二 數以千計 數落 斃 文壇 文教 文武百官 文稿 文豪 文采 文雅 文集 文風 斐然 斗 斗大 料想 斟 斟酌 斤斤計較 斬斷 斬釘截鐵 斬首 斯文 新潮 新版 斷氣 斷言 斷送 方圓 方正 方程式 於事無補 施予 施以 施捨 施政 施肥 旁白 旅居 旋即 旋風 既得利益 日前 日復一日 日新月異 日曬 日積月累 日誌 旦夕 旨意 旬 旭日 昂然 昂首 昇華 明令 明媚 明快 明朗 明朝 明理 明目張膽 明說 明證 昏睡 易如反掌 易經 星座 星空 星辰 時事 時局 時有所聞 時程 時裝 晉升 晉朝 晉見 晦暗 晨曦 晨間 景仰 景況 景致 晴天霹靂 晶片 晶瑩 智慧型 晾 暈2 暈眩 暈頭轉向 暑氣 暗地 暗藏 暗號 暢快 暢談 暫且 暫緩 暮色 暱稱 暴君 暴怒 暴戾 暴政 暴漲 暴虐 暴跳如雷 曇花一現 曙光 曠野 曰 曲2 更2 更動 更形 更替 更衣 更迭 書呆子 書目 書評 曾幾何時 曾祖父 會同 會心 會見 月色 有利可圖 有勁 有失 有心人 有意無意 有朝一日 有條不紊 有樣學樣 有氣無力 有生之年 有礙 有聲有色 有說有笑 有道 有鑑於此 服刑 服役 服膺 服輸 朕 朗誦 望塵莫及 朝廷 朝拜 朝政 朝氣 朝聖 朝陽 期滿 期貨 木偶 木樁 未嘗 未婚夫 未婚妻 未雨綢繆 末尾 本位 本末倒置 本色 朱 杏仁 杜撰 杜絕 東倒西歪 東山再起 松林 松鼠 枉然 枕 林林總總 林立 果決 枝幹 枝節 枯竭 枯萎 枯黃 架勢 枷鎖 柒 柔弱 柔情 柔順 查證 查閱 柳樹 柴火 校對 校舍 栩栩如生 核准 核定 核對 核桃 根據地 根植 根深柢固 根深蒂固 根除 格格不入 格言 格調 栽種 桂冠 案情 桎梏 條子 條文 梳理 棍棒 棗 棚 棟樑 森嚴 棲息 棲身 植物人 業已 極權 極為 楷模 概括 概略 榮獲 榮華富貴 榻榻米 槍斃 槍枝 槍殺 槓桿 槽 樂不可支 樂子 樂此不疲 樂章 樑 標本 標榜 標竿 樞紐 模子 模稜兩可 樹梢 橋牌 機動 機敏 機警 機遇 機關槍 機靈 橢圓形 橫掃 橫生 橫衝直撞 檢舉 檢閱 檯面 檳榔 櫻花 權位 權衡 權貴 欠佳 次等 欣喜若狂 欺凌 欺壓 欺瞞 款項 歇息 歇斯底里 歉疚 歌謠 歌頌 歡快 歡愉 歡欣 歡欣鼓舞 止痛 止痛藥 正事 正人君子 正值 正宗 正比 正氣 正派 正色 正軌 正途 正道 正門 正題 此起彼落 步履 步步為營 武士 武將 武斷 武林 武術 歧見 歷久不衰 歷來 歷歷在目 歷盡 歸咎 歸宿 歸屬 歸途 死去活來 死命 死寂 死氣沉沉 死胡同 死裡逃生 死訊 死黨 殊不知 殘存 殘害 殘局 殘廢 殘殺 殘缺 殘餘 殘骸 殲滅 殷切 殷勤 殺人犯 殺戮 殺機 殺身 殺頭 殿 毀壞 毀損 毀於一旦 毅然 毋寧 母性 母校 母體 每況愈下 毒害 比劃 比比皆是 比照 毛皮 毛骨悚然 毫 民情 民謠 氣壓 氣度 氣急敗壞 氣惱 氣球 氣魄 水利 水到渠成 水壩 水晶 水草 水落石出 汁液 求之不得 求取 求教 求診 求證 求醫 求饒 汗流浹背 汗珠 汙穢 汝 江水 江河日下 污泥 污穢 汪洋 決意 決然 決裂 決鬥 沉吟 沉寂 沉悶 沉沒 沉淪 沉溺 沉澱 沉甸甸 沉痛 沉穩 沉著 沉醉 沉靜 沒命 沒完沒了 沖淡 沙地 沙場 沙龍 河谷 河道 沸沸揚揚 油然而生 油燈 油畫 油脂 治本 治標 沼澤 沾沾自喜 沿街 沿襲 泉湧 泉源 法力 法定 法術 泛指 泛濫 泛黃 泡影 泡泡 泡湯 波及 波折 波瀾 泥沙 泥沼 泥淖 泥濘 注射 注目 泰然自若 洗刷 洗劫 洗滌 洗禮 洗腦 洞察 洞悉 津津樂道 洩氣 洩露 洪流 活路 活蹦亂跳 活靈活現 派別 派頭 派駐 流亡 流放 流於 流星 流竄 流落 流轉 流連 浩劫 浩大 浩浩蕩蕩 浩瀚 浪子 浪花 浮動 浮生 浮誇 浮躁 浮雲 海嘯 海域 海岸線 海濱 浸淫 消弭 消散 消沉 消瘦 消磨 消退 消長 涉嫌 涉水 涉獵 涵義 涵養 涼鞋 淋漓 淋漓盡致 淒厲 淒慘 淘氣 淚流滿面 淚珠 淡忘 淡然 淡薄 淪落 淪陷 淫 深信不疑 深入淺出 深奧 深廣 深思熟慮 深惡痛絕 深植 深究 深覺 深造 深邃 深重 深鎖 深陷 淵博 淵源 混入 混沌 混濁 淺薄 淺顯 添購 清一色 清廉 清朝 清秀 清算 清風 清高 渙散 減損 渡船 渲染 游擊 游移 渺茫 渾然 渾身解數 湊熱鬧 湊近 湍急 湖泊 湛藍 湧現 源流 源源 溢 溫床 溫情 溫習 溫順 溫飽 溶化 溶解 溺死 溼潤 滄桑 滅頂 滋潤 滋生 滋長 滋養 滑行 滔天 滔滔 滯留 滲入 滲透 滴水 滾燙 滿溢 滿載 漁船 漂泊 漂流 演繹 演習 演藝 演進 漠然 漠視 漢代 漢子 漢文 漣漪 漫不經心 漫天 漫漫 漫遊 漸次 潛伏 潛心 潛移默化 潦倒 潦草 潰敗 潺潺 澎湃 激增 激憤 激戰 激昂 激素 激賞 濁 濃烈 濃重 濕潤 濫 濺 灌木 灌木叢 灌溉 灌輸 火冒三丈 火勢 火星 火柴 火熱 火爐 火紅 火藥 火速 灰燼 灶 灼熱 灼見 災情 炕 炸藥 為伍 為宜 為害 為所欲為 為時已晚 為非作歹 烈士 烈日 烈火 烈酒 烙印 烽火 焉 焚毀 焚香 無上 無中生有 無依 無價 無動於衷 無可厚非 無可救藥 無地自容 無奇 無影無蹤 無往不利 無微不至 無怨無悔 無怪乎 無恙 無憂 無懈可擊 無懼 無拘無束 無故 無暇 無法無天 無濟於事 無畏 無稽之談 無窮無盡 無端 無精打采 無緣 無緣無故 無聲無息 無與倫比 無虞 無計可施 無謂 無賴 無足輕重 無遠弗屆 無邊無際 無邪 無量 無門 焦距 煉獄 煙囪 煙消雲散 煞1 煞2 煞有介事 煤炭 煥然一新 煥發 照單全收 照應 照耀 煩悶 熊熊烈火 熟讀 熱戀 熱淚 熱淚盈眶 熱絡 熱誠 熱騰騰 熾熱 燒毀 營救 營生 爐灶 爭先恐後 爭奪戰 爭氣 爭端 爭鬥 爵位 爹 爽朗 爾後 片面 版圖 版面 牡丹 牢不可破 牢固 牢獄 牢靠 牧場 物色 牲口 牴觸 特例 特務 特寫 特技 特立獨行 特約 特長 牽引 牽強 牽扯 牽掛 牽絆 犀利 犁 犒賞 狂亂 狂妄 狂飆 狐疑 狠心 狠毒 狡詐 狩獵 狹義 狹長 狼吞虎嚥 狼狽不堪 猖獗 猙獰 猛攻 猛獸 猜忌 猜疑 猶疑 獎狀 獎章 獨享 獨佔 獨具 獨創 獨占 獨居 獨斷 獨當一面 獨行 獨身 獨門 獨霸 獲悉 獲益 獲益良多 獻身 玄機 玄關 率兵 王位 王宮 王府 王朝 王爺 王牌 玖 玩偶 玩味 玲瓏 珊瑚 珍品 珍寶 珍愛 理事 理當 理直氣壯 理睬 琳瑯滿目 瑰麗 璀璨 環抱 環環相扣 環視 瓜分 瓜葛 瓢 瓣 瓦 甘甜 甘蔗 甚或 甜頭 甜食 生人 生兒育女 生性 生息 生根 生氣勃勃 生生不息 生疏 生硬 生路 生靈 生龍活虎 用武之地 甫 甭 由衷 男女老幼 畏縮 畔 留名 留存 留守 留待 留情 留戀 留神 畜牧 畜生 畝 畢露 畫筆 畫龍點睛 異同 異己 異想天開 異曲同工 異樣 異狀 異端 異鄉 當務之急 當差 當機立斷 當權 當紅 當頭 當頭棒喝 疆土 疆域 疆界 疏導 疏於 疑似 疑懼 疑神疑鬼 疑點 疙瘩 疲乏 疲憊不堪 疲於奔命 疼惜 疾苦 病入膏肓 病危 病榻 病歷 病理 病魔 痙攣 痛不欲生 痛哭流涕 痛斥 痛楚 瘤 瘦削 瘧疾 療傷 療癒 療程 療養 療養院 癖好 癱 癲癇 登基 登載 登門 發人深省 發慌 發揚 發揚光大 發源地 發癢 發號施令 發言人 發跡 發難 發飆 發麻 白晝 白皙 白皮書 白眼 白花花 白話 白領 白髮蒼蒼 百思不解 百態 百科全書 百般 皆大歡喜 皇上 皇冠 皇太后 皇室 皇宮 皇家 皮毛 皮球 皮肉 皮革 皺眉 皺眉頭 盅 盆地 盎然 盛世 盛事 盛名 盛宴 盛怒 盛況 盛產 盛裝 盜賊 盞 盟軍 盡其所能 盡失 盡忠 盡興 盡責 監察 監牢 監禁 監護人 盤問 盤據 盤踞 目眩 目送 直截了當 直指 直挺挺 直率 直視 相依為命 相向 相告 相安無事 相對論 相左 相干 相思 相戀 相接 相提並論 相異 相知 相稱 相約 相聚 相親相愛 相讓 相距 相輔相成 相逢 相間 盾牌 省事 省吃儉用 省得 省思 省略 眉目 眉開眼笑 看準 看管 真切 真摯 真義 真諦 眷屬 眷戀 眼球 眼簾 眼色 眼花撩亂 眾所周知 眾所皆知 眾目睽睽 督促 督導 睫毛 睿智 瞄準 瞅 瞟 瞠目結舌 瞬息萬變 瞭望 瞭若指掌 瞳孔 瞻仰 矗立 矜持 矣 知心 知悉 知會 知音 矯健 石板 石磨 石階 砍伐 研習 研議 破例 破口大罵 破敗 破曉 破案 破滅 破獲 破綻 硬仗 硬朗 硬梆梆 硬生生 硬著頭皮 碎裂 碧綠 碩大 碰壁 碳 確鑿 磋商 磐石 磕頭 磚塊 磚頭 磨滅 磨難 礙事 礙於 礦 示弱 示眾 社稷 社論 祂 祈福 祕方 祖傳 神像 神往 神志 神智 神氣 神祇 神職 神迷 神通 神遊 神采 神采奕奕 禁不起 禁令 禁錮 禍害 禍福 福祉 禪宗 禪師 禮教 禮讓 禮遇 禽獸 禿頭 秀才 秀麗 私利 私塾 私奔 私家 私密 私有 私生活 私自 秉持 科舉 秘方 秤 秦朝 稀 稀奇古怪 稀爛 稀疏 稀罕 稀薄 稀鬆 稍作 稚嫩 稟告 稟報 稠 稠密 稱2 稱奇 稱心 稱職 稱號 稱許 稱謂 稱道 稱霸 稱頌 稻米 稻草 積壓 積存 積木 積水 積雪 穩健 穩當 空前絕後 空曠 空檔2 空無一人 空空如也 空缺 空襲 空隙 穿插 穿梭 突兀 突擊 突襲 突變 突飛猛進 窗台 窘 窘境 窘迫 窟窿 窠臼 窩囊 窩心 窮鄉僻壤 窺探 窺視 竄 竅門 竊喜 竊竊私語 竊笑 竊賊 立功 立意 立於 立竿見影 立論 立足點 章法 竭力 竭盡 端倪 端正 端莊 端視 端詳 競相 竹竿 笑容可掬 笑柄 筆名 筆法 筆畫 筆觸 筆調 等號 筋疲力盡 筋疲力竭 筋骨 策動 筵席 算盤 算計 管束 管線 箭步 節拍 節骨眼 範本 篇章 篤信 篤定 篳路藍縷 簇擁 簍 簡明 簡樸 簡略 簡要 籌措 籌辦 籌錢 籠絡 籠統 粉刷 粉末 粉筆 粉身碎骨 粉飾 粗俗 粗壯 粗獷 粗略 粗聲粗氣 粗野 粟 精光 精兵 精巧 精於 精湛 精疲力盡 精疲力竭 精益求精 精神抖擻 精良 精銳 精闢 精靈 糞便 糾結 糾葛 紀元 約略 約莫 紅塵 紅暈 紅潤 紋路 紋身 納稅 納粹 純樸 純正 純然 純熟 紗 紙上談兵 紛亂 紛擾 紛飛 素有 素色 索求 索賠 紮 紮實 紮營 累2 累累 累贅 細密 細想 細數 細語 細說 細讀 細部 終了 終其一生 終年 終歸 終至 絆 絆腳石 結伴 結案 結語 絕倫 絕境 絕少 絕技 絕招 絕無僅有 絕症 絕跡 絕頂 絞盡腦汁 絡繹不絕 絢爛 絢麗 絨毛 統帥 統御 統率 統籌 統領 絲綢 絲線 綑綁 經商 經年累月 經文 經書 綠油油 綠豆 綢緞 綱領 網羅 綽綽有餘 綿延 綿綿 綿羊 緊張兮兮 緊接 緊湊 緊縮 緊追不捨 緊鄰 緘默 線路 締結 締造 編入 編制 編排 編造 緩步 緬懷 練就 縈繞 縝密 縫紉 縫製 縮影 縮減 縱情 縱火 縱身 縷 總歸 總署 總量 繁多 繁星 繁瑣 繁茂 繁衍 繁重 織布 繚繞 繞行 繞道 繡 繫於 繳交 繳納 繽紛 纏綿 纏繞 纏身 纏鬥 纖細 缺憾 罪孽 罪狀 罪過 罪魁禍首 置之不理 罷手 罷黜 羅盤 羈絆 美名 美意 美色 美譽 羔羊 羞怯 羞澀 群聚 義憤填膺 義氣 義無反顧 羹 羽翼 翌日 習以為常 習氣 翠綠 翩翩 翱翔 翻來覆去 翻新 翻版 翻轉 翻騰 翼 老去 老套 老將 老派 老生常談 老練 考古 考核 耐人尋味 耐用 耕田 耗損 耳提面命 耳熟能詳 耳目一新 耳聞 耳語 耽溺 耿直 耿耿於懷 聊勝於無 聖地 聖旨 聖潔 聖賢 聚精會神 聚落 聯名 聯姻 聯軍 聰慧 聰穎 聲嘶力竭 聲援 聲浪 聲色 聳動 聳立 聳肩 職守 職能 聽取 聽命 聽天由命 聽筒 聽講 肅然起敬 肅穆 肆 肆無忌憚 肆虐 肉眼 肝臟 肥大 肥料 肥沃 肺結核 肺腑 背書 背棄 背脊 背道而馳 背離 胡作非為 胡扯 胡言亂語 胳膊 胸有成竹 胸脯 能事 能手 脅迫 脈動 脫俗 脫口 脫水 脫穎而出 脫節 脫胎換骨 脫落 脫逃 腐朽 腐蝕 腦殼 腫瘤 腮 腳掌 腳本 腳踏實地 腹瀉 膜拜 膝下 膠著 膽小鬼 膽戰心驚 膽識 膾炙人口 臀 臆測 臉盆 臉蛋 臣子 臣服 臨危 臨近 自作主張 自來 自修 自告奮勇 自命不凡 自圓其說 自已 自得 自得其樂 自怨自艾 自愛 自憐 自救 自暴自棄 自欺欺人 自毀 自滿 自白 自盡 自相矛盾 自知之明 自若 自衛 自許 自重 臭氣 至親 至高無上 致命傷 致富 致歉 致詞 臻 舀 與世隔絕 與日俱增 與時俱進 興亡 興味 興旺 興沖沖 興盛 興致勃勃 興衰 舉世聞名 舉凡 舉目 舒坦 舒展 舖設 舖路 舖陳 舞步 航線 舵 船艙 艦隊 良久 良善 良方 良機 良知 良藥 艱澀 艱鉅 色澤 色調 芥蒂 芬芳 花卉 花叢 花招 花白 花色 花花公子 花言巧語 芳心 芽 苗頭 苛刻 苛求 苛責 苟且 苟同 苟延殘喘 苦不堪言 苦口婆心 苦差事 苦幹 苦思 苦戰 苦於 苦楚 苦水 苦海 苦澀 苦衷 苦讀 英明 茂密 茂盛 茲 茶几 草創 草擬 草率 草皮 荊棘 荒地 荒山 荒蕪 荒誕 荷 莊嚴 莊稼 莊重 莖 莞爾 莫測 莽夫 莽撞 菊 菜餚 菜鳥 華貴 萌生 萌芽 萬世 萬全 落寞 落幕 落得 落成 落敗 落腳 落荒而逃 落魄 著3 著力 著地 著眼 著稱 著落 著述 葫蘆 葬身 蒙 蒙受 蒙羞 蒙蔽 蒞臨 蒸氣 蒸發 蒸蒸日上 蒼天 蒼老 蒼茫 蓄 蓋世 蓬頭 蓬鬆 蔑視 蔚為 蔚藍 蕩然無存 薪火 薰 薰陶 藉助 藉故 藍領 藏匿 藏身 藝品 藝文 藤蔓 藥廠 藩籬 蘊含 蘊藏 蘭花 蘸 虎視眈眈 處女 處心積慮 處所 虛名 虛幻 虛無 虛空 號2 號令 號角 虧欠 虹 蚯蚓 蛛絲馬跡 蛻變 蜂擁 蜷曲 蜷縮 螃蟹 融會貫通 蟑螂 蟹 蠕動 蠢蠢欲動 蠱惑 蠻橫 蠻荒 血淋淋 血淚 血脈 血色 行使 行家 行文 行賄 行軍 街友 街坊 衙門 衛兵 衝勁 衝撞 衣冠 衣襟 表彰 表徵 表揚 表白 表象 表述 衰微 衰敗 衰落 衷心 袍 袒護 袖口 袖手旁觀 被單 被窩 裁員 裁決 裁減 裂痕 裊裊 補貼 補足 裝修 裝束 裝模作樣 裝設 裸露 裹足不前 褻瀆 襤褸 襯托 襲 要事 要件 要塞 要害 要犯 要脅 要角 要訣 覆亡 見不得人 見地 見怪不怪 見效 規勸 規章 規避 覓食 視察 視網膜 視若無睹 視角 親事 親王 親耳 親臨 覬覦 觀摩 觀測 觀照 觀眾席 角力 解剖 解圍 解惑 解雇 觸犯 言詞 言辭 訂立 計數 計策 計量 討伐 訓斥 訓練有素 訓話 訓誡 託付 記取 記性 記憶猶新 設宴 設身處地 設防 設限 許諾 訴諸 診療 註明 詆毀 詐欺 評分 評判 評定 評比 評鑑 詞典 詞句 詞語 試煉 詩書 詩集 詭譎 詳加 詼諧 誅殺 誇口 誇耀 誇讚 認命 認證 誓死 誘使 誘因 誘發 語句 語彙 語無倫次 語重心長 誠心誠意 誣陷 誤入歧途 誤差 誦讀 說明書 說理 說詞 說辭 誹謗 調侃 調子 調度 調換 調理 調解 調配1 調配2 調養 諂媚 諄諄 談何容易 談吐 談心 談情說愛 請益 請示 請願 論壇 論定 論斷 論調 論證 諧音 諭旨 諳 諸侯 謀取 謀害 謀求 謀面 謎團 謎底 謎樣 謎語 謎題 謙卑 謙和 謙遜 講授 謝絕 謠傳 謹 謹守 謾罵 譁然 證詞 譏諷 識破 警戒 警車 議事 議論紛紛 護衛 護身符 護送 變化多端 變局 變幻 變故 變本加厲 變法 變異 變色 變質 讚不絕口 讚譽 讚頌 豁然開朗 豁達 豈止 豌豆 豎立 豐功偉業 豐厚 豐沛 豐碩 豐足 豐饒 豔陽 豔麗 豢養 豪氣 豪爽 豪邁 豪門 貓頭鷹 財源 貧民 貧民窟 貧瘠 貧賤 貨色 貪圖 貫穿 貫通 責問 責無旁貸 責難 貯存 貳 貴人 貴妃 貶 貶抑 費勁 費解 貿然 資質 資遣 賞心悅目 賞賜 賠罪 賢慧 賢明 賣弄 賦 賦稅 質感 質料 質詢 賭徒 賭氣 賴以 購置 賽車 賽馬 贈與 贖 贖罪 赤手空拳 赤裸 赦 赦免 赫然 赫赫 赫赫有名 走下坡 走人 走失 走投無路 走樣 走訪 走運 起司 起因 起居室 起死回生 起用 起疑 起立 起義 起舞 起色 起草 起落 起頭 趁勢 超凡 超然 超群 超脫 趕工 趣事 趨前 足見 跋扈 跋涉 跌跌撞撞 跪拜 路標 路燈 跳蚤 跺腳 踉蹌 踏板 踐踏 踮 踱步 踴躍 踹 蹂躪 蹊蹺 蹙 蹣跚 蹦 蹬 躁動 躊躇 躋身 躡手躡腳 身不由己 身受 身孕 身家 身居 身手 身敗名裂 身教 身段 身體力行 軍備 軍士 軍心 軍政 軍法 軍營 軍艦 軍閥 軒然大波 軟禁 軸心 軼事 較量 輕信 輕巧 輕忽 輕描淡寫 輕撫 輕盈 輕舉妄動 輕蔑 輕言 輕飄飄 輝映 輟學 輪番 輪迴 輸家 輻射 轉世 轉學 轉念 轉手 轉捩點 轉瞬 轉載 轉述 轉達 轟動一時 轟然 轟轟烈烈 轟隆隆 辛勤 辛辣 辛酸 辭世 辭典 辭別 辭彙 辯稱 辯證 辯駁 辱罵 農舍 農莊 迂迴 迅雷不及掩耳 迎刃而解 迎向 迎娶 迎戰 近在咫尺 近親 近郊 迥然不同 迥異 迫不得已 迫在眉睫 迫於 迴旋 迴盪 迴路 迴響 迷惘 迷濛 迷途 迷霧 追憶 追根究柢 退下 退伍 退位 退卻 退居 退役 退還 退隱 送命 逃之夭夭 逃竄 逃逸 逆來順受 逆向 逆境 逆流 透徹 透支 透視 透頂 逐字 途經 逕自 逗留 逗趣 通則 通商 通婚 通宵 通明 通曉 通病 通稱 通緝 通達 逞 逞強 造作 造化 造影 造福 造詣 造謠 逢迎 連年 連日 連根拔起 連環 連累 連綿 進取 進場 進士 進退兩難 進逼 進階 進餐 逼人 逼問 逾越 遇難 遊山玩水 遊歷 遊民 遊艇 遊蕩 遊走 運算 遍野 過客 過意不去 過火 過目 過節 過路財神 遏止 遐想 遑論 道義 道貌岸然 違抗 違規 遙不可及 遜色 遞減 遠征 遠播 遠眺 遠行 遠走高飛 遨遊 適可而止 適得其反 適於 遭 遭殃 遭逢 遮掩 遮蓋 遮蔽 遴選 遵命 遵從 遵行 遷就 遷居 遷徙 遷怒 遺囑 遺址 遺孀 遺留 遺言 遺跡 避諱 邀功 邁步 邁進 邁開 邂逅 還原 邊疆 邊陲 邋遢 郊遊 都會 鄉愁 鄉野 鄙夷 鄙視 鄭重 鄰 鄰國 酌 酌量 配件 配套 配給 配置 酥 酬勞 酷似 酷刑 酷愛 醉心 醉醺醺 醒悟 釋出 釋懷 重估 重來 重兵 重力 重圍 重塑 重振 重擔 重溫 重申 重金 重鎮 野心勃勃 量表 釐清 金光閃閃 金剛 金碧輝煌 金銀財寶 鈍 鉅 鉅細靡遺 鉅額 鉤 銀兩 銀河 銜 銜接 銳減 銷毀 銷聲匿跡 銷量 鋌而走險 鋒芒 鋤頭 鋪設 鋪路 鋪陳 鋸 鋼筆 錄用 錘 錢幣 錦上添花 錫 錯愕 錯綜複雜 鍍金 鍥而不捨 鍾愛 鎮守 鏗鏘 鏟子 鐵定 鐵板 鐵絲 鑑 鑑賞 鑲 鑼 鑽2 鑽牛角尖 鑽研 鑿 長存 長廊 長於 長生不老 長眠 長矛 長程 長篇大論 長談 長途跋涉 長進 門徑 門房 門縫 門路 閃動 閃現 閉口 閉目 閉門 開口 開場白 開墾 開宗明義 開導 開工 開採 開溜 開竅 開脫 開路 開通 開門見山 閒置 閒話家常 間斷 閣下 閱歷 關乎 關稅 關節炎 關鍵字 關鍵點 闡明 闡釋 防治 防空 防線 阻攔 阻斷 阻隔 阿諛 附設 附身 降2 限期 陛下 陡坡 陡峭 陣亡 陣地 陪罪 陰性 陰森 陰沉 陰間 陰險 陰霾 陰鬱 陳年 陳舊 陳設 陶冶 陷於 陷落 隋朝 隔日 際遇 隨俗 隨同 隨機應變 隨波逐流 隨筆 隨興 隨行 險境 險峻 隱喻 隱士 隱密 隱忍 隱憂 隱晦 隱蔽 隱身 隻字片語 隻身 雀躍 雄厚 雄壯 雄心 集大成 雇員 雍容 雕琢 雜亂無章 雜糧 雞尾酒 雞毛蒜皮 雞皮疙瘩 離鄉背井 離題 難上加難 難為 難產 難當 難纏 難能可貴 難處 難言 雨後春筍 雲集 雲霄 零售 零工 零碎 雷同 雷達 雷鳴 電擊 電機 電源 電訊 震天 震怒 震懾 震盪 震耳欲聾 霎時 霧氣 露水 露骨 霸主 霸王 霹靂 靈機一動 靈驗 青史 青天 青澀 青紅皂白 青翠 青苔 靜脈 靜謐 非同小可 非比尋常 非議 靠不住 靠山 靠攏 面板 面紅耳赤 面面相覷 面頰 靦腆 革職 鞭 鞭打 鞭炮 鞭策 音訊 音譯 頂峰 頂撞 頃刻 順其自然 順口 順心 順應 順服 順理成章 順遂 預兆 預想 預留 預示 頑童 頓悟 頗負盛名 領兵 領受 領教 領略 領頭 領養 頭昏眼花 頭暈目眩 頭盔 頭目 頭破血流 頭頭是道 頭顱 頹喪 頹廢 顆粒 顏面 顛沛流離 顛簸 類推 顧不得 顧名思義 顯眼 顯見 風吹草動 風寒 風尚 風平浪靜 風範 風華 風調雨順 風貌 風起雲湧 風采 風雲 風雲人物 風霜 風靡 風頭 風騷 颶風 飄動 飄忽 飄揚 飄散 飄浮 飄然 飄落 飄蕩 飄逸 飄飄然 飛越 飛躍 飛馳 食指大動 食糧 飢渴 飽和 飾品 養子 養病 餌 餘光 餘生 餬口 饑荒 饒富 饒恕 饞 首創 首尾呼應 首屈一指 首當其衝 首肯 首腦 首選 香火 香草 馬不停蹄 馬力 馬尾 馳騁 馴服 駁回 駁斥 駐守 駐足 駐軍 駕照 駕輕就熟 駙馬 駭人 駭人聽聞 駿馬 騙局 騰空 騷亂 驀然 驅散 驅趕 驅車 驚動 驚呆 驚天動地 驚心動魄 驚惶 驚愕 驚慌失措 驚懼 驚濤駭浪 驚覺 驚詫 驚豔 驚魂 驟然 驢子 骨幹 骨折 骨架 骨氣 骨瘦如柴 骨髓 體察 體恤 體悟 體態 體統 體面 高亢 高人 高人一等 高估 高傲 高唱 高壓 高檔 高深 高照 高見 高談闊論 高額 高高在上 鬆手 鬆綁 鬚 鬥士 鬥志 鬥智 鬱悶 鬱鬱 鬼混 鬼話 鬼鬼祟祟 鬼魂 鬼魅 魁梧 魂魄 魔咒 魚貫 魯莽 鮭魚 鮮少 鮮紅 鮮艷 鮮豔 鯉魚 鱗 鱷魚 鳴叫 鴉片 鴉雀無聲 鴛鴦 鴻溝 鶴 鸚鵡 鹼 麵條 麻布 麾下 黃瓜 黃豆 黏土 黑手 黑漆漆 默不作聲 默然 默許 點亮 點點滴滴 黯然 鼎沸 鼎盛 鼓足 鼾聲 齊備 齊心 龐然大物 龐雜',
+}
+
+const GRAMMAR_BY_LEVEL = {
+  1: [
+    { point: "繫動詞", example: "我是學生。" },
+    { point: "表所有「的」", example: "這是爸爸的鞋子。" },
+    { point: "「的」省略用法", example: "我_媽媽。" },
+    { point: "不", example: "A：你是學生嗎？B：我不是（學生）。" },
+    { point: "這/那/哪", example: "1. 這是什麼？2. 那是誰？3. 你是哪國人？" },
+    { point: "什麼", example: "你愛吃什麼？這是什麼？" },
+    { point: "嗎", example: "你喜歡喝咖啡嗎？" },
+    { point: "在1", example: "他在學校。" },
+    { point: "地點表達", example: "臺灣臺中中山北路123號" },
+    { point: "時間表達", example: "他的生日是一九九五年六月十三日。現在是下午兩點三十分。" },
+    { point: "稱數法", example: "2   二39  三十九108 一百零八110 一百一（十）1,000 一千1,018 一千零一十八10,000 一萬10,890 一萬零八百九十" },
+    { point: "數+量", example: "一本書一個人" },
+    { point: "誰", example: "你喜歡誰？誰在教室？" },
+    { point: "哪（裡/兒）", example: "郵局在哪（裡/兒）？" },
+    { point: "A-not-A", example: "你喜歡不喜歡喝咖啡？" },
+  ],
+  2: [
+    { point: "Vs（的）N", example: "這是一部很好看的電影。" },
+    { point: "V了1", example: "我昨天買了很多書。" },
+    { point: "和1", example: "這間餐廳的點心很棒，大人和小孩都喜歡。" },
+    { point: "沒（有）1", example: "圖書館附近沒有公園。我沒錢。" },
+    { point: "會1", example: "你今年會出國嗎？" },
+    { point: "V著1", example: "他戴著帽子。" },
+    { point: "序數", example: "這是我第一次來臺灣。" },
+    { point: "如果", example: "如果下雨，我就不出門。" },
+    { point: "可以1", example: "上課不可以吃東西。" },
+    { point: "要2", example: "你要記得打電話給王老師。" },
+    { point: "要3", example: "你今天要一起吃飯嗎？" },
+    { point: "時量補語", example: "他已經來臺灣一個月了。" },
+    { point: "但是", example: "這個箱子很大，但是裡面的東西很輕。" },
+    { point: "能1", example: "他的車能坐七個人。" },
+    { point: "V過1", example: "我看過這部電影。" },
+    { point: "就1", example: "你回到家就給我打電話。" },
+    { point: "「的」後接成分省略", example: "A：你喜歡藍色外套還是黑色外套？B：我喜歡藍的。" },
+    { point: "會2", example: "你會不會開車？" },
+    { point: "能2", example: "他感冒了，今天不能運動。" },
+    { point: "要1", example: "我要出去了，你有什麼話快一點說吧。" },
+    { point: "賓+被+V", example: "盒子被打開了。" },
+    { point: "V+Vs", example: "你吃飽了嗎？" },
+    { point: "跟2", example: "他跟我說了一個很有意思的故事。" },
+    { point: "想", example: "妹妹想吃冰淇淋。" },
+    { point: "和2", example: "妹妹很喜歡和爸爸聊天。" },
+    { point: "從1", example: "我從法國來。" },
+    { point: "用", example: "他會用筷子吃飯。" },
+    { point: "在2/正在V", example: "學生在踢足球。媽媽正在包餃子。" },
+    { point: "呢1", example: "他是德國人，你呢？" },
+    { point: "（雖然），可是", example: "雖然他不是很有錢，可是他很快樂。我想出國玩，可是錢不夠。" },
+    { point: "N+們", example: "孩子們都在外面玩。" },
+    { point: "開始V", example: "我們十點開始上課。" },
+    { point: "怎麼", example: "從這裡到車站怎麼走？" },
+    { point: "可以2", example: "你可以看懂中文菜單嗎？" },
+    { point: "為什麼", example: "你為什麼吃不下飯？" },
+    { point: "給", example: "他給我一本書。" },
+    { point: "V見", example: "我看見李明華的腳踏車在樓下。" },
+    { point: "V了2", example: "天氣變了。天氣冷了。" },
+    { point: "（請）不要", example: "請不要說話！" },
+    { point: "數字+幾", example: "這條路上有十幾間餐廳。" },
+    { point: "請", example: "請你走過來。" },
+    { point: "V得+補語", example: "王美美的中文字寫得很漂亮。衣服洗得很乾淨。" },
+    { point: "幫", example: "你可以幫我去郵局寄信嗎？" },
+    { point: "以前", example: "我以前在醫院工作過。他常常睡覺以前看書。" },
+    { point: "V出1", example: "王美美一走出餐廳就看見室友。" },
+    { point: "多/少", example: "你可以多吃一點水果。哥哥應該少喝點啤酒。" },
+    { point: "也", example: "他會說中文，也會說日文。" },
+    { point: "在3", example: "他在聖誕節的時候去美國。" },
+    { point: "以後", example: "吃完早餐以後，他就去上學了。兩個月以後我要去日本。" },
+    { point: "怎麼樣", example: "今天天氣怎麼樣？" },
+    { point: "幾/多少1", example: "從臺北到臺中，坐火車要幾個小時？啤酒一罐多少錢？" },
+    { point: "怎麼辦", example: "我今天忘了帶錢，怎麼辦？" },
+    { point: "跟1", example: "我跟姐姐一起到圖書館借書。" },
+    { point: "請問", example: "請問你叫什麼名字？" },
+    { point: "好嗎", example: "請你再說一次，好嗎？" },
+    { point: "怎麼了", example: "李明華今天沒來上班，他怎麼了？" },
+    { point: "V到2/在", example: "阿姨走到對面的超市去買菜。叔叔一直住在臺北。" },
+    { point: "從......到......1", example: "這間公司的上班時間是從早上八點到下午五點。" },
+    { point: "從......到......2", example: "從臺北到南投開車要三個半小時。" },
+    { point: "都1", example: "我們都喜歡慢跑。" },
+    { point: "V來/去1", example: "你的東西我拿來了。他跑去學校了。" },
+    { point: "因為......所以......", example: "因為他們沒有錢，所以不能出國旅行。" },
+    { point: "有的......有的......", example: "班上的同學有的會說英文，有的會說法文。" },
+    { point: "到......（去/來）+VP", example: "你要到哪裡去旅行？他們到臺灣學中文。" },
+    { point: "太Vs了", example: "這家飯店太貴了，我不要住。" },
+    { point: "......還是......", example: "爸爸今天晚上想吃飯還是吃麵？" },
+    { point: "又......又......", example: "這家餐廳又便宜又有名。" },
+    { point: "有（一）點Vs", example: "我有一點累。今天有一點冷。" },
+    { point: "（在） PW 的 N", example: "在桌上的電腦是我弟弟的。" },
+    { point: "從2", example: "從早上開始，郵局排隊的人就很多。" },
+    { point: "V起來1", example: "他站起來走出房間。" },
+    { point: "Vs一點", example: "搬家的時候要小心一點。" },
+    { point: "數詞+多（量詞）", example: "他們聊天聊了一個多小時。" },
+    { point: "V到1", example: "王美美今天上課上到下午五點。" },
+    { point: "又1", example: "他又忘了寫功課。" },
+    { point: "又2", example: "他去了臺中，又去了高雄。他買了一件衣服，又買了一條褲子。" },
+    { point: "V過來1/過去", example: "小孩笑著向我跑過來。我在這邊停車，你可以先走過去找朋友。" },
+    { point: "V下來/下去1", example: "大家到了可以找地方坐下來休息。你可以從10樓走下去嗎？" },
+    { point: "A比B ......", example: "弟弟比哥哥高。" },
+    { point: "A跟B一樣......", example: "這本書跟那本書一樣貴。" },
+    { point: "一......就......", example: "他們一下課就回家。" },
+    { point: "（是）......的", example: "我是從美國來的。" },
+    { point: "好/難+V", example: "這個字很難寫。三明治很好做。" },
+    { point: "了......就......", example: "我吃了早飯就去上課。" },
+    { point: "從......往......", example: "從學校往圖書館走就到了。" },
+    { point: "A離B......", example: "我家離學校走路只要十分鐘。" },
+    { point: "VP 的 N", example: "我認識一位會說德文的英文老師。" },
+    { point: "多+Vs？", example: "你哥哥多高？" },
+    { point: "V進/出/上/回+（......）來/去", example: "電梯等太久了，我從二樓走上來。你可以從這條路走上去就到了。你說的書我買回來了。照片洗好了，你可以拿回去了。衣服拿進來吧，外面好像快下雨了。我帶回了一個禮物（來）。他走進去書店，買了三本書。李明華走進郵局寄信（去）。弟弟從教室跑出來。老師說先休息十分鐘，大家就跑出去玩了。" },
+    { point: "零代詞", example: "他看了菜單後，決定點一份三明治。" },
+    { point: "概數", example: "A：你吃了幾個餃子？B：十幾個。" },
+    { point: "話題優先", example: "筆，幾塊錢一枝呢？" },
+  ],
+  3: [
+    { point: "V過2", example: "我今天早上已經看過電視新聞了。" },
+    { point: "V著2", example: "他們吃著餅乾看電視。" },
+    { point: "V到3", example: "他找到那家超市了。" },
+    { point: "才1", example: "他看了報告後才同意醫生的說法。" },
+    { point: "才4", example: "我上次見到你的時候，你才十一歲。" },
+    { point: "讓1", example: "睡前喝杯熱牛奶，可以讓我睡得更好。" },
+    { point: "讓2", example: "能不能讓我在這兒坐著休息一下？" },
+    { point: "叫1", example: "老闆叫我下午跟他一起去開會。" },
+    { point: "叫2", example: "我叫人去買便當回來。" },
+    { point: "呢2", example: "你什麼時候可以開始工作呢？" },
+    { point: "沒（有）2", example: "你們參觀過校園沒有？" },
+    { point: "必須", example: "這場會議很重要，你必須準時參加。" },
+    { point: "到", example: "三年級到六年級的同學，下課後都要留下來練習跳舞。" },
+    { point: "要是......就......", example: "你要是發燒，今天就在家休息吧。" },
+    { point: "......的話", example: "下雨的話，我就不去了。" },
+    { point: "A沒有B（這/那麼）......", example: "事情沒有你想的那麼嚴重。這盤豆腐吃起來沒有炒麵這麼辣。" },
+    { point: "不但......而且......", example: "這個故事不但容易了解， 而且很有意思。" },
+    { point: "不但......還/也......", example: "在超商不但可以買東西還可以寄東西。林先生不但是個好老師，也是一位好父親。" },
+    { point: "而且", example: "臺灣夏天很熱，而且很濕。" },
+    { point: "真Vs", example: "那個房子真不錯，而且就在學校附近。" },
+    { point: "越......越......", example: "颱風來了，雨越下越大。" },
+    { point: "越來越......", example: "他的中文越來越好了。" },
+    { point: "本來", example: "我們本來不認識，後來聊了一下就熟了。" },
+    { point: "然後", example: "我喜歡先吃菜再吃肉，然後才吃飯。" },
+    { point: "一邊......一邊......", example: "他一邊吃飯一邊看手機。" },
+    { point: "先......再......", example: "大家先找位子再點菜。" },
+    { point: "就要......了", example: "下個星期就要開學了。" },
+    { point: "快要......了", example: "暑假快要結束了。" },
+    { point: "V一下", example: "我帶你去附近的圖書館參觀一下。" },
+    { point: "（當）......的時候", example: "他生氣的時候，最好不要跟他開玩笑。" },
+    { point: "V上", example: "他剛剛又走上樓，不知去拿什麼東西。" },
+    { point: "V下", example: "他們選了一個離門口最近的位子坐下。" },
+    { point: "V起", example: "他拿起筆寫下電話和地址。" },
+    { point: "V滿", example: "公車上站滿了人。" },
+    { point: "（也）......也......", example: "草莓可以做果汁也可以做蛋糕。這個地點可以做生意也可以租人。" },
+    { point: "有時候......有時候......", example: "百貨公司的活動有時候是打折，有時候是送禮物。" },
+    { point: "對", example: "李小姐聽到消息後，開心地對我笑了笑。" },
+    { point: "對......有興趣", example: "他對畫畫很有興趣，以後想當畫家。" },
+    { point: "替", example: "你可以替我把禮物包起來嗎？" },
+    { point: "為了", example: "他為了學中文到臺灣來。為了賺更多錢，他打了好幾份工。" },
+    { point: "動詞重疊（ABAB）", example: "寒假要去哪裡玩，我們可以一起討論討論。" },
+    { point: "狀態動詞重疊做謂語AA/AABB", example: "我的室友眼睛大大的，頭髮長長的。他每天都穿得漂漂亮亮的。" },
+    { point: "狀態動詞重疊做定語", example: "這間店的蛋糕很有名，總在短短的時間內就賣完了。" },
+    { point: "狀態動詞重疊做狀語", example: "安安靜靜地坐著。好好地休息。" },
+    { point: "VV看", example: "這個麵包很好吃，你吃吃看。" },
+    { point: "還沒（有）", example: "我還沒給你剛剛買火車票的錢。我才剛回國，現在還沒有時間跟妹妹見面。" },
+    { point: "不太/不很", example: "你住的地方不太好找，我花了一點時間才找到。我的位子離老師太遠了，所以聽得不很清楚。" },
+    { point: "不用/不必", example: "他在外面租了房子，這學期不用再住在學校了。我有一個背包，所以不必帶行李箱。" },
+    { point: "是不是+VP", example: "你臉色不太好，是不是生病了？" },
+    { point: "好不好", example: "我們選個地點，開店做生意好不好？" },
+    { point: "好+幾/多/些+量詞", example: "他很喜歡吃餃子，每次都吃好幾盤。我認識他已經有好多年了。爸爸已經出國好些天了，應該快回來了。" },
+    { point: "結構助詞「地」", example: "他慢慢地走。" },
+    { point: "不知道......", example: "不知道明天早上六點能不能起得來。" },
+    { point: "那麼", example: "如果你不同意，那麼你建議我們該怎麼做呢？" },
+    { point: "那", example: "A：冰箱裡的東西都可以自己拿來吃。B：謝謝，那我就不客氣了。" },
+    { point: "（請）別", example: "下了飛機以後，別忘了打個電話。" },
+    { point: "（請）+VP", example: "去洗手！來這裡排隊！請小心開車！保持安靜！" },
+    { point: "還是......吧", example: "現在排隊的人太多了，我們還是等一下再來吧！" },
+    { point: "應該1", example: "運動後應該把汗擦乾。" },
+    { point: "應該2", example: "作業應該準時交給老師。" },
+    { point: "可以3", example: "游泳可以讓身體更健康。" },
+    { point: "V起來2", example: "他一聽到消息就開心地笑起來。" },
+    { point: "V起來3", example: "夏天到了，冬天的衣服可以收起來了。" },
+    { point: "V下去2", example: "時間到了，我不能再說下去了。" },
+    { point: "才2", example: "學語言要多練習，才能學得好。" },
+    { point: "才3", example: "他才出門，就開始下雨了。" },
+    { point: "就2", example: "這條街有很多銀行，光這個路口就有四家。" },
+    { point: "還1", example: "這家餐廳的水比飲料還貴。" },
+    { point: "願意", example: "如果有適合的工作，你願意接受嗎？" },
+    { point: "只要......就......", example: "他只要有空，就會去參加這次的派對。" },
+    { point: "只有......才......", example: "你只有在學中文的環境才學得好。" },
+    { point: "只好", example: "外面下起了大雨，我們只好留在飯店裡。" },
+    { point: "不管......都......", example: "如果你有問題 ，不管什麼時候都可以打電話給我。" },
+    { point: "一M比一M......", example: "秋天到了，天氣開始一天比一天冷。" },
+    { point: "Vs得多", example: "他哥哥的年紀比他大得多。" },
+    { point: "尤其（是）", example: "百貨公司常常有很多人，尤其是週末和假日。" },
+    { point: "V 得/不 了", example: "這麼多東西你拿得了嗎？我一個人吃不了40個餃子。" },
+    { point: "V得/不......（表可能）", example: "他看得懂中文菜單。我今天看不完這本書。" },
+    { point: "V 得/不 下", example: "這個房間放得下沙發嗎？我的書包放不下這麼多書。" },
+    { point: "疑問代詞", example: "這裡有很多位子，你想坐在哪裡都可以。" },
+    { point: "差不多", example: "我們派對可以開始了，客人差不多都到了。" },
+    { point: "Vs極了/得不得了/得很", example: "他終於買到演唱會的門票，心裡高興極了。這間店的空間雖然不大，但是每天生意都好得不得了。這個香蕉蛋糕的作法簡單得很。" },
+    { point: "Vs死了", example: "學校裡的功課忙死了，下課還要去打工。" },
+    { point: "Vs壞了", example: "他忙了一整天都沒吃東西，肚子餓壞了。" },
+    { point: "Vs了一點", example: "雖然排隊的人多了一點，但這間店的牛肉麵非常有名。" },
+    { point: "把O V（一）V", example: "今天天氣不錯，記得出門前把衣服洗一洗。" },
+    { point: "把 O V到......（來/去）", example: "請你把車開到停車場。媽媽把傘送到學校來。弟弟把大衣拿到洗衣店去。" },
+    { point: "把 O V 了", example: "這件衣服穿不下，我打算把它賣了。" },
+    { point: "把......V+結果補語", example: "他把菜洗好了。" },
+    { point: "把 O V-在 PW", example: "我把書放在桌子上。" },
+    { point: "把+N1+V給+N2", example: "回家後再麻煩你把郵件寄給我。" },
+    { point: "被+（N）+V得", example: "鄰居的聲音太大了，妹妹被吵得睡不著。" },
+    { point: "其實", example: "一個禮拜運動兩次，其實不難。" },
+    { point: "什麼都......就是......", example: "他什麼都吃，就是不敢吃臭豆腐。" },
+    { point: "V好", example: "颱風快來了，媽媽把食物跟水都先買好了。" },
+    { point: "V完", example: "他剛去市場買完菜。" },
+    { point: "VP+VP(連動)", example: "我要回家吃飯了。" },
+    { point: "才......就......", example: "我跟他才談沒多久，他就有事先離開了。" },
+    { point: "時段+否定", example: "他兩天沒睡覺了，讓他多睡一點。" },
+    { point: "從......起", example: "從現在起，你應該多吃菜少吃肉。" },
+    { point: "V  得/不 起", example: "這支手錶現在在打折，一般學生也買得起。" },
+    { point: "V （得/不）出來", example: "從他說話的樣子來看，感覺不出來他很緊張。" },
+    { point: "V住", example: "姐姐學一遍，就記住所有作法了。" },
+    { point: "V著（ㄓㄠˊ）", example: "他喝完牛奶很快就睡著了。" },
+    { point: "V 得/不 動", example: "你拿得動這些書架嗎？" },
+    { point: "V慣", example: "他已經過慣了城市的生活，去鄉下常覺得不習慣。" },
+    { point: "V掉", example: "今天生意很好，一下子就賣掉了四雙皮鞋。" },
+    { point: "V個不停/沒完", example: "他很喜歡跳舞，每次聽到音樂就跳個不停。他對旅遊很有興趣，每次一講都講個沒完。" },
+    { point: "V個夠", example: "這次演唱會一共有三十首歌，你可以一次聽個夠。" },
+    { point: "PW+V（存現）", example: "餐桌上放著很多新鮮的水果。" },
+    { point: "會......的", example: "長大後，人的想法是會改變的。" },
+    { point: "（連）....../一......都/也+不/沒......", example: "我連家旁邊開了一間健身房都不知道。畢業後，我們一次也沒見過。" },
+    { point: "不是......就是......", example: "他週末不是打籃球，就是去慢跑。" },
+    { point: "V（了）（一）V", example: "王小姐高興地笑了笑。" },
+    { point: "一M一M ......", example: "他們一步一步爬上去。" },
+    { point: "不再......了", example: "找到工作後，他現在不再擔心錢的問題了。" },
+    { point: "一點也/都+不/沒", example: "年輕時，整晚不睡一點都不累。我昨晚一點酒也沒喝。" },
+    { point: "從來+不/沒......", example: "李明華從來沒搭過飛機。" },
+    { point: "不/沒+嗎", example: "你今天怎麼那麼早就回家了，你不舒服嗎？你怎麼站在外面，你沒帶鑰匙嗎？" },
+    { point: "不是/沒......嗎", example: "如果參加活動可以認識更多人，這樣不是很好嗎？你怎麼還在家裡，王美美沒跟你說改時間了嗎？" },
+    { point: "......QW......就......QW......", example: "這次作文沒有題目，你想寫什麼就寫什麼。" },
+    { point: "其中", example: "他們兩兄弟，其中一個適合做生意，一個適合教書。" },
+    { point: "等/等等", example: "他很喜歡吃甜食，像是巧克力、蛋糕、冰淇淋等。" },
+    { point: "以+上/下/內/外", example: "他每天通車要花費兩個小時以上。在臺灣，十八歲以下不能買酒。妳可以選一個一千元以內的禮物。他摔到五公尺以外的草地。" },
+    { point: "除了......（以外），......都......", example: "除了牛肉以外，其他的肉我都可以吃。" },
+    { point: "除了......以外， 還/也......", example: "這次的活動除了杯子以外，還送毛巾。除了我以外，還有十幾位同學也收到了一樣的郵件。" },
+    { point: "數+（量詞）+左右", example: "他每天搭車上班的時間需要一個小時左右。" },
+    { point: "百分數", example: "這裡只有百分之五的人沒出過國。" },
+    { point: "倍數", example: "姐姐的行李是我的兩倍重。" },
+    { point: "分數", example: "這條腳踏車步道他大概只騎了三分之一。" },
+    { point: "四則運算", example: "1+2=3 一加二等於三3-2=1 三減二等於一3×2=6 三乘以二等於六8÷4=2 八除以四等於二" },
+    { point: "小數點", example: "3.254 三點二五四" },
+    { point: "VP/S+的......", example: "這本書討論的是美洲的歷史。" },
+    { point: "別（再）......了", example: "別再說話了，比賽要開始囉！" },
+  ],
+  4: [
+    { point: "可1", example: "一般民眾不可免費使用本校的游泳池。" },
+    { point: "可2", example: "他不但可理解老師上課的內容，還能說出重點。" },
+    { point: "可3", example: "做好資源回收可改善環境。" },
+    { point: "該1", example: "我們平常不該吃太鹹的食物。" },
+    { point: "該2", example: "時間不早了，我該回家了。" },
+    { point: "V出2", example: "在重要時刻他總能提出有用的想法或辦法。" },
+    { point: "還3", example: "他白天上班，晚上還當家教，根本沒時間回信。" },
+    { point: "V起來4", example: "你今天看起來很累。" },
+    { point: "不能不/不得不/不可不", example: "流了一整天的汗，我的衣服不能不洗。他要搬家了，所以不得不轉學。日常生活中，我們對吃的東西不可不小心。" },
+    { point: "跟/和......比起來", example: "跟在國內讀書比起來，出國留學是更大的挑戰。" },
+    { point: "A像B一樣......", example: "畢業後，我們不再像以前一樣經常見面。" },
+    { point: "A不如B", example: "最近幾年，火車站附近的發展不如新市區。" },
+    { point: "多Vs啊", example: "他的新髮型多漂亮啊！" },
+    { point: "差一點（就）......", example: "他差一點就遲到了。" },
+    { point: "跟......（沒）有關", example: "現代人生病往往都跟壓力有關。一個人會不會賺錢跟年紀沒太大關係。" },
+    { point: "給......帶來......", example: "持續工作可以給我們帶來穩定的收入。" },
+    { point: "不......不......", example: "你不來，活動就不能開始。" },
+    { point: "看/要看/得看", example: "遇到問題時，要看每個人用什麼態度去面對它，處理方式就會不一樣。明天能不能去野餐還得看天氣才能決定。" },
+    { point: "不論/無論", example: "近年來不論是企業或個人，使用網路的情況都越來越普遍。無論是開車出門或到餐廳吃飯，我都會選擇人少的時間去。" },
+    { point: "只是", example: "他身體很健康，只是眼睛不太好。" },
+    { point: "卻", example: "外面太陽很大，但溫度卻很低。" },
+    { point: "（要）不然", example: "爸爸叫我們動作快，（要）不然船要開走了。" },
+    { point: "是", example: "A：出版旅遊雜誌要花不少錢吧！B：（出版旅遊雜誌的）成本是很高。" },
+    { point: "哪裡......", example: "他本來打算去租影片，哪裡知道那間店在三天前竟然關了！" },
+    { point: "說......就......", example: "山上的天氣不太穩定，常常說變就變。" },
+    { point: "通過", example: "通過這次溝通，老師又更理解學生的想法了。" },
+    { point: "經過", example: "經過一段時間之後，他已經可以適應研究所的生活了。" },
+    { point: "拿", example: "上課的時候，老師常常拿自己的經驗來作例子。" },
+    { point: "按照", example: "他們按照旅遊書上的介紹，安排了三天兩夜的旅行。" },
+    { point: "照（著）", example: "我照著媽媽的做法包水餃。" },
+    { point: "趁（著）", example: "趁著年節的時候，爸爸拜訪了很多親戚。趁飯菜還熱著時，趕緊先來吃吧。" },
+    { point: "離", example: "離過年只剩兩天了，火車票幾乎全賣完了。" },
+    { point: "V著V著......就......了", example: "弟弟常常在床上看書，看著看著就睡著了。" },
+    { point: "早就......了", example: "說點別的吧，這個故事他早就聽過了。" },
+    { point: "......以內/之內", example: "網站的使用人數在一天之內就增加了十倍。每個人都要在會議上做一個十分鐘以內的報告。" },
+    { point: "一會兒......，一會兒......", example: "他一個人就扮演了四、五個角色，一會兒是公車司機，一會兒是老闆。" },
+    { point: "一下......一下......", example: "春天的天氣一下冷、一下熱，很容易讓人感冒。" },
+    { point: "既......又......", example: "這家賣的水果既新鮮又好吃。" },
+    { point: "一V起", example: "一聊起喜歡的食物，人們都變得十分感興趣。" },
+    { point: "V起N（來）", example: "他最不愛上學，現在竟然當起老師來了。" },
+    { point: "V光", example: "你回來的路上可以買條吐司嗎？家裡的吐司都吃光了。" },
+    { point: "因為......的關係", example: "因為工作的關係，哥哥手機常常關機，所以很難聯絡到他。" },
+    { point: "另外", example: "這間餐廳環境很不錯，另外還提供兒童免費的遊戲空間。" },
+    { point: "再加上", example: "哥哥現在工作穩定，再加上之前存的錢，所以日子過得還不錯。" },
+    { point: "不只......而且/還/也......", example: "這個杯子的設計不只好看而且還很方便。這輛車不只便宜，還很好開。這種餅乾很好吃，不只小孩喜歡，大人也喜歡。" },
+    { point: "除了......之外......", example: "姐姐平常除了喝水之外，不喝其他的飲料。" },
+    { point: "像......什麼的", example: "臺灣有些食物，像臭豆腐、大腸麵線、豬血糕什麼的，都是以前我沒吃過的。" },
+    { point: "......而已", example: "第一次上課的內容只不過是教一些基本動作而已。" },
+    { point: "以+內/外/左/右/東/西/南/北（位置）", example: "捷運站黃線以內的範圍不能吃東西。這條河以東。和平東路以西。" },
+    { point: "說到/談到/講到", example: "談到資訊設備，這間圖書館的電腦都是最新的。說到夢想，大家有各式各樣的回答。" },
+    { point: "拿......來說", example: "拿臺灣來說，現在的老年人口越來越多，出生率卻越來越低。" },
+    { point: "對......來說", example: "對幼兒來說，遊戲就是他生活中最重要的事。" },
+    { point: "不是", example: "這句話的意思不是很清楚，可以說明一下嗎？他們的意見我不是很同意。" },
+    { point: "不到", example: "身高不到九十公分的兒童可以免費入場。" },
+    { point: "怎麼（一）回事", example: "聽說姐姐跟室友吵架了，你知道是怎麼一回事嗎？" },
+    { point: "量詞重疊", example: "今年的玫瑰花朵朵都開得很好。" },
+    { point: "害", example: "他忘了帶手機，害我一整天都找不到他。" },
+    { point: "把 ......V成......", example: "請你把英文翻成中文。" },
+    { point: "把......V作/做......", example: "爺爺把旅行當作退休之後最重要的活動。" },
+    { point: "被......V作/做......", example: "他被鄰居當作小偷。" },
+    { point: "被......V成......", example: "他被人打成重傷。" },
+    { point: "賓+受（N）+V", example: "今年香蕉受產量影響，價格跌得很低。" },
+    { point: "一般來說", example: "一般來說，收入越多，花費會越高。" },
+    { point: "你說", example: "你說這麼晚了，他還會回來吃飯嗎？" },
+    { point: "看樣子", example: "哥哥的身材很好，看樣子平時有運動的習慣。李明華今天精神很不集中，看樣子昨晚沒睡好。" },
+    { point: "誰知道", example: "才下了一個鐘頭的雨，誰知道家裡就淹水了。" },
+    { point: "所以啦", example: "A：演唱會的票都賣光了。B：所以啦，下次應該早點去排隊。" },
+    { point: "可4", example: "這間牛肉麵店可算是臺北最有名的了。" },
+    { point: "與1", example: "日月潭與阿里山都是臺灣有名的旅遊地點。" },
+    { point: "與2", example: "這位作家很喜歡與讀者分享生活的感動。" },
+    { point: "由1", example: "深夜山上的溫度由十度降到零度以下。" },
+    { point: "多少2", example: "他多少存了點錢，所以你不用擔心。" },
+    { point: "都2", example: "都提醒過幾次了，他還是忘記還書。" },
+    { point: "V去2", example: "他把名字從名單上除去。" },
+    { point: "V過來2", example: "父母用教育的方式把孩子不好的行為改過來。" },
+    { point: "還2", example: "這組沙發的價格還算便宜。" },
+    { point: "才5", example: "這麼短的裙子他才不敢穿呢！" },
+    { point: "A有B（這/那麼）......", example: "這間教室有一個籃球場這麼大。" },
+    { point: "比......來得 Vs", example: "弟弟的身高比同年紀的孩子來得高。" },
+    { point: "Vs得沒話說", example: "他們家姊妹的感情好得沒話說，幾乎從來沒有吵過架。" },
+    { point: "向", example: "我向爸爸借了一千塊。" },
+    { point: "為", example: "換工作有時會為你帶來新的機會。" },
+    { point: "既然......就......", example: "既然在學校上課，就可以利用時間好好使用學校的資源。" },
+    { point: "不/沒（有）......，就......", example: "沒有填寫信箱，申請就不會成功。不註冊，就無法選課。" },
+    { point: "再不......就......了", example: "我必須先離開了，再不走就要遲到了。" },
+    { point: "非......不（可）", example: "我開會快遲到了，現在非走不可了。" },
+    { point: "即使......也......", example: "即使大學畢業了，平時自己也要多學習新的知識。" },
+    { point: "就是......，也......", example: "如果運動對健康有幫助，就是花費多一點時間也是值得的。" },
+    { point: "再......也......", example: "他很喜歡彈鋼琴，所以平時練習再辛苦也不怕。" },
+    { point: "就算......也......", example: "就算沒有相機，手機也可以拍照。" },
+    { point: "除非", example: "除非你對教書很有興趣，否則很容易就會失去耐心。" },
+    { point: "否則", example: "快去叫醒爸爸，否則他上班要遲到了。" },
+    { point: "假如...... （就）......", example: "假如你吃不完的話，就當作下午的點心吧！假如你要去會場，記得可以先到服務臺拿講義。" },
+    { point: "倒（是）", example: "這間公司是值得投資的，至於投資多少倒是可以再討論。" },
+    { point: "寧願......也（不）要......", example: "他寧願少賺一點錢，也不要把時間都花在工作上。在國外，弟弟寧願多花些電話費，也要常常打電話回家。" },
+    { point: "寧可......也（不）要......", example: "我寧可少賺一點錢，也要有自己的休閒時間。我寧可多花一點錢買洗衣機，也不要再等到周年慶了。" },
+    { point: "居然", example: "他平時工作很忙，居然還有時間可以寫小說。" },
+    { point: "簡直", example: "一天寫好一篇論文，簡直是不可能的事。" },
+    { point: "反正", example: "借錢也好，先賺錢再讀書也好，反正他一定要念完大學。" },
+    { point: "幸虧", example: "他差點走錯路，幸虧停下來查了地圖。" },
+    { point: "難道......（嗎）", example: "我們是二十年的老朋友了，難道我還不了解你嗎？" },
+    { point: "算（是）", example: "這次的颱風算強颱，你一定要先準備好水跟食物。尖峰時刻竟然沒塞車，我們算是運氣很好。" },
+    { point: "難怪/怪不得", example: "果然是你，難怪我覺得聲音很熟悉。這座運動中心在半年前剛剛建好，怪不得這麼新。" },
+    { point: "果然", example: "爸爸忘了戴帽子出門，回來果然曬傷了。" },
+    { point: "竟（然）", example: "一個不到十歲的孩子，竟然會有這麼成熟的想法。" },
+    { point: "照V", example: "雖然他月底才搬進來，這個月的房租還是照付。" },
+    { point: "就是", example: "不管遇到什麼問題，他就是很有自信。" },
+    { point: "光N/V（O）就", example: "光從書名就知道這是一本很有創意的書。光聽就學會了。" },
+    { point: "根本", example: "他每天工作都很忙，根本沒時間與孩子們相處。" },
+    { point: "靠/靠著", example: "生活上有任何問題，我們都要努力靠自己的力量去解決。他習慣靠著閱讀放鬆心情。" },
+    { point: "根據", example: "根據氣象報告，明天下午會下雨。" },
+    { point: "......好......", example: "自己在國外生活，記得有空多打電話回家，好讓家人放心。" },
+    { point: "自從......後", example: "自從他的研究發表後，受到很多的肯定。" },
+    { point: "自從......以來", example: "自從開始學習網球以來，他的表現一直都很出色。" },
+    { point: "至今", example: "他講了一句話，至今仍讓我印象深刻。" },
+    { point: "原來A，如今B", example: "這塊地原來種香蕉，如今改種芒果。" },
+    { point: "一方面......，一方面......", example: "表演的時候，一方面要注意動作，一方面還要跟別人配合。" },
+    { point: "一面......一面......", example: "臺下的觀眾一面拍手，一面跟著唱。" },
+    { point: "千萬", example: "出國時，千萬要記得帶護照。" },
+    { point: "V中", example: "意外發生的原因目前仍在調查中。" },
+    { point: "結果", example: "他去很多家公司面試，結果只有一家公司通知他去上班。" },
+    { point: "由於", example: "表達能力差正是我的弱點，但由於多講多寫，這些弱點也就克服了。" },
+    { point: "因此", example: "這家麵店參加牛肉麵比賽得了第一名，因此吸引了更多顧客。" },
+    { point: "甚至（於）", example: "妹妹很怕黑，甚至連晚上睡覺都要開燈。" },
+    { point: "任何", example: "做任何重大的決定以前，都應該要經過仔細的思考。" },
+    { point: "以上", example: "由以上的報告，我們可以知道不同地區學生的學習差異。" },
+    { point: "（在）......方面", example: "除了運動，爸爸在飲食方面也非常注意。" },
+    { point: "關於", example: "張老師寫了一篇關於梵谷作品欣賞的文章。" },
+    { point: "以/從......來看", example: "得到這份工作的時候，我覺得以薪水來看，算是相當不錯。從穩定性來看，這間公司值得投資。" },
+    { point: "V 得/不 來", example: "暑假的實習生和我們年紀差不多大，大家都很合得來。" },
+    { point: "V下", example: "他以很低的價格買下這棟房子。" },
+    { point: "不免", example: "生活中不免遇到很多問題和挑戰。" },
+    { point: "不見得", example: "成績不好的學生，不見得無法獲得成功的機會。" },
+    { point: "並+不/沒", example: "雖然他們的宗教不同，但並不影響他們的合作關係。讓孩子對閱讀產生興趣並沒那麼難。" },
+    { point: "再也（不/沒）", example: "自從那次在公車上遇見王明後，我就再也沒見過他了。生過一場大病後，他再也不喝酒了。" },
+    { point: "沒有一M（N） 不/沒......的", example: "來過這間餐廳用餐的顧客，沒有一個不說好的。哥哥很喜歡這位歌手，沒有一首歌他沒聽過的。" },
+    { point: "把......V為......", example: "教授把演講題目定為「團隊精神」。" },
+    { point: "老實說", example: "老實說，這個笑話不好笑。" },
+    { point: "據說", example: "據說這個地方本來沒有湖，是大地震之後才出現的。" },
+    { point: "我看", example: "我看還是早點出門，等等遲到就不好了。這個工作太危險，我看你別做了。" },
+    { point: "你看", example: "你看這件事到底是怎麼回事？" },
+    { point: "這麼說", example: "A：他通常會在三點左右離開。B：這麼說，我得三點以前去找他。" },
+    { point: "相反地", example: "我認為父母不應該直接告訴孩子答案；相反地，應該讓他們有機會多嘗試。" },
+    { point: "再說", example: "他對看電影沒興趣，再說生意這麼忙，他也沒時間。" },
+    { point: "（也/那/這）就是說", example: "氣象報告說週末會有颱風，也/那/這就是說，我們不能去海邊了。" },
+    { point: "可不是", example: "A：多接近大自然可以放鬆心情。B：可不是！也可以呼吸新鮮空氣。" },
+    { point: "怎麼說呢", example: "A：你怎麼不跟他結婚呢？B：怎麼說呢，就是覺得合不來。" },
+    { point: "這樣一來", example: "我先買好車票了，這樣一來，我們等一下就可以放心去買伴手禮了。" },
+    { point: "算了", example: "算了，這麼晚了你先回去吧，剩下的我來整理就可以了。" },
+  ],
+  5: [
+    { point: "以1", example: "今天所討論的，如果有任何建議，歡迎以電子郵件提出。" },
+    { point: "以2", example: "學生要加強自己的能力，以增加自己進入理想行業的機會。" },
+    { point: "於1", example: "總經理已於下午兩點前往越南拜訪客戶。" },
+    { point: "於2", example: "本活動將於國際會議中心舉行。" },
+    { point: "由2", example: "抽獎活動將由電腦選出得獎者。" },
+    { point: "又3", example: "你又沒做錯事，有什麼好怕的？" },
+    { point: "就3", example: "不是每個外國人都不吃臭豆腐，我的日本朋友就很喜歡吃。" },
+    { point: "透過", example: "透過這本書，我們知道他不斷學習與成長的過程。" },
+    { point: "順（著）", example: "順著音樂聲走過去，就會看到一群人在運動。" },
+    { point: "沿（著）", example: "黃昏的時候，我經常沿著河邊散步。" },
+    { point: "以......為......", example: "他以取得律師資格為目標。" },
+    { point: "憑", example: "他憑自己的努力考上了全國最好的設計學院。" },
+    { point: "視......而定", example: "房子的價格主要視地點和大小而定。" },
+    { point: "經由......而來......", example: "這些數據是經由統計而來的。" },
+    { point: "A跟B......相當", example: "坐在前面的那個男生，看起來大約跟我年紀相當。" },
+    { point: "比不上", example: "買來的玩具雖然精緻，但比不上親自做的有價值。" },
+    { point: "（A）與B相比", example: "這座城市現在與五年前相比，繁榮了許多。" },
+    { point: "於是", example: "抽煙有害身體健康，於是爸爸決定戒煙。" },
+    { point: "（之）所以......，是因為......", example: "他之所以成功，是因為堅持和努力。" },
+    { point: "隨著", example: "隨著時代的改變，許多價值觀開始受到挑戰。" },
+    { point: "因（為）......而......", example: "政府因人民的抗議而改變這項政策。" },
+    { point: "因而", example: "受到颱風影響，因而造成飛機停飛。" },
+    { point: "為了A而B", example: "他聽從醫生的建議，開始為了健康而控制飲食。" },
+    { point: "無須", example: "政府蓋了一條新的道路後，居民無須再繞遠路。" },
+    { point: "不至於", example: "臺北的冬天雖然濕冷，但還不至於下雪。" },
+    { point: "絕不", example: "他的個性小心謹慎，沒有根據的話絕不亂說。" },
+    { point: "未曾", example: "這篇文章未曾發表過。" },
+    { point: "不得", example: "這家公司規定員工每天工作時間不得超過八小時。" },
+    { point: "無法", example: "王美美是一個很愛乾淨的人，無法忍受一點髒亂。" },
+    { point: "以及", example: "我把旅行中遇到的人、有趣的事，以及看到的美景說給大家聽。" },
+    { point: "一來......二來......", example: "這裡一來沒電話，二來沒網路，聯絡很不方便。" },
+    { point: "既A，也B", example: "來臺灣既可以學中文，也可以享受美食。" },
+    { point: "（請）勿", example: "請勿在公共區域吸煙！" },
+    { point: "使得", example: "這位作家花了兩年的時間修改，使得這部小說更加完整。" },
+    { point: "使", example: "早上喝一杯咖啡能使他頭腦更加清醒。" },
+    { point: "令", example: "這間餐廳的氣氛和服務，令人印象深刻。" },
+    { point: "（在）......之餘", example: "他在工作之餘，還不忘充實自己的專業知識。" },
+    { point: "一口氣", example: "他一口氣跑了五千公尺。" },
+    { point: "早晚", example: "我們還是把車子壞掉的事告訴爸爸吧，他早晚會知道的。" },
+    { point: "若", example: "若成本增加，價格恐怕也將提高。" },
+    { point: "要不是", example: "要不是你的幫忙，這件事可能就沒辦法進行得這麼順利。" },
+    { point: "萬一", example: "如果島上有家醫院，萬一發生車禍可以立即處理。" },
+    { point: "一旦", example: "環境一旦破壞了，就很難再恢復。" },
+    { point: "沒有......就沒有......", example: "沒有他的指導，就沒有這麼有創意的點子。" },
+    { point: "儘管......（還/但是）......", example: "儘管不常見面，但是我們每次聚會都聊得很開心。儘管工作再忙，爸爸週末還是會留點時間去當志工。" },
+    { point: "將", example: "老師也必須不斷學習，才能將新知識帶給學生。" },
+    { point: "Vs得要命", example: "就算出太陽，天氣還是冷得要命。" },
+    { point: "不料", example: "他們已經提早半小時出門，不料路上塞車，結果還是遲到了。" },
+    { point: "誰叫......", example: "誰叫你不早點來，食物全都被吃光了。" },
+    { point: "有什麼好V（O）/SV的", example: "結果都已經確定了，還有什麼好討論的！" },
+    { point: "畢竟", example: "他畢竟是個孩子，喜歡玩是正常的。" },
+    { point: "難免", example: "即使是新車，難免也會有些小毛病。" },
+    { point: "別看", example: "別看他工作忙碌，他還是會抽出時間去運動。" },
+    { point: "無所謂", example: "這個問題的答案無所謂對或錯，只是每個人看法不同而已。" },
+    { point: "動不動就", example: "他最近的情緒很不穩定，動不動就哭。" },
+    { point: "明明", example: "這裡明明寫著禁止帶寵物，你怎麼還把小狗帶進來了呢。" },
+    { point: "好在", example: "好在這次還不是正式演出，大家可以再重新練習一遍。" },
+    { point: "所+V+的（N）", example: "一般來說 ，語言學家所關注的是語言規則的問題。" },
+    { point: "無論如何", example: "這場會議很重要，無論如何你都要參加。" },
+    { point: "一般而言", example: "一般而言，薪水越高，越容易吸引到人才。" },
+    { point: "這下子", example: "他找到了一份不錯的工作，這下子，總算可以把貸款還完了。" },
+    { point: "主要（的）是", example: "今天請大家來開會，主要是想了解大家對這個問題的看法。" },
+    { point: "基本上", example: "基本上，這些軟體都是免費的，如果想要有更多功能才需要付錢。" },
+    { point: "可見", example: "這本雜誌一個月可以賣出五萬多本，可見很受市場歡迎。" },
+    { point: "（可是）話說回來", example: "人與人相處的確是一件困難的事情，可是話說回來，只要真誠就可以交到好朋友。" },
+    { point: "反之", example: "睡前過度運動容易睡不好，反之，聽點音樂可以幫助睡眠" },
+    { point: "換句話說", example: "出生率降低了，換句話說，就是孩子越來越少了。" },
+    { point: "除此之外", example: "他不但是個成功的企業家，也是個學者，除此之外，更是個好父親。" },
+    { point: "相對地", example: "公司的規模越來越大，相對地需要的空間也變大了。" },
+    { point: "事實上", example: "一般人認為運動一定可以減肥，事實上，飲食控制才是最重要的。" },
+    { point: "總之", example: "不管會碰到什麼困難、結果如何，總之，先踏出第一步再說。" },
+    { point: "由此可知/看來/可見", example: "就算再忙，他還是會去當志工，由此可知/看來/可見，他是一個熱心的人。" },
+    { point: "總而言之", example: "今天說了那麼多，總而言之，就是要幫助各位增加財富管理的觀念。" },
+    { point: "簡言之", example: "假如我們的心情愉快，就比較可以抵抗病菌的感染。簡言之，心情好，抵抗力就強。" },
+    { point: "如此一來", example: "現在經濟逐漸好轉，如此一來，工作機會就會增加。" },
+    { point: "從......的角度來+V", example: "從使用者的角度來設計商品，不但實用也能增加購買的人數。" },
+    { point: "至於", example: "開會的時間必須延期，至於延到什麼時候會再通知。" },
+    { point: "所謂......是指/就是......", example: "所謂公平就是每個人都有一樣的機會。" },
+    { point: "在......（之）下", example: "在比賽的壓力下，他表現得沒有預期的好。" },
+    { point: "對（於）......而言", example: "對於公司的員工而言，加薪是一種很大的鼓勵。" },
+    { point: "（在）......（之）中", example: "在臺灣各種美食中，他最喜歡小籠包。" },
+    { point: "就......而言", example: "就經濟發展而言，今年的平均薪資比去年成長百分之三。" },
+    { point: "在......上", example: "這位有名的導演拍攝了一部電影，在國際上得到了很好的評價。" },
+    { point: "以......為主", example: "這個國家的經濟是以農業為主。" },
+    { point: "是否", example: "每次外出，我一定會檢查是否帶了皮包跟鑰匙。" },
+    { point: "如何", example: "我們把聚會的時間定在明天下午如何？" },
+    { point: "（更）何況", example: "比賽前一定會緊張，更何況是第一次參加比賽的選手。" },
+    { point: "不說......還......", example: "他寫作能力好不說，還得過演講比賽第一名。" },
+    { point: "更別說......了", example: "山上的天氣非常寒冷，白天也才五度，更別說夜晚了。" },
+    { point: "別說......（連）......也......", example: "別說學生不認識這個字，老師也不認識。" },
+    { point: "此外", example: "今天加入會員不但享有折扣，還可以免費體驗。此外，生日當天還有贈品。" },
+    { point: "非但......還......", example: "新產品的銷售量非但沒有增加，還減少了百分之三十。" },
+    { point: "小自......大至......", example: "我們公司小自買筆，大至投資計畫都由總經理親自決定。" },
+    { point: "正如", example: "正如我們所猜想的，商品在一天之內全都賣光了。" },
+    { point: "（V）自", example: "這部電影的靈感出自紅樓夢。" },
+    { point: "（V）於", example: "李明華畢業於中文系。" },
+    { point: "至", example: "本公司徵求行銷人員，薪水三萬五千至四萬。" },
+    { point: "以......為例", example: "臺北的交通很方便，以捷運為例，附近的景點都到得了。" },
+    { point: "免得", example: "趕緊把頭髮擦乾，免得感冒了。" },
+    { point: "然而", example: "經濟發展雖然重要，然而也不能忽略環境的保護。" },
+    { point: "不是......而是......", example: "改變命運的關鍵不是靠算命，而是靠自己的努力。" },
+    { point: "(不但)不/沒......反而......", example: "雖然爬山爬了一整天，但他們不覺得累，反而精神很好。不小心打破了花瓶，爸爸不但沒罵我，反而安慰我。" },
+    { point: "則", example: "電動車不會污染空氣，缺點則是價格偏高。" },
+    { point: "而", example: "周末晚上大家都去聚餐，而我寧可在家自己做飯。" },
+    { point: "竟", example: "短短不到幾年的時間，這間公司的資本額竟高達數億美金。" },
+    { point: "之", example: "父母陪孩子一起走過成長之路。" },
+  ],
+}
+
+const buildIndex = (source) => {
+  const index = new Map()
+  for (const [level, items] of Object.entries(source)) {
+    for (const item of items.split(' ')) if (item) index.set(item, Number(level))
+  }
+  return index
+}
+
+let characterIndex = null
+let wordIndex = null
+
+/** The TBCL level a character is learned at, or 0 if it is on no list. */
+function characterLevel(character) {
+  characterIndex ??= buildIndex(CHARACTERS_BY_LEVEL)
+  return characterIndex.get(character) ?? 0
+}
+
+/** The TBCL level a word is learned at, or 0 if it is on no list. */
+function wordLevel(word) {
+  wordIndex ??= buildIndex(WORDS_BY_LEVEL)
+  return wordIndex.get(word) ?? 0
+}
+
+const TBCL_CHARACTER_COUNT = 3736
+const TBCL_WORD_COUNT = 14836
+const TBCL_GRAMMAR_COUNT = 496
+
+</script>
+<script>
+/* shared.js -- 華語教學工具箱共用：設定（localStorage）、複製/下載、Gemini（可選）、語音合成、列印分版 */
+'use strict';
+window.TC = (function () {
+  var SKEY = 'tc-toolbox-settings', OLDKEY = 'tbcl-settings';
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function store(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function saveStore(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function settings() {
+    var s = store(SKEY, null) || store(OLDKEY, null) || {};
+    return { key: s.key || '', model: s.model || 'gemini-2.0-flash', imgModel: s.imgModel || 'gemini-2.5-flash-image' };
+  }
+  function saveSettings(s) { saveStore(SKEY, s); }
+  function msg(box, kind, text) { var el = $(box); if (!el) return; el.className = 'msg ' + kind; el.innerHTML = text; el.style.display = ''; }
+  function clearMsg(box) { var el = $(box); if (el) { el.style.display = 'none'; el.innerHTML = ''; } }
+  function stripFences(t) { return String(t).replace(/^```[a-zA-Z]*\n?/, '').replace(/```\s*$/, '').trim(); }
+
+  function copyText(text, doneMsg, box) {
+    function ok() { if (box) msg(box, 'ok', doneMsg || '已複製到剪貼簿。'); }
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? ok() : (box && msg(box, 'info', '瀏覽器拒絕複製，請點選文字後按 Ctrl+C。')); }
+      catch (e) { if (box) msg(box, 'info', '自動複製失敗，請點選下方文字後按 Ctrl+C。'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else fallback();
+  }
+  function download(filename, text, mime) {
+    var blob = new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+  function dlName(prefix, ext) {
+    var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return prefix + '-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + '.' + ext;
+  }
+
+  /* ---- Gemini（選配；不用金鑰時各工具的提示詞/模板功能照常運作） ---- */
+  function needKey(box) {
+    var s = settings();
+    if (!s.key) { msg(box, 'err', '尚未設定 Gemini API Key。若只想要提示詞，請用上面「產生提示詞」再複製貼上即可，本功能可跳過。設定方式：到 Google AI Studio 申請免費 Key，填在頁面頂端設定區。'); return null; }
+    return s;
+  }
+  function geminiRaw(prompt, model, key, extra) {
+    var body = { contents: [{ parts: [{ text: prompt }] }] };
+    if (extra && extra.json) body.generationConfig = { responseMimeType: 'application/json', temperature: 0.7 };
+    if (extra && extra.responseModalities) body.generationConfig = Object.assign({ responseModalities: extra.responseModalities }, extra.generationConfig || {});
+    if (extra && extra.speechConfig) body.generationConfig = Object.assign({}, body.generationConfig || {}, { speechConfig: extra.speechConfig });
+    return fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key), {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error('Gemini 回應 ' + r.status + '：' + t.slice(0, 300) + '（模型名可能已變動，請至 AI Studio 查最新可用模型後改設定區）'); });
+      return r.json();
+    });
+  }
+  function geminiText(prompt, box) {
+    var s = needKey(box); if (!s) return Promise.reject(new Error('nokey'));
+    return geminiRaw(prompt, s.model, s.key).then(function (j) {
+      var parts = ((((j.candidates || [])[0] || {}).content || {}).parts || []);
+      return parts.map(function (p) { return p.text || ''; }).join('');
+    });
+  }
+  function geminiJSON(prompt, box) {
+    var s = needKey(box); if (!s) return Promise.reject(new Error('nokey'));
+    return geminiRaw(prompt, s.model, s.key, { json: true }).then(function (j) {
+      var parts = ((((j.candidates || [])[0] || {}).content || {}).parts || []);
+      var t = parts.map(function (p) { return p.text || ''; }).join('');
+      if (!t) throw new Error('Gemini 沒有回傳文字，請重試。');
+      return JSON.parse(stripFences(t));
+    });
+  }
+  function geminiImage(prompt, box) {
+    var s = needKey(box); if (!s) return Promise.reject(new Error('nokey'));
+    return geminiRaw(prompt, s.imgModel, s.key, { responseModalities: ['IMAGE'], generationConfig: { temperature: 0.9 } }).then(function (j) {
+      var parts = ((((j.candidates || [])[0] || {}).content || {}).parts || []), data = null, mime = 'image/png';
+      parts.forEach(function (p) { if (p.inlineData && p.inlineData.data) { data = p.inlineData.data; mime = p.inlineData.mimeType || mime; } });
+      if (!data) throw new Error('沒有取得圖片（此模型可能不支援生圖，請換模型或改用提示詞到其他生圖工具）。');
+      return 'data:' + mime + ';base64,' + data;
+    });
+  }
+
+  /* ---- 瀏覽器語音合成（工具 6 聽辨/跟讀；無伺服器、免金鑰） ---- */
+  function zhVoice() {
+    try {
+      var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+      var zh = vs.filter(function (v) { return /^zh[-_]/i.test(v.lang) || /Chinese|中文|國語|普通话/i.test(v.name); });
+      return zh.filter(function (v) { return /TW|台灣|臺灣/i.test(v.lang + v.name); })[0] || zh[0] || null;
+    } catch (e) { return null; }
+  }
+  function speak(text, opts) {
+    opts = opts || {};
+    return new Promise(function (resolve, reject) {
+      if (!('speechSynthesis' in window)) { reject(new Error('此瀏覽器不支援語音合成，請改用 Chrome/Edge。')); return; }
+      try { speechSynthesis.cancel(); } catch (e) {}
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-TW'; u.rate = opts.rate || 0.9; u.pitch = opts.pitch || 1;
+      var v = zhVoice(); if (v) u.voice = v;
+      var done = false;
+      u.onend = function () { if (!done) { done = true; resolve(); } };
+      u.onerror = function (e) { if (!done) { done = true; reject(new Error('語音播放失敗：' + (e && e.error || '未知'))); } };
+      speechSynthesis.speak(u);
+      /* 部分瀏覽器長句不會觸發 onend，逾時自動完成 */
+      setTimeout(function () { if (!done) { done = true; resolve(); } }, Math.max(4000, text.length * 350));
+    });
+  }
+  function stopSpeak() { try { speechSynthesis.cancel(); } catch (e) {} }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  /* ---- 列印分版（資訊差 A/B 工作單） ---- */
+  function printWhich(which) {
+    document.body.setAttribute('data-print', which || '');
+    setTimeout(function () { window.print(); }, 30);
+  }
+  window.addEventListener('afterprint', function () { document.body.removeAttribute('data-print'); });
+
+  /* ---- 設定區注入（每個頁面放 <div id="tc-settings-slot"></div> 即可） ---- */
+  function mountSettings() {
+    var slot = $('tc-settings-slot'); if (!slot) return;
+    var s = settings();
+    slot.innerHTML =
+      '<section class="card noprint" id="tc-settings"><h2>設定（選配・第一次用才填）</h2>' +
+      '<p class="hint">這些工具<b>不填金鑰也能用</b>：提示詞產生、等級比對、資訊差工作單、聽辨語音、描紅習單都在本機瀏覽器運作。只有「直接用 Gemini 生成」按鈕需要 Key。Key 只存本機 localStorage，不上傳。</p>' +
+      '<label>Gemini API Key（Google AI Studio 免費申請）</label>' +
+      '<input type="password" id="tc-apiKey" autocomplete="off" placeholder="貼上你的 Key（可空白）">' +
+      '<div class="row"><div><label>文字模型</label><input type="text" id="tc-model"></div>' +
+      '<div><label>生圖模型（工具 3 用）</label><input type="text" id="tc-imgModel"></div></div>' +
+      '<button id="tc-btnSaveSet" type="button">儲存設定</button> <span id="tc-setMsg" class="hint"></span></section>';
+    $('tc-apiKey').value = s.key; $('tc-model').value = s.model; $('tc-imgModel').value = s.imgModel;
+    $('tc-btnSaveSet').addEventListener('click', function () {
+      saveSettings({ key: $('tc-apiKey').value.trim(), model: $('tc-model').value.trim() || 'gemini-2.0-flash', imgModel: $('tc-imgModel').value.trim() || 'gemini-2.5-flash-image' });
+      $('tc-setMsg').textContent = '已存到這台電腦的瀏覽器。';
+    });
+  }
+  document.addEventListener('DOMContentLoaded', mountSettings);
+
+  return { $, esc: esc, store: store, saveStore: saveStore, settings: settings, saveSettings: saveSettings,
+    msg: msg, clearMsg: clearMsg, copyText: copyText, download: download, dlName: dlName,
+    geminiText: geminiText, geminiJSON: geminiJSON, geminiImage: geminiImage, stripFences: stripFences,
+    speak: speak, stopSpeak: stopSpeak, zhVoice: zhVoice, shuffle: shuffle, wait: wait, printWhich: printWhich };
+})();
+
+</script>
+<script>
+/* page p1 */
+(function () {
+'use strict';
+var TC = window.TC, $ = TC.$;
+var lastPrompt = '';
+function parseVocab(text) {
+  var out = [], lines = String(text || '').split(/\r?\n/);
+  lines.forEach(function (ln) {
+    ln = ln.trim(); if (!ln) return;
+    var p = ln.split(/[,，;；|\t]/).map(function (s) { return s.trim(); });
+    if (p[0]) out.push({ word: p[0], pinyin: p[1] || '', gloss: p[2] || '' });
+  });
+  return out;
+}
+function checkedOpts() {
+  return Array.prototype.map.call(document.querySelectorAll('#p1-opts input:checked'), function (c) { return c.value; });
+}
+function buildPrompt(vocab) {
+  var lv = $('p1-lv').value, theme = $('p1-theme').value.trim() || '（未指定，請用生活情境）';
+  var per = $('p1-perWord').value, opts = checkedOpts();
+  var list = vocab.map(function (v, i) {
+    return (i + 1) + '. ' + v.word + (v.pinyin ? '（' + v.pinyin + '）' : '') + (v.gloss ? ' — ' + v.gloss : '');
+  }).join('\n');
+  var p = '你是華語教師的簡報助手。請為 TBCL 第 ' + lv + ' 級學生製作一份「生詞教學簡報」，情境主題：' + theme + '。\n\n' +
+    '【生詞清單（共 ' + vocab.length + ' 個，順序不可更動、不可增刪）】\n' + list + '\n\n' +
+    '【頁面結構】依序：\n' +
+    '第 1 頁封面（主題＋本課生詞總覽表：詞／拼音／意思）；' +
+    (per === '2' ? '接著每月詞 2 頁「學詞＋例句練習」；' : '接著每月詞 1 頁；') +
+    '最後 1 頁小測驗（看圖／看拼音說詞＋造句 2 題）＋附解答頁。\n\n' +
+    '【每詞頁必須包含】\n' + opts.map(function (o, i) { return (i + 1) + '. ' + o; }).join('\n') + '\n' +
+    '意思語言：' + $('p1-glossLang').value + '。視覺風格：' + $('p1-style').value + '。目標工具：' + $('p1-target').value + '。\n\n' +
+    '【硬性規則】\n' +
+    '1. 全部繁體中文；生詞用大字，拼音小字標在詞下方，一頁一焦點，學生 1 秒看懂。\n' +
+    '2. 拼音須正確標聲調符號（如 hǎo chī）；不得自創讀音。注意台灣華語：「和」作連接義讀 hàn、「垃圾」lèsè、「角色」jiǎosè。\n' +
+    '3. 例句只能用 TBCL 第 ' + lv + ' 級生詞與語法程度內的詞，不確定程度的詞一律換成更簡單的說法，絕不用生字解釋生字。\n' +
+    '4. 圖片只畫情境與物件，不要把拼音或英文字寫進圖片裡生亂碼。\n' +
+    '5. 每個例句標明它用到的生詞（括號標示），方便老師指認。\n\n' +
+    '請直接輸出完整簡報（每頁標題＋本文＋備註欄講稿），不要先問我問題。';
+  return p;
+}
+function slideMap(vocab) {
+  var per = $('p1-perWord').value, total = 1 + vocab.length * Number(per) + 2;
+  var rows = '<tr><th>頁</th><th>內容</th><th>重點</th></tr>';
+  rows += '<tr><td>1</td><td>封面＋生詞總覽</td><td>' + TC.esc($('p1-theme').value.trim() || '本課主題') + '・' + vocab.length + ' 個生詞一次看</td></tr>';
+  var pg = 2;
+  vocab.forEach(function (v) {
+    var desc = [v.pinyin, v.gloss].filter(Boolean).join('・') || '（拼音／意思請補）';
+    if (per === '2') {
+      rows += '<tr><td>' + pg++ + '</td><td>' + TC.esc(v.word) + '（學詞）</td><td>' + TC.esc(desc) + '＋示意圖</td></tr>';
+      rows += '<tr><td>' + pg++ + '</td><td>' + TC.esc(v.word) + '（例句練習）</td><td>例句 2 句＋搭配</td></tr>';
+    } else {
+      rows += '<tr><td>' + pg++ + '</td><td>' + TC.esc(v.word) + '</td><td>' + TC.esc(desc) + '＋例句＋圖</td></tr>';
+    }
+  });
+  rows += '<tr><td>' + pg++ + '</td><td>小測驗</td><td>看圖說詞、造句</td></tr>';
+  rows += '<tr><td>' + pg + '</td><td>測驗解答</td><td>教師用（可隱藏）</td></tr>';
+  return '<p class="hint">共 ' + total + ' 頁</p><table class="ref">' + rows + '</table>';
+}
+$('p1-btnGen').addEventListener('click', function () {
+  TC.clearMsg('p1-genMsg');
+  var vocab = parseVocab($('p1-vocab').value);
+  if (!vocab.length) { TC.msg('p1-genMsg', 'err', '生詞清單是空的，請至少填 1 個詞。'); return; }
+  if ($('p1-lv').value && typeof wordLevel === 'function') {
+    var notes = [];
+    vocab.forEach(function (v) {
+      var l = wordLevel(v.word);
+      if (l && Number(l) > Number($('p1-lv').value)) notes.push('「' + v.word + '」在 TBCL 是第 ' + l + ' 級，超出你選的第 ' + $('p1-lv').value + ' 級（詳見工具 4）');
+    });
+    if (notes.length) TC.msg('p1-genMsg', 'info', '程度提醒：' + notes.join('；') + '。仍可繼續產生提示詞。');
+    else TC.msg('p1-genMsg', 'ok', '已產生。已用 TBCL 詞表檢查，這批詞未超出第 ' + $('p1-lv').value + ' 級詞表範圍。');
+  }
+  lastPrompt = buildPrompt(vocab);
+  $('p1-promptOut').textContent = lastPrompt;
+  $('p1-slideMap').innerHTML = slideMap(vocab);
+  $('p1-promptSec').style.display = '';
+  $('p1-promptSec').scrollIntoView();
+});
+$('p1-btnCopy').addEventListener('click', function () { if (lastPrompt) TC.copyText(lastPrompt, '提示詞已複製，貼到 ' + $('p1-target').value + ' 即可。', 'p1-genMsg'); });
+$('p1-btnDl').addEventListener('click', function () { if (lastPrompt) TC.download(TC.dlName('生詞簡報提示詞', 'md'), lastPrompt, 'text/markdown'); });
+$('p1-btnAi').addEventListener('click', function () {
+  if (!lastPrompt) return;
+  TC.clearMsg('p1-aiMsg');
+  var btn = $('p1-btnAi'); btn.disabled = true; btn.textContent = '生成中…';
+  TC.geminiText(lastPrompt, 'p1-aiMsg').then(function (t) {
+    var el = $('p1-aiOut'); el.style.display = ''; el.textContent = TC.stripFences(t);
+    TC.msg('p1-aiMsg', 'ok', 'Gemini 已回傳簡報大綱全文（見下方）。');
+  }).catch(function (e) { if (e.message !== 'nokey') TC.msg('p1-aiMsg', 'err', TC.esc(e.message)); })
+    .then(function () { btn.disabled = false; btn.textContent = '選配：直接用 Gemini 生成大綱（需金鑰）'; });
+});
+
+})();
+</script>
+<script>
+/* page p2 */
+(function () {
+'use strict';
+var TC = window.TC, $ = TC.$;
+var lastPrompt = '', lastPages = [];
+function grammarList(lv) {
+  try { return (typeof GRAMMAR_BY_LEVEL !== 'undefined' && GRAMMAR_BY_LEVEL[lv]) || []; } catch (e) { return []; }
+}
+function fillPoints() {
+  var lv = $('p2-lv').value, list = grammarList(lv), sel = $('p2-pointSel');
+  sel.innerHTML = list.length ? list.map(function (g, i) {
+    return '<option value="' + i + '">' + TC.esc(g.point) + '</option>';
+  }).join('') : '<option value="">（此級無資料，請手填）</option>';
+  if (list.length) applyPoint(0);
+}
+function applyPoint(i) {
+  var g = grammarList($('p2-lv').value)[i]; if (!g) return;
+  $('p2-pointName').value = g.point; $('p2-example').value = g.example || '';
+}
+$('p2-lv').addEventListener('change', fillPoints);
+$('p2-pointSel').addEventListener('change', function () { applyPoint(Number(this.value)); });
+function checkedTexts() {
+  return Array.prototype.map.call(document.querySelectorAll('#p2-opts input:checked'), function (c) { return c.value; });
+}
+function buildPages() {
+  var pages = ['封面（語法點主題＋情境一句）'];
+  var sel = document.querySelectorAll('#p2-opts input:checked');
+  Array.prototype.forEach.call(sel, function (c) {
+    var label = c.parentNode.textContent.trim();
+    pages.push(label + '頁');
+  });
+  pages.push('總結複習＋小測驗解答頁');
+  return pages;
+}
+function buildPrompt() {
+  var opts = checkedTexts();
+  var extra = '';
+  if ($('p2-contrast').value.trim()) extra += '【對比易混點】「' + $('p2-contrast').value.trim() + '」：用一頁對照表說清差異與使用時機。\n';
+  if ($('p2-errors').value.trim()) extra += '【學生常見錯誤（務必做成改錯題，錯誤句前加 * 號）】' + $('p2-errors').value.trim() + '\n';
+  return '你是華語教師的簡報助手。請為 TBCL 第 ' + $('p2-lv').value + ' 級學生製作一份「語法點教學簡報」。\n\n' +
+    '【語法點】' + ($('p2-pointName').value.trim() || $('p2-pointSel').options[$('p2-pointSel').selectedIndex].text) + '\n' +
+    '【官方範例句（原樣使用，不要改錯骨架；可再衍生同結構新例句）】' + ($('p2-example').value.trim() || '（無）') + '\n' +
+    '【情境主題】' + ($('p2-theme').value.trim() || '生活日常') + '\n' + extra + '\n' +
+    '【頁面結構（依序執行）】\n' + opts.map(function (o, i) { return (i + 1) + '. ' + o; }).join('\n') + '\n\n' +
+    '【硬性規則】\n' +
+    '1. 全部繁體中文；每一頁只教一件事，標題寫「學生能做到的事」（如：會說「我昨天買了…」）。\n' +
+    '2. 所有例句只能用 TBCL 第 ' + $('p2-lv').value + ' 級程度內的詞與語法衍生；新例句寫好後自行檢查有無超綱詞，沒有把握的詞換簡單說法。\n' +
+    '3. 公式頁用方塊圖：把結構拆成格子並標注每格可放什麼（主語／動詞／時間／名詞等），不要只寫抽象符號。\n' +
+    '4. 練習題要留白讓學生說，不是只給答案；解答放最後一頁。\n' +
+    '5. 每一頁附老師講授備註（口語講稿），圖像提示一行寫清畫面情境，圖片內不要有文字。\n' +
+    '目標工具：' + $('p2-target').value + '。請直接輸出完整簡報，不要先問問題。';
+}
+$('p2-btnGen').addEventListener('click', function () {
+  TC.clearMsg('p2-genMsg');
+  if (!$('p2-pointName').value.trim() && !$('p2-example').value.trim()) { TC.msg('p2-genMsg', 'err', '請選一個語法點或填名稱。'); return; }
+  lastPages = buildPages();
+  lastPrompt = buildPrompt();
+  $('p2-promptOut').textContent = lastPrompt;
+  $('p2-slideMap').innerHTML = '<p class="hint">共 ' + lastPages.length + ' 頁</p><table class="ref"><tr><th>頁</th><th>內容</th></tr>' +
+    lastPages.map(function (p, i) { return '<tr><td>' + (i + 1) + '</td><td>' + TC.esc(p) + '</td></tr>'; }).join('') + '</table>';
+  $('p2-promptSec').style.display = '';
+  TC.msg('p2-genMsg', 'ok', '提示詞已產生（見下方）。' + (grammarList($('p2-lv').value).length ? '語法點清單共 ' + grammarList($('p2-lv').value).length + ' 點（本級）。' : ''));
+  $('p2-promptSec').scrollIntoView();
+});
+$('p2-btnCopy').addEventListener('click', function () { if (lastPrompt) TC.copyText(lastPrompt, '提示詞已複製，貼到 ' + $('p2-target').value + ' 即可。', 'p2-genMsg'); });
+$('p2-btnDl').addEventListener('click', function () { if (lastPrompt) TC.download(TC.dlName('語法簡報提示詞', 'md'), lastPrompt, 'text/markdown'); });
+$('p2-btnAi').addEventListener('click', function () {
+  if (!lastPrompt) return; TC.clearMsg('p2-aiMsg');
+  var btn = $('p2-btnAi'); btn.disabled = true; btn.textContent = '生成中…';
+  TC.geminiText(lastPrompt, 'p2-aiMsg').then(function (t) {
+    var el = $('p2-aiOut'); el.style.display = ''; el.textContent = TC.stripFences(t);
+    TC.msg('p2-aiMsg', 'ok', 'Gemini 已回傳簡報大綱全文（見下方）。');
+  }).catch(function (e) { if (e.message !== 'nokey') TC.msg('p2-aiMsg', 'err', TC.esc(e.message)); })
+    .then(function () { btn.disabled = false; btn.textContent = '選配：直接用 Gemini 生成大綱（需金鑰）'; });
+});
+fillPoints();
+
+})();
+</script>
+<script>
+/* page p3 */
+(function () {
+'use strict';
+var TC = window.TC, $ = TC.$;
+var items = [];
+function parseVocab(text) {
+  var out = [];
+  String(text || '').split(/\r?\n/).forEach(function (ln) {
+    ln = ln.trim(); if (!ln) return;
+    var p = ln.split(/[,，;；|\t]/).map(function (s) { return s.trim(); });
+    if (p[0]) out.push({ word: p[0], pinyin: p[1] || '', gloss: p[2] || '' });
+  });
+  return out;
+}
+function neg() { return 'no text, no letters, no pinyin, no watermark, no logo, no distorted hands, no extra fingers'; }
+function promptsFor(v) {
+  var pos = $('p3-pos').value, style = $('p3-style').value, ratio = $('p3-ratio').value;
+  var scene = $('p3-scene').value.trim(), opp = $('p3-opposite').value.trim();
+  var subj = v.gloss || v.word;
+  var imgEN, board = '';
+  if (pos === 'verb') {
+    imgEN = 'Three-panel storyboard, same character and scene, ' + style + ', showing the action meaning "' + subj + '" (' + v.word + ') step by step: panel 1 beginning, panel 2 mid-action, panel 3 completion. ' + (scene ? 'Setting: ' + scene + '. ' : '') + 'Clear body movement, everyone can understand the action at a glance. Aspect ratio ' + ratio + '. ' + neg() + '.';
+    board = '分鏡：1) 動作開始前的姿勢 2) 正在做「' + v.word + '」的瞬間 3) 完成後的狀態（同一人物、同一場景連續）';
+  } else if (pos === 'adj') {
+    var right = opp ? 'right panel: the opposite "' + opp + '"' : 'right panel: the visual opposite of the left panel';
+    imgEN = 'Two-panel comparison image, ' + style + '. Left panel clearly shows "' + subj + '" (' + v.word + '), ' + right + ', same objects, only that one quality differs. ' + (scene ? 'Setting: ' + scene + '. ' : '') + 'Big visual difference, no words needed. Aspect ratio ' + ratio + '. ' + neg() + '.';
+    board = '左：' + v.word + ' 的狀態｜右：' + (opp || '相反狀態') + '（同物件、只改那一項特徵）';
+  } else if (pos === 'abstract') {
+    imgEN = 'Warm lifestyle scene suggesting the abstract concept "' + subj + '" (' + v.word + '), ' + style + ', a real person in a real moment: ' + (scene || 'an everyday scene in Taiwan where this feeling or idea naturally happens') + '. Show emotion through facial expression and body language, do not use symbols or icons. Aspect ratio ' + ratio + '. ' + neg() + '.';
+    board = '用人物表情＋當下情境暗示概念，不畫符號、不寫字';
+  } else {
+    imgEN = 'One clear, friendly ' + style + ' of "' + subj + '" (' + v.word + '), the object large in the center, ' + (scene ? 'in this setting: ' + scene : 'in a tidy everyday background') + ', ordinary people may use it nearby for scale, no clutter. Aspect ratio ' + ratio + '. ' + neg() + '.';
+    board = '單一物件置中放大＋日常背景（可有人使用以顯示尺寸）';
+  }
+  var imgZH = '請畫一張「' + v.word + '」的示意圖：' + (v.gloss ? '（意思：' + v.gloss + '）' : '') + (scene ? '情境：' + scene + '。' : '') + board + '畫面比例 ' + ratio + '，圖片裡不要出現任何文字、拼音或浮水印。';
+  var vidEN = 'Subject: ' + subj + ' (' + v.word + '), ' + (scene || 'everyday Taiwan setting') + '. Motion: natural, slow and clear. Camera: slow push-in, then hold steady. Lighting: soft natural light. Duration: 5 seconds, loopable. ' + neg() + '.';
+  var vidZH = '影片：主體「' + v.word + '」' + (v.gloss ? '（' + v.gloss + '）' : '') + '，' + (scene || '日常台灣場景') + '；動作慢而清楚；鏡頭緩推後停穩；自然光；5 秒；不要文字浮水印。';
+  return { imgEN: imgEN, imgZH: imgZH, vidEN: vidEN, vidZH: vidZH, neg: neg(), board: board };
+}
+function render() {
+  var posLabel = $('p3-pos').options[$('p3-pos').selectedIndex].text;
+  $('p3-cards').innerHTML = items.map(function (it, i) {
+    var v = it.v, p = it.p;
+    return '<section class="card"><h2>' + TC.esc(v.word) + ' <span class="badge">' + TC.esc(posLabel) + '</span>' +
+      (v.pinyin ? '<span class="badge lv">' + TC.esc(v.pinyin) + '</span>' : '') + '</h2>' +
+      '<div style="border:2px dashed #94a3b8;border-radius:10px;padding:18px;text-align:center;background:#f8fafc" id="p3-prev' + i + '">' +
+      '<div style="font-size:44px;font-weight:700">' + TC.esc(v.word) + '</div>' +
+      '<div class="hint">' + TC.esc(v.pinyin) + (v.gloss ? '・' + TC.esc(v.gloss) : '') + '</div>' +
+      '<div class="hint">本地預覽卡（示意分鏡：' + TC.esc(p.board) + '）</div></div>' +
+      '<h3>示意圖提示詞（英文，貼生圖工具最準）</h3><pre class="prompt">' + TC.esc(p.imgEN) + '</pre>' +
+      '<h3>示意圖提示詞（中文）</h3><pre class="prompt">' + TC.esc(p.imgZH) + '</pre>' +
+      '<h3>影片提示詞（英文）</h3><pre class="prompt">' + TC.esc(p.vidEN) + '</pre>' +
+      '<p class="hint">中文影片提示：' + TC.esc(p.vidZH) + '</p>' +
+      '<button type="button" data-copy="' + i + '" class="ghost">複製此詞全部提示詞</button>' +
+      '<button type="button" data-img="' + i + '">選配：直接生圖此詞（需金鑰）</button>' +
+      '<span class="hint" id="p3-imgMsg' + i + '"></span></section>';
+  }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+    b.addEventListener('click', function () {
+      var it = items[Number(b.getAttribute('data-copy'))];
+      TC.copyText(allText([it]), '「' + it.v.word + '」的提示詞已複製。', 'p3-genMsg');
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-img]'), function (b) {
+    b.addEventListener('click', function () {
+      var i = Number(b.getAttribute('data-img')), it = items[i], box = 'p3-imgMsg' + i;
+      b.disabled = true; b.textContent = '生圖中…';
+      TC.geminiImage(it.p.imgEN, box).then(function (url) {
+        var prev = $('p3-prev' + i);
+        prev.innerHTML = '<img alt="' + TC.esc(it.v.word) + ' 示意圖" src="' + url + '" style="max-width:100%;border-radius:8px">';
+        TC.msg(box, 'ok', '圖片已生成（上方）。');
+      }).catch(function (e) { if (e.message !== 'nokey') TC.msg(box, 'err', TC.esc(e.message)); })
+        .then(function () { b.disabled = false; b.textContent = '選配：直接生圖此詞（需金鑰）'; });
+    });
+  });
+}
+function allText(list) {
+  return (list || items).map(function (it) {
+    var v = it.v, p = it.p;
+    return '【' + v.word + '】' + (v.pinyin ? ' ' + v.pinyin : '') + (v.gloss ? ' = ' + v.gloss : '') + '\n' +
+      '分鏡：' + p.board + '\n圖(EN)：' + p.imgEN + '\n圖(中文)：' + p.imgZH + '\n影片(EN)：' + p.vidEN + '\n影片(中文)：' + p.vidZH + '\n負面：' + p.neg + '\n';
+  }).join('\n---\n\n');
+}
+$('p3-btnGen').addEventListener('click', function () {
+  TC.clearMsg('p3-genMsg');
+  var vocab = parseVocab($('p3-vocab').value);
+  if (!vocab.length) { TC.msg('p3-genMsg', 'err', '生詞清單是空的，請至少填 1 個詞。'); return; }
+  items = vocab.map(function (v) { return { v: v, p: promptsFor(v) }; });
+  render();
+  $('p3-outSec').style.display = '';
+  $('p3-btnAll').disabled = false; $('p3-btnDl').disabled = false;
+  TC.msg('p3-genMsg', 'ok', '已產生 ' + items.length + ' 個詞的圖／影片提示詞。');
+  $('p3-outSec').scrollIntoView();
+});
+$('p3-btnAll').addEventListener('click', function () { TC.copyText(allText(), '全部 ' + items.length + ' 個詞的提示詞已複製。', 'p3-genMsg'); });
+$('p3-btnDl').addEventListener('click', function () { TC.download(TC.dlName('生詞示意提示詞', 'md'), allText(), 'text/markdown'); });
+
+})();
+</script>
+<script>
+/* page p4 */
+(function () {
+'use strict';
+var TC = window.TC, $ = TC.$;
+
+function lvBadge(lv, kind) {
+  if (!lv) return '<span class="badge bad">不在基準' + (kind || '詞') + '表</span>';
+  return '<span class="badge lv">TBCL 第 ' + lv + ' 級</span>';
+}
+function bandName(lv) { return lv <= 3 ? '基礎' : (lv <= 5 ? '進階' : '精熟'); }
+
+(function counts() {
+  var c = [], w = [], g = 0;
+  try {
+    [1,2,3,4,5,6,7].forEach(function (l) {
+      if (CHARACTERS_BY_LEVEL[l]) c.push('第' + l + '級 ' + CHARACTERS_BY_LEVEL[l].split(' ').filter(Boolean).length + ' 字');
+      if (WORDS_BY_LEVEL[l]) w.push('第' + l + '級 ' + WORDS_BY_LEVEL[l].split(' ').filter(Boolean).length + ' 詞');
+    });
+    [1,2,3,4,5].forEach(function (l) { if (GRAMMAR_BY_LEVEL[l]) g += GRAMMAR_BY_LEVEL[l].length; });
+  } catch (e) {}
+  var extra = '';
+  try { extra = '全庫：漢字 ' + TBCL_CHARACTER_COUNT + '・詞語 ' + TBCL_WORD_COUNT + '・語法點 ' + TBCL_GRAMMAR_COUNT + '。'; } catch (e) {}
+  $('p4-dbCounts').textContent = extra + '本機分級計數 — 字：' + c.join('、') + '。詞：' + w.join('、') + '。語法點（第1–5級）：' + g + ' 點。';
+})();
+
+$('p4-btnQ').addEventListener('click', function () {
+  var q = $('p4-q').value.trim(), out = $('p4-qOut');
+  if (!q) { out.innerHTML = '<p class="hint">請先輸入字或詞。</p>'; return; }
+  var wl = (typeof wordLevel === 'function') ? wordLevel(q) : 0;
+  var html = '<p>「<b>' + TC.esc(q) + '</b>」' + lvBadge(wl, '詞語') + (wl ? '<span class="hint">（' + bandName(wl) + '）</span>' : '') + '</p>';
+  if (!wl) html += '<p class="hint">不在詞表：可能是生自造組合詞，請看下方逐字結果；若逐字都在基準內，老師仍需判斷整詞是否已學。</p>';
+  html += '<table class="ref"><tr><th>字</th><th>漢字等級</th></tr>' +
+    Array.from(q).map(function (ch) {
+      if (!/[\u4e00-\u9fff]/.test(ch)) return '<tr><td>' + TC.esc(ch) + '</td><td class="hint">非漢字</td></tr>';
+      var cl = (typeof characterLevel === 'function') ? characterLevel(ch) : 0;
+      return '<tr><td>' + TC.esc(ch) + '</td><td>' + lvBadge(cl, '漢字') + (cl ? '<span class="hint">（' + bandName(cl) + '）</span>' : '') + '</td></tr>';
+    }).join('') + '</table>';
+  out.innerHTML = html;
+});
+$('p4-q').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('p4-btnQ').click(); });
+
+function queryGrammar() {
+  var lv = $('p4-glv').value, kw = $('p4-gkw').value.trim();
+  var list = [];
+  try { list = GRAMMAR_BY_LEVEL[lv] || []; } catch (e) {}
+  var hit = kw ? list.filter(function (g) { return g.point.indexOf(kw) >= 0 || (g.example || '').indexOf(kw) >= 0; }) : list;
+  $('p4-gOut').innerHTML = hit.length ?
+    '<p class="hint">TBCL 第 ' + lv + ' 級共 ' + list.length + ' 點' + (kw ? '，符合「' + TC.esc(kw) + '」' + hit.length + ' 點' : '') + '：</p>' +
+    '<table class="ref"><tr><th>語法點</th><th>範例</th><th>做簡報</th></tr>' +
+    hit.map(function (g) { return '<tr><td>' + TC.esc(g.point) + '</td><td>' + TC.esc(g.example || '') + '</td><td><a href="02-grammar-slides.html">工具 2</a></td></tr>'; }).join('') + '</table>' :
+    '<p class="hint">查無符合的語法點（換關鍵字，或此級無此點）。</p>';
+}
+$('p4-btnG').addEventListener('click', queryGrammar);
+queryGrammar();
+
+/* ---- 超綱檢查（與 tbcl-editor/app.js 相同演算法） ---- */
+var HAN = /^[\u4e00-\u9fff]+$/;
+function overLevelWords(text, ceiling) {
+  if (!text || !(ceiling > 0) || typeof Intl === 'undefined' || !Intl.Segmenter) return null;
+  var worst = {}, order = [];
+  var segs = new Intl.Segmenter('zh-TW', { granularity: 'word' }).segment(text);
+  for (var seg of segs) {
+    if (!seg.isWordLike) continue;
+    var word = seg.segment.trim();
+    if (!word || !HAN.test(word)) continue;
+    var listed = (typeof wordLevel === 'function') ? wordLevel(word) : 0;
+    var lv;
+    if (listed) { if (listed <= ceiling) continue; lv = listed; }
+    else {
+      var hardest = 0;
+      for (var ch of word) {
+        var cl = (typeof characterLevel === 'function') ? characterLevel(ch) : 0;
+        hardest = (cl === 0) ? 8 : Math.max(hardest, cl);
+        if (hardest === 8) break;
+      }
+      if (hardest <= ceiling) continue;
+      lv = (hardest === 8) ? 0 : hardest;
+    }
+    if (!(word in worst)) { worst[word] = lv; order.push(word); }
+  }
+  return order.map(function (w) { return { word: w, level: worst[w] }; })
+    .sort(function (a, b) { return (a.level === 0 ? -1 : b.level === 0 ? 1 : b.level - a.level); });
+}
+function levelName(lv) { return lv ? ('TBCL 第' + lv + '級') : '不在基準詞表內'; }
+$('p4-btnCheck').addEventListener('click', function () {
+  var text = $('p4-lesson').value, ceil = Number($('p4-ceil').value);
+  var off = overLevelWords(text, ceil);
+  if (off === null) { TC.msg('p4-checkMsg', 'err', '此瀏覽器不支援中文分詞（Intl.Segmenter），請改用 Chrome/Edge 新版再檢查。'); return; }
+  var han = (String(text).match(/[\u4e00-\u9fff]/g) || []).length;
+  if (!off.length) {
+    TC.msg('p4-checkMsg', 'ok', '通過：全文 ' + han + ' 個漢字，TBCL 第 ' + ceil + ' 級上限內無超綱詞。');
+    $('p4-checkOut').innerHTML = '<p style="font-size:18px">' + TC.esc(text) + '</p>';
+    return;
+  }
+  var list = off.map(function (o) { return TC.esc(o.word) + '（' + levelName(o.level) + '）'; }).join('、');
+  TC.msg('p4-checkMsg', 'err', '發現 ' + off.length + ' 個超出第 ' + ceil + ' 級的詞：' + list + '。處理：換成上限內說法，或提升目標級別。');
+  var marked = '', i = 0, words = off.map(function (o) { return o.word; }).sort(function (a, b) { return b.length - a.length; });
+  while (i < text.length) {
+    var hit = null;
+    for (var k = 0; k < words.length; k++) { if (text.substr(i, words[k].length) === words[k]) { hit = words[k]; break; } }
+    if (hit) { marked += '<span class="offender">' + TC.esc(hit) + '</span>'; i += hit.length; }
+    else { marked += TC.esc(text[i]); i++; }
+  }
+  $('p4-checkOut').innerHTML = '<p class="hint">標紅＝超綱詞（原文如下）：</p><p style="font-size:18px;line-height:2">' + marked + '</p>' +
+    '<table class="ref"><tr><th>超綱詞</th><th>等級</th></tr>' +
+    off.map(function (o) { return '<tr><td>' + TC.esc(o.word) + '</td><td>' + lvBadge(o.level) + '</td></tr>'; }).join('') + '</table>';
+});
+
+})();
+</script>
+<script>
+/* page p5 */
+(function () {
+'use strict';
+var TC = window.TC, $ = TC.$;
+var SCEN = {
+  nightmarket: {
+    title: '夜市點餐任務',
+    aKnow: ['你是顧客。你想吃雞排', '你的預算：50 元以下', '你不吃辣'],
+    bKnow: ['你是攤主。你的菜單：雞排 60 元、珍珠奶茶 40 元、熱狗 30 元', '今天珍珠奶茶賣完了（沒有了）', '雞排可以選：不加辣／小辣／大辣'],
+    aAsk: ['雞排多少錢？', '有沒有不辣的？', '珍珠奶茶還有嗎？多少錢？', '熱狗多少錢？'],
+    bAsk: ['你想吃什麼？', '你的預算多少？', '要辣嗎？小辣還是大辣？']
+  },
+  schedule: {
+    title: '課程表交換任務',
+    aKnow: ['你是 A 同學。你的課表：週一 9 點中文課、週三 9 點中文課', '週二第 2 節你沒寫（空格）', '週四第 2 節你沒寫（空格）'],
+    bKnow: ['你是 B 同學。你的課表：週二 9 點中文課、週四 9 點中文課', '週一第 2 節你沒寫（空格）', '週三第 2 節你沒寫（空格）'],
+    aAsk: ['週二第 2 節我有什麼課？', '週四第 2 節我有什麼課？', '中文課是幾點？老師是誰？'],
+    bAsk: ['週一第 2 節我有什麼課？', '週三第 2 節我有什麼課？', '我們同一班嗎？']
+  },
+  trip: {
+    title: '週末行程協商',
+    aKnow: ['你週六上午有空，週六下午要上課', '你想看電影，預算 500 元以內', '你不知道電影時間和票價'],
+    bKnow: ['週六下午有特價電影：票價 300 元，但你下午要上課（不合適）', '爬山：週六上午 9 點山下集合，免費', '晚上夜市導覽：300 元，6 點開始'],
+    aAsk: ['電影幾點開始？多少錢？', '爬山幾點集合？要錢嗎？', '晚上夜市導覽多少錢？'],
+    bAsk: ['你週六什麼時候有空？', '你的預算多少？', '你喜歡電影還是爬山？為什麼？']
+  }
+};
+var FRAMES = {
+  '1': ['這是什麼？多少錢？', '你喜歡……嗎？', '……在哪裡？', '我是……，我喜歡……'],
+  '2': ['請問，……多少錢？', '我想……，但是……', '因為……，所以……', '……可以嗎？'],
+  '3': ['雖然……，但是……', '如果……，我就……', '你覺得……怎麼樣？', '我比較喜歡……，因為……'],
+  '4': ['一方面……，另一方面……', '我認為……，因為……', '你建議……還是……？為什麼？', '先……，然後再……']
+};
+var cur = null;
+$('p5-scen').addEventListener('change', function () { $('p5-customBox').style.display = this.value === 'custom' ? '' : 'none'; });
+function lines(id) { return $(id).value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean); }
+function getData() {
+  var key = $('p5-scen').value;
+  if (key === 'custom') {
+    return { title: $('p5-ctitle').value.trim() || '自訂資訊差任務', aKnow: lines('cAknow'), bKnow: lines('cBknow'), aAsk: lines('cAask'), bAsk: lines('cBask') };
+  }
+  var s = SCEN[key];
+  return { title: s.title, aKnow: s.aKnow, bKnow: s.bKnow, aAsk: s.aAsk, bAsk: s.bAsk };
+}
+function sheetHTML(who, d, frames) {
+  var mine = who === 'A' ? d.aKnow : d.bKnow;
+  var ask = who === 'A' ? d.aAsk : d.bAsk;
+  var other = who === 'A' ? 'B' : 'A';
+  var name = who === 'A' ? $('p5-nameA').value.trim() : $('p5-nameB').value.trim();
+  return '<h2>' + TC.esc(d.title) + '</h2>' +
+    '<p class="worksheet-title">同學 ' + who + (name ? '：' + TC.esc(name) : '') + ' 版（不能給對方看！）</p>' +
+    '<h3>你已經知道的資料</h3><ul>' + mine.map(function (x) { return '<li>' + TC.esc(x) + '</li>'; }).join('') + '</ul>' +
+    '<h3>你必須問 ' + other + ' 的問題（問到答案寫在空格）</h3><ol>' +
+    ask.map(function (x) { return '<li>' + TC.esc(x) + ' <span class="fillblank"></span></li>'; }).join('') + '</ol>' +
+    '<h3>可以用的句框</h3><ul>' + frames.map(function (x) { return '<li>' + TC.esc(x) + '</li>'; }).join('') + '</ul>' +
+    '<p class="hint">完成標準：上面每個問題都問過、空格都填好了。不要把這張紙給對方看。</p>';
+}
+function teacherText(d) {
+  return d.title + '\n\nA 的資料：\n' + d.aKnow.map(function (x) { return '- ' + x; }).join('\n') +
+    '\n\nB 的資料：\n' + d.bKnow.map(function (x) { return '- ' + x; }).join('\n') +
+    '\n\nA 要問 B：\n' + d.aAsk.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n') +
+    '\n\nB 要問 A：\n' + d.bAsk.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n') +
+    '\n\n教學提示：結束後請兩人合起來朗讀答案，或請一組示範對話；有爭議的答案以「實際問到的」為準。';
+}
+$('p5-btnGen').addEventListener('click', function () {
+  TC.clearMsg('p5-genMsg');
+  cur = getData();
+  if (!cur.aKnow.length || !cur.bKnow.length || !cur.aAsk.length || !cur.bAsk.length) {
+    TC.msg('p5-genMsg', 'err', 'A／B 的已知資料與問題都要至少填一項，否則湊不成資訊差。'); return;
+  }
+  var frames = FRAMES[$('p5-lv').value];
+  $('p5-sheetA').innerHTML = sheetHTML('A', cur, frames);
+  $('p5-sheetB').innerHTML = sheetHTML('B', cur, frames);
+  $('p5-sheetT').innerHTML = '<h2>教師答案鍵（不要印給學生）</h2><pre style="white-space:pre-wrap;font-family:inherit">' + TC.esc(teacherText(cur)) + '</pre>';
+  $('p5-outSec').style.display = '';
+  TC.msg('p5-genMsg', 'ok', '工作單已產生：A 版、B 版、教師鍵各一頁。列印按鈕在下方。');
+  $('p5-outSec').scrollIntoView();
+});
+$('p5-btnPrintA').addEventListener('click', function () { TC.printWhich('a'); });
+$('p5-btnPrintB').addEventListener('click', function () { TC.printWhich('b'); });
+$('p5-btnPrintAll').addEventListener('click', function () { TC.printWhich(''); });
+$('p5-btnCopyT').addEventListener('click', function () { if (cur) TC.copyText(teacherText(cur), '教師鍵已複製。', 'p5-genMsg'); });
+$('p5-btnDl').addEventListener('click', function () { if (cur) TC.download(TC.dlName('資訊差工作單', 'md'), teacherText(cur), 'text/markdown'); });
+
+})();
+</script>
+<script>
+/* page p6 */
+(function () {
+'use strict';
+var TC = window.TC, $ = TC.$;
+var SETS = {
+  ma:    { name: 'ma', items: [ {ch:'媽', py:'mā', w:'媽媽', t:1}, {ch:'麻', py:'má', w:'麻煩', t:2}, {ch:'馬', py:'mǎ', w:'馬上', t:3}, {ch:'罵', py:'mà', w:'罵人', t:4} ] },
+  tang:  { name: 'tang', items: [ {ch:'湯', py:'tāng', w:'喝湯', t:1}, {ch:'糖', py:'táng', w:'糖果', t:2}, {ch:'躺', py:'tǎng', w:'躺下', t:3}, {ch:'燙', py:'tàng', w:'很燙', t:4} ] },
+  yi:    { name: 'yi', items: [ {ch:'衣', py:'yī', w:'衣服', t:1}, {ch:'移', py:'yí', w:'移動', t:2}, {ch:'椅', py:'yǐ', w:'椅子', t:3}, {ch:'意', py:'yì', w:'意思', t:4} ] },
+  qing:  { name: 'qing', items: [ {ch:'青', py:'qīng', w:'年輕', t:1}, {ch:'情', py:'qíng', w:'心情', t:2}, {ch:'請', py:'qǐng', w:'請問', t:3}, {ch:'慶', py:'qìng', w:'慶祝', t:4} ] },
+  jia:   { name: 'jia', items: [ {ch:'家', py:'jiā', w:'家裡', t:1}, {ch:'夾', py:'jiá', w:'夾子', t:2}, {ch:'假', py:'jiǎ', w:'假期', t:3}, {ch:'價', py:'jià', w:'價錢', t:4} ] }
+};
+function getSet() {
+  var key = $('p6-setSel').value;
+  if (key !== 'custom') return SETS[key];
+  var name = $('p6-cName').value.trim() || 'custom';
+  var items = [];
+  $('p6-cWords').value.split(/\r?\n/).forEach(function (ln) {
+    var p = ln.trim().split(/\s+/); if (p.length >= 2 && p[0]) items.push({ ch: p[0], py: p[1], w: p[2] || p[0], t: items.length + 1 });
+  });
+  /* 自訂組聲調依序推定僅供標籤；若拼音重複會在測驗題目上分不出來 */
+  return { name: name, items: items };
+}
+function validateSet(s) {
+  if (!s.items || s.items.length !== 4) return '每一組需要剛好 4 個詞（四聲各一）。自訂組請檢查行數。';
+  var pys = s.items.map(function (i) { return i.py; });
+  if (new Set(pys).size !== 4) return '注意：這組有重複拼音（' + pys.join(' / ') + '），語音聽起來會同音，測驗不成立。請改成四聲各一的拼音。';
+  return '';
+}
+function voiceNote() {
+  var v = TC.zhVoice();
+  $('p6-voiceHint').textContent = v ? ('偵測到語音：' + v.name + '（' + v.lang + '）') : '未偵測到中文語音，播放效果可能不佳；建議用 Chrome/Edge 並安裝中文語音包。';
+}
+if (window.speechSynthesis) { voiceNote(); speechSynthesis.onvoiceschanged = voiceNote; }
+$('p6-setSel').addEventListener('change', function () { $('p6-customBox').style.display = this.value === 'custom' ? '' : 'none'; });
+
+var quiz = null, stopped = false;
+function makeQuestions(s, n) {
+  var pool = [];
+  while (pool.length < n) pool = pool.concat(TC.shuffle(s.items));
+  return pool.slice(0, n);
+}
+function renderQuestion() {
+  var q = quiz.list[quiz.i], item = q;
+  $('p6-prog').textContent = '第 ' + (quiz.i + 1) + ' / ' + quiz.list.length + ' 題｜答對 ' + quiz.score + '｜先聽例詞，再選哪個字';
+  $('p6-opts').innerHTML = TC.shuffle(quiz.set.items).map(function (it) {
+    return '<button type="button" class="optbtn" data-ch="' + TC.esc(it.ch) + '">' + TC.esc(it.ch) + '<br><small style="font-size:13px;color:#64748b">' + TC.esc(it.py) + '</small></button>';
+  }).join(' ');
+  $('p6-feed').textContent = '';
+  Array.prototype.forEach.call(document.querySelectorAll('.optbtn'), function (b) {
+    b.addEventListener('click', function () { answer(b, item); });
+  });
+  playItem(item);
+}
+function playItem(item) {
+  TC.speak(item.w, { rate: Number($('p6-rate').value) }).catch(function (e) { TC.msg('p6-genMsg', 'err', TC.esc(e.message)); });
+}
+function answer(btn, item) {
+  var ok = btn.getAttribute('data-ch') === item.ch;
+  Array.prototype.forEach.call(document.querySelectorAll('.optbtn'), function (b) {
+    b.disabled = true;
+    if (b.getAttribute('data-ch') === item.ch) b.classList.add('right');
+  });
+  if (ok) { quiz.score++; $('p6-feed').textContent = '答對！「' + item.w + '」= ' + item.ch + ' ' + item.py; }
+  else { btn.classList.add('wrong'); $('p6-feed').textContent = '再聽一次：正確是「' + item.ch + '」（' + item.w + '，' + item.py + '）。'; }
+  setTimeout(function () {
+    quiz.i++;
+    if (quiz.i >= quiz.list.length) {
+      $('p6-opts').innerHTML = '';
+      $('p6-prog').textContent = '測驗完成：' + quiz.score + ' / ' + quiz.list.length + ' 答對。錯的聲調組建議用「慢速跟讀」再練一遍。';
+      TC.speak('測驗完成', { rate: 0.9 });
+    } else renderQuestion();
+  }, ok ? 900 : 1900);
+}
+$('p6-btnStart').addEventListener('click', function () {
+  TC.clearMsg('p6-genMsg'); stopped = false;
+  var s = getSet(), err = validateSet(s);
+  if (err) {
+    if (s.items && s.items.length === 4 && err.indexOf('注意') === 0) TC.msg('p6-genMsg', 'info', TC.esc(err) + '（仍可開始，但請知悉題目不可靠）');
+    else { TC.msg('p6-genMsg', 'err', TC.esc(err)); return; }
+  }
+  quiz = { set: s, list: makeQuestions(s, Number($('p6-nq').value)), i: 0, score: 0 };
+  $('p6-quizSec').style.display = '';
+  renderQuestion();
+  $('p6-quizSec').scrollIntoView();
+});
+$('p6-btnPlay').addEventListener('click', function () { if (quiz) playItem(quiz.list[quiz.i]); });
+$('p6-btnStop').addEventListener('click', function () { stopped = true; TC.stopSpeak(); TC.msg('p6-genMsg', 'info', '已停止語音。'); });
+$('p6-btnShadow').addEventListener('click', function () {
+  var s = getSet(), err = validateSet(s);
+  if (err && err.indexOf('注意') !== 0) { TC.msg('p6-genMsg', 'err', TC.esc(err)); return; }
+  stopped = false; TC.clearMsg('p6-genMsg');
+  TC.msg('p6-genMsg', 'info', '跟讀中：每詞慢速一句、停頓、正常速一句。學生跟著念出聲。');
+  var chain = Promise.resolve();
+  s.items.forEach(function (it) {
+    chain = chain.then(function () { if (stopped) return; return TC.speak(it.w, { rate: 0.65 }); })
+      .then(function () { if (stopped) return; return TC.wait(900); })
+      .then(function () { if (stopped) return; return TC.speak(it.w, { rate: 1 }); })
+      .then(function () { if (stopped) return; return TC.wait(700); });
+  });
+  chain.then(function () { if (!stopped) TC.msg('p6-genMsg', 'ok', '跟讀完成：「' + s.items.map(function (i) { return i.ch + i.py; }).join('、') + '」。'); });
+});
+$('p6-btnPrint').addEventListener('click', function () {
+  var s = getSet(), err = validateSet(s);
+  if (err && err.indexOf('注意') !== 0) { TC.msg('p6-genMsg', 'err', TC.esc(err)); return; }
+  var qs = (quiz && quiz.set && quiz.set.name === s.name) ? quiz.list : makeQuestions(s, Number($('p6-nq').value));
+  $('p6-wsTitle').textContent = '聲調聽寫：' + s.name + ' 組（四聲聽辨）';
+  $('p6-wsList').innerHTML = '<ol style="font-size:18px;line-height:2.2">' + qs.map(function () { return '<li><span class="fillblank" style="min-width:140px"></span></li>'; }).join('') + '</ol>';
+  $('p6-wsKey').innerHTML = '<ol>' + qs.map(function (it) { return '<li>' + TC.esc(it.w) + ' ＝ ' + TC.esc(it.ch) + '（' + TC.esc(it.py) + '）</li>'; }).join('') + '</ol>';
+  $('p6-printSec').style.display = '';
+  TC.msg('p6-genMsg', 'ok', '聽寫工作單已產生！請用「▶ 再播」或跟讀依序播放，學生填字。列印：Ctrl+P（A4）；教師答案在第二頁，列印學生版時請遮住或分開印。');
+  $('p6-printSec').scrollIntoView();
+});
+
+})();
+</script>
+<script>
+/* page p7 */
+(function () {
+'use strict';
+var TC = window.TC, $ = TC.$;
+var FAM = {
+  water: { comp: '氵', name: '水旁', items: [ ['海','大海'], ['河','河流'], ['洗','洗手'], ['游','游泳'], ['湯','喝湯'], ['渴','口渴'] ] },
+  hand:  { comp: '扌', name: '手旁', items: [ ['打','打球'], ['找','找人'], ['拿','拿書'], ['排','排隊'], ['掛','掛衣服'], ['掃','掃地'] ] },
+  mouth: { comp: '口', name: '口旁', items: [ ['唱','唱歌'], ['喝','喝水'], ['嗎','好嗎'], ['問','問路'], ['哪','哪裡'], ['叫','叫名字'] ] },
+  woman: { comp: '女', name: '女旁', items: [ ['媽','媽媽'], ['姊','姊姊'], ['妹','妹妹'], ['姐','姐姐'], ['她','她是學生'], ['好','好人'] ] },
+  sun:   { comp: '日', name: '日旁', items: [ ['早','早上'], ['明','明天'], ['晚','晚上'], ['昨','昨天'], ['時','時間'], ['晴','晴天'] ] },
+  heart: { comp: '心', name: '心旁／豎心旁', items: [ ['想','想吃'], ['忙','很忙'], ['快','很快'], ['懂','懂了'], ['怕','害怕'], ['情','心情'] ] },
+  food:  { comp: '食', name: '食旁', items: [ ['飯','吃飯'], ['餓','肚子餓'], ['館','圖書館'], ['飲','飲料'], ['飽','吃飽'], ['餐','晚餐'] ] },
+  wood:  { comp: '木', name: '木旁', items: [ ['桌','桌子'], ['椅','椅子'], ['樓','大樓'], ['樹','大樹'], ['樣','樣子'], ['校','學校'] ] },
+  shell: { comp: '貝', name: '貝旁', items: [ ['貴','很貴'], ['買','買東西'], ['賣','賣東西'], ['費','學費'] ] },
+  gate:  { comp: '門', name: '門字框', items: [ ['開','開門'], ['關','關門'], ['間','房間'], ['門','門口'], ['們','我們'], ['問','問路'] ] }
+};
+var lastRight = [];
+$('p7-fam').addEventListener('change', function () { $('p7-customBox').style.display = this.value === 'custom' ? '' : 'none'; });
+function getFam() {
+  var k = $('p7-fam').value;
+  if (k !== 'custom') return FAM[k];
+  var items = [];
+  $('p7-cItems').value.split(/\r?\n/).forEach(function (ln) {
+    var p = ln.split(/[,，;；|\t]/).map(function (s) { return s.trim(); });
+    if (p[0]) items.push([p[0], p[1] || '']);
+  });
+  return { comp: $('p7-cComp').value.trim() || '？', name: $('p7-cName').value.trim() || '共同部件', items: items };
+}
+function tianRow(ch, kind) {
+  var cells = '';
+  for (var i = 0; i < 6; i++) cells += '<div class="tcell ' + kind + '">' + TC.esc(ch) + '</div>';
+  return '<div class="tian">' + cells + '</div>';
+}
+function renderWorksheet(f) {
+  var rows = Number($('p7-rows').value);
+  var html = '<h2 class="worksheet-title">漢字家族習單：' + TC.esc(f.comp) + '（' + TC.esc(f.name) + '）</h2>' +
+    '<p>班級：______　姓名：______　日期：______</p>' +
+    '<h3>一、部件家族（先看共同部件，再讀例詞）</h3>' +
+    '<p style="font-size:20px;line-height:2">' + f.items.map(function (it) {
+      return '<span class="badge">' + TC.esc(it[0]) + '</span>' + TC.esc(it[1] || '');
+    }).join('　') + '</p>' +
+    '<p class="hint">共同部件是「' + TC.esc(f.comp) + '」，寫字時先注意它在字裡的位置。</p>' +
+    '<h3>二、描紅（淡字描一次，空格自己寫；筆順依老師／課本）</h3>';
+  f.items.forEach(function (it) {
+    html += '<p style="margin:10px 0 2px"><b>' + TC.esc(it[0]) + '</b> <span class="hint">' + TC.esc(it[1] || '') + '</span></p>';
+    for (var r = 0; r < rows; r++) html += tianRow(it[0], 'faint');
+    for (var r2 = 0; r2 < rows; r2++) html += tianRow('', 'blank');
+  });
+  html += '<h3>三、圈出例詞裡含有共同部件「' + TC.esc(f.comp) + '」的字</h3><p style="font-size:20px;line-height:2">' +
+    f.items.map(function (it) {
+      var w = it[1] || it[0];
+      return w.split('').map(function (c) {
+        return c === it[0] ? '<span class="offender">' + TC.esc(c) + '</span>' : TC.esc(c);
+      }).join('');
+    }).join('　') + '</p>';
+  var right = TC.shuffle(f.items).map(function (it) { return it[1] || it[0]; });
+  lastRight = right;
+  html += '<h3>四、連連看（字 ↔ 例詞）</h3><table class="ref"><tr><th>字</th><th>例詞（打亂順序）</th></tr>' +
+    f.items.map(function (it, i) { return '<tr><td style="font-size:22px">' + TC.esc(it[0]) + '</td><td style="font-size:18px">' + TC.esc(right[i] || '') + '</td></tr>'; }).join('') + '</table>' +
+    '<h3>五、聽寫（老師念例詞，學生寫字）</h3>';
+  f.items.forEach(function (it, i) {
+    html += '<p>' + (i + 1) + '. <span class="tian" style="grid-template-columns:56px"><span class="tcell blank"></span></span></p>';
+  });
+  return html;
+}
+$('p7-btnGen').addEventListener('click', function () {
+  TC.clearMsg('p7-genMsg');
+  var f = getFam();
+  if (!f.items.length) { TC.msg('p7-genMsg', 'err', '沒有字可印，自訂模式請至少填 1 個字。'); return; }
+  if ($('p7-fam').value === 'custom' && !$('p7-cComp').value.trim()) { TC.msg('p7-genMsg', 'err', '自訂模式請填共同部件，否則圈部件題無法成立。'); return; }
+  $('p7-sheet').innerHTML = renderWorksheet(f);
+  $('p7-teacherKey').innerHTML =
+    '<p>部件：' + TC.esc(f.comp) + '（' + TC.esc(f.name) + '）</p><ul>' +
+    f.items.map(function (it) { return '<li>' + TC.esc(it[0]) + ' ＝ ' + TC.esc(it[1] || '（無例詞）') + '</li>'; }).join('') + '</ul>' +
+    '<p>連連看（習單右側由上到下）：' + lastRight.map(function (w, i) {
+      var owner = '';
+      f.items.forEach(function (it) { if ((it[1] || it[0]) === w) owner = it[0]; });
+      return '第 ' + (i + 1) + ' 列「' + TC.esc(w) + '」＝字「' + TC.esc(owner) + '」';
+    }).join('；') + '。</p>' +
+    '<p>聽寫依習單題號順序念例詞（第 1 題念第 1 個字的例詞）。筆順以課本／教育部字典為準，本頁不提供筆順資料。</p>';
+  $('p7-outSec').style.display = '';
+  $('p7-btnPrint').disabled = false;
+  TC.msg('p7-genMsg', 'ok', '習單已產生（部件家族 ' + f.items.length + ' 字）。列印請用下方按鈕；教師鍵在第二頁，學生版請分開印。');
+  $('p7-outSec').scrollIntoView();
+});
+$('p7-btnPrint').addEventListener('click', function () { window.print(); });
+
+})();
+</script>
+<script>
+/* page p8 */
+(function () {
+'use strict';
+var TC = window.TC, $ = TC.$;
+
+/* ---- 拼音聲調處理：內部存「無調號拼音 base + tone(1-4，5=輕聲)」 ---- */
+var TONE_MARKS = {};
+(function () {
+  var rows = [['a','ā','á','ǎ','à'],['e','ē','é','ě','è'],['i','ī','í','ǐ','ì'],['o','ō','ó','ǒ','ò'],['u','ū','ú','ǔ','ù'],['ü','ǖ','ǘ','ǚ','ǜ']];
+  rows.forEach(function (r) { r.forEach(function (ch, i) { if (i > 0) TONE_MARKS[ch] = { base: r[0], tone: i }; }); });
+})();
+function baseOfPinyin(s) { return s.split('').map(function (c) { return TONE_MARKS[c] ? TONE_MARKS[c].base : c; }).join(''); }
+function buildPinyin(base, tone) {
+  if (!tone || tone === 5) return base;
+  var idx = -1;
+  if (base.indexOf('a') >= 0) idx = base.indexOf('a');
+  else if (base.indexOf('e') >= 0) idx = base.indexOf('e');
+  else if (base.indexOf('ou') >= 0) idx = base.indexOf('o');
+  else { for (var i = base.length - 1; i >= 0; i--) { if ('iouü'.indexOf(base[i]) >= 0) { idx = i; break; } } }
+  if (idx < 0) return base;
+  var v = base[idx], marked = null;
+  if (v === 'ü') marked = ['ǖ','ǘ','ǚ','ǜ'][tone - 1];
+  else { var m = {'a':'āáǎà','e':'ēéěè','i':'īíǐì','o':'ōóǒò','u':'ūúǔù'}[v]; if (m) marked = m[tone - 1]; }
+  return marked ? base.slice(0, idx) + marked + base.slice(idx + 1) : base;
+}
+
+/* ---- 拼音 base → 注音（轉不出來回 null，由呼叫端以拼音原文代顯示並警告） ---- */
+var INIT = { b:'ㄅ', p:'ㄆ', m:'ㄇ', f:'ㄈ', d:'ㄉ', t:'ㄊ', n:'ㄋ', l:'ㄌ', g:'ㄍ', k:'ㄎ', h:'ㄏ', j:'ㄐ', q:'ㄑ', x:'ㄒ', zh:'ㄓ', ch:'ㄔ', sh:'ㄕ', r:'ㄖ', z:'ㄗ', c:'ㄘ', s:'ㄙ' };
+var FIN = { a:'ㄚ', o:'ㄛ', e:'ㄜ', ai:'ㄞ', ei:'ㄟ', ao:'ㄠ', ou:'ㄡ', an:'ㄢ', en:'ㄣ', ang:'ㄤ', eng:'ㄥ', er:'ㄦ',
+  i:'ㄧ', ia:'ㄧㄚ', ie:'ㄧㄝ', iao:'ㄧㄠ', iu:'ㄧㄡ', ian:'ㄧㄢ', in:'ㄧㄣ', iang:'ㄧㄤ', ing:'ㄧㄥ',
+  u:'ㄨ', ua:'ㄨㄚ', uo:'ㄨㄛ', uai:'ㄨㄞ', ui:'ㄨㄟ', uan:'ㄨㄢ', un:'ㄨㄣ', uang:'ㄨㄤ', ong:'ㄨㄥ',
+  'ü':'ㄩ', 'üe':'ㄩㄝ' };
+var YW = { yi:'ㄧ', ya:'ㄧㄚ', ye:'ㄧㄝ', yao:'ㄧㄠ', you:'ㄧㄡ', yo:'ㄧㄡ', yan:'ㄧㄢ', yin:'ㄧㄣ', yang:'ㄧㄤ', ying:'ㄧㄥ', yong:'ㄩㄥ',
+  yu:'ㄩ', yue:'ㄩㄝ', yuan:'ㄩㄢ', yun:'ㄩㄣ', wu:'ㄨ', wa:'ㄨㄚ', wo:'ㄨㄛ', wai:'ㄨㄞ', wei:'ㄨㄟ', wan:'ㄨㄢ', wen:'ㄨㄣ', wang:'ㄨㄤ', weng:'ㄨㄥ' };
+function toneSym(t) { return ['', 'ˉ', 'ˊ', 'ˇ', 'ˋ', '˙'][t] || ''; }
+function pinyinToZhuyin(base, tone) {
+  if (YW[base] != null) return tone === 5 ? '˙' + YW[base] : YW[base] + toneSym(tone);
+  var init = '', fin = base, m = base.match(/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcs])(.*)$/);
+  if (m) { init = m[1]; fin = m[2]; }
+  var iz = init ? INIT[init] : '';
+  if (iz == null) return null;
+  if (fin === '') return tone === 5 ? '˙' + iz : iz + toneSym(tone);
+  if (fin === 'i' && ['zh','ch','sh','r','z','c','s'].indexOf(init) >= 0) return tone === 5 ? '˙' + iz : iz + toneSym(tone);
+  var fz = null;
+  if ((init === 'j' || init === 'q' || init === 'x') && fin.indexOf('u') === 0) { /* ju/qu/xu 依注音寫 ㄩ */
+    var vf = fin.replace(/^u/, 'ü'); if (vf === 'üong') vf = 'ü'; fz = {'ü':'ㄩ','üe':'ㄩㄝ','üan':'ㄩㄢ','ün':'ㄩㄣ'}[vf] || null;
+    if (init === 'j' && fin === 'iong') fz = 'ㄩㄥ'; if ((init === 'q' || init === 'x') && fin === 'iong') fz = 'ㄩㄥ';
+  }
+  if (fz == null) fz = FIN[fin];
+  if (fz == null) return null;
+  var zy = iz + fz;
+  return tone === 5 ? '˙' + zy : zy + toneSym(tone);
+}
+
+/* ---- 音節解析：接受拼音（nǐ）或注音（ㄋㄧˇ）；內部統一存 base+tone ---- */
+var ZY_RE = /[ㄅ-ㄩ]/;
+function parseSyllable(s) {
+  s = String(s || '').trim().toLowerCase(); if (!s) return null;
+  if (ZY_RE.test(s)) {
+    var tone = 5, base = s;
+    var last = s[s.length - 1], first = s[0];
+    if (first === '˙') { tone = 5; base = s.slice(1); }
+    else if (last === 'ˉ') { tone = 1; base = s.slice(0, -1); }
+    else if (last === 'ˊ') { tone = 2; base = s.slice(0, -1); }
+    else if (last === 'ˇ') { tone = 3; base = s.slice(0, -1); }
+    else if (last === 'ˋ') { tone = 4; base = s.slice(0, -1); }
+    return { base: null, zyBase: base, tone: tone };
+  }
+  s = s.replace(/v/g, 'ü');
+  var tone2 = 5, base2 = '';
+  for (var i = 0; i < s.length; i++) { var t = TONE_MARKS[s[i]]; if (t) { tone2 = t.tone; base2 += t.base; } else base2 += s[i]; }
+  return { base: base2, zyBase: null, tone: tone2 };
+}
+function annoOf(tok) { /* 回傳 {py, zy} 顯示字串 */
+  if (!tok.syl) return { py: '', zy: '' };
+  if (tok.syl.zyBase != null) return { py: tok.syl.zyBase, zy: tok.syl.zyBase + (tok.syl.tone === 5 ? '' : toneSym(tok.syl.tone)) };
+  var zy = pinyinToZhuyin(tok.syl.base, tok.syl.tone);
+  return { py: buildPinyin(tok.syl.base, tok.syl.tone), zy: zy || buildPinyin(tok.syl.base, tok.syl.tone), zyFail: !zy };
+}
+function plainText(card) { return card.tokens.map(function (t) { return t.ch; }).join(''); }
+
+/* ---- 狀態 ---- */
+var cards = [], sel = null, source = 'batch';
+var PUNCT = '，。？！、；：,.?!;:…—·「」『』（）()【】《》〈〉"\'“”‘’';
+
+function settings() {
+  return {
+    mode: $('p8-annoMode').value,
+    font: $('p8-fontSel').value,
+    bg: $('p8-bgSel').value,
+    size: Number($('p8-sizeRange').value) || 96,
+    showGloss: $('p8-showGloss').checked,
+    showLv: $('p8-showLv').checked
+  };
+}
+function levelBadge(word) {
+  if (typeof wordLevel !== 'function') return '';
+  var l = wordLevel(word);
+  return l ? '<span class="badge lv">TBCL 第 ' + l + ' 級</span>' : '';
+}
+function escAll(s) { return TC.esc(s); }
+
+function cellHTML(card, ci, tok, ti) {
+  if (tok.punct) return '<span class="acell" style="cursor:default"><span class="apunct">' + escAll(tok.ch) + '</span></span>';
+  var a = annoOf(tok), st = settings(), hide = card.hiddenAnno || st.mode === 'none';
+  var cls = ' ' + hide;
+  var pySpan = '<span class="apy' + (hide ? ' anno-hide' : '') + '" style="font-size:' + Math.round(st.size * 0.30) + 'px">' + escAll(a.py || '·') + '</span>';
+  var zySpan = (st.mode === 'zy' || st.mode === 'both') ? '<span class="azy' + (hide ? ' anno-hide' : '') + '" style="font-size:' + Math.round(st.size * 0.28) + 'px">' + escAll(a.zy || '·') + '</span>' : '';
+  var top = (st.mode === 'py' || st.mode === 'both') ? pySpan : '';
+  var isSel = sel && sel.ci === ci && sel.ti === ti;
+  return '<span class="acell' + (isSel ? ' sel' : '') + '" data-ci="' + ci + '" data-ti="' + ti + '" title="點我改聲調"><span>' + top +
+    '<span class="achar" style="font-size:' + st.size + 'px;font-family:' + st.font + '">' + escAll(tok.ch) + '</span></span>' + zySpan + '</span>';
+}
+function render() {
+  var st = settings();
+  $('p8-sizeVal').textContent = st.size;
+  if (!cards.length) { $('p8-preview').innerHTML = ''; return; }
+  var wrapCls = source === 'batch' ? 'batchgrid' : '';
+  var html = '<div class="' + wrapCls + '">';
+  cards.forEach(function (card, ci) {
+    var bgCls = st.bg === 'dark' ? ' bg-dark' : st.bg === 'board' ? ' bg-board' : st.bg === 'alpha' ? ' bg-alpha' : '';
+    html += '<div class="acard' + bgCls + '">';
+    if (source === 'batch') {
+      html += '<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">' +
+        (st.showLv ? levelBadge(card.word) : '') +
+        (card.wholeAnno ? '<span class="badge lv">' + escAll(card.wholeAnno) + '</span>' : '') + '</div>';
+    }
+    html += '<div class="acells">' + card.tokens.map(function (tok, ti) { return cellHTML(card, ci, tok, ti); }).join('') + '</div>';
+    if (st.showGloss && card.gloss) html += '<div class="afoot">' + escAll(card.gloss) + '</div>';
+    if (card.warn) html += '<div class="awarn">' + escAll(card.warn) + '</div>';
+    html += '<div class="abtns noprint">' +
+      '<button type="button" class="ghost" data-act="speak" data-ci="' + ci + '">聽發音</button>' +
+      '<button type="button" class="ghost" data-act="toggle" data-ci="' + ci + '">' + (card.hiddenAnno ? '顯示注音' : '隱藏注音') + '</button>' +
+      '<button type="button" data-act="png" data-ci="' + ci + '">下載 PNG</button></div>';
+    html += '</div>';
+  });
+  html += '</div>';
+  $('p8-preview').innerHTML = html;
+  $('p8-outSec').style.display = '';
+  $('p8-editSec').style.display = '';
+}
+
+/* ---- 產生 ---- */
+function makeTokens(text, annoStr, isWord) {
+  var syls = String(annoStr || '').trim() ? String(annoStr).trim().split(/\s+/) : [];
+  var chars = Array.from(String(text || ''));
+  var hanCount = chars.filter(function (c) { return PUNCT.indexOf(c) < 0 && c.trim() !== ''; }).length;
+  var toks = [], si = 0, warn = '';
+  if (isWord && syls.length && syls.length !== hanCount) {
+    chars.forEach(function (c) { toks.push({ ch: c, syl: null }); });
+    return { tokens: toks, wholeAnno: String(annoStr).trim(), warn: '拼音音節數（' + syls.length + '）與字數（' + hanCount + '）不對齊，已以整詞拼音顯示，請老師核對後再填。' };
+  }
+  chars.forEach(function (c) {
+    if (c === ' ') { toks.push({ ch: '　', punct: true }); return; }
+    if (PUNCT.indexOf(c) >= 0) { toks.push({ ch: c, punct: true }); return; }
+    toks.push({ ch: c, syl: syls[si] ? parseSyllable(syls[si]) : null }); si++;
+  });
+  if (syls.length && syls.length !== hanCount) warn = '拼音音節數（' + syls.length + '）與漢字數（' + hanCount + '）不一致，多／缺的音節未套用，請老師核對拼音行。';
+  else if (!syls.length && hanCount) warn = '尚未填拼音，只顯示字（老師填拼音行即可加注音，本工具不猜讀音）。';
+  return { tokens: toks, wholeAnno: '', warn: warn };
+}
+function genBatch() {
+  TC.clearMsg('p8-genMsg'); source = 'batch'; sel = null; $('p8-toneBar').style.display = 'none';
+  var out = [];
+  $('p8-batchText').value.split(/\r?\n/).forEach(function (ln) {
+    ln = ln.trim(); if (!ln) return;
+    var p = ln.split(/[,，;；|\t]/).map(function (s) { return s.trim(); });
+    if (!p[0]) return;
+    var r = makeTokens(p[0], p[1] || '', true);
+    out.push({ word: p[0], gloss: p[2] || '', tokens: r.tokens, wholeAnno: r.wholeAnno, warn: r.warn, hiddenAnno: false });
+  });
+  if (!out.length) { TC.msg('p8-genMsg', 'err', '生詞清單是空的，請至少填 1 個詞。'); return; }
+  cards = out; render();
+  var bad = out.filter(function (c) { return c.warn; }).length;
+  TC.msg('p8-genMsg', bad ? 'info' : 'ok', '已產生 ' + out.length + ' 張圖卡。' + (bad ? '其中 ' + bad + ' 張有警告（見卡片下方紅字），請核對拼音後重新產生。' : '點任一字可改聲調；點「隱藏注音」可做測驗版。'));
+}
+function genSingle() {
+  TC.clearMsg('p8-genMsg'); source = 'single'; sel = null; $('p8-toneBar').style.display = 'none';
+  var text = $('p8-singleText').value.trim();
+  if (!text) { TC.msg('p8-genMsg', 'err', '句子是空的，請先填句子。'); return; }
+  var r = makeTokens(text, $('p8-singleAnno').value, false);
+  cards = [{ word: text, gloss: '', tokens: r.tokens, wholeAnno: '', warn: r.warn, hiddenAnno: false }];
+  render();
+  TC.msg('p8-genMsg', r.warn ? 'info' : 'ok', r.warn || '單句圖卡已產生，點任一字可改聲調。');
+  $('p8-outSec').scrollIntoView();
+}
+
+/* ---- PNG 匯出（Canvas 手繪，與預覽同設定；透明底時不填底色） ---- */
+function downloadPNG(ci) {
+  var card = cards[ci]; if (!card) return;
+  var st = settings(), S = 2, pad = 30 * S, fs = st.size * S;
+  var showPy = (st.mode === 'py' || st.mode === 'both') && !card.hiddenAnno;
+  var showZy = (st.mode === 'zy' || st.mode === 'both') && !card.hiddenAnno;
+  var pyH = showPy ? fs * 0.52 : 0, zyW = showZy ? fs * 0.52 : 0;
+  var widths = card.tokens.map(function (t) { return t.punct ? fs * 0.55 : fs * 1.18 + zyW; });
+  var W = Math.ceil(widths.reduce(function (a, b) { return a + b; }, 0) + pad * 2);
+  var H = Math.ceil(fs * 1.3 + pyH + pad * 2 + (st.showGloss && card.gloss ? fs * 0.42 : 0));
+  var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var ctx = cv.getContext('2d');
+  var dark = st.bg === 'dark' || st.bg === 'board';
+  if (st.bg === 'dark') { ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, H); }
+  else if (st.bg === 'board') { ctx.fillStyle = '#14532d'; ctx.fillRect(0, 0, W, H); }
+  else if (st.bg === 'white') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H); }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  var x = pad, baseY = pad + pyH + fs;
+  card.tokens.forEach(function (tok, ti) {
+    var w = widths[ti], cx = x + w / 2;
+    if (tok.punct) {
+      ctx.fillStyle = dark ? '#fff' : '#111'; ctx.font = fs + 'px ' + st.font;
+      ctx.fillText(tok.ch, cx, baseY);
+    } else {
+      var a = annoOf(tok);
+      if (showPy) { ctx.fillStyle = dark ? '#7dd3fc' : '#115e59'; ctx.font = (fs * 0.4) + 'px Verdana,"Noto Sans TC",sans-serif'; ctx.fillText(a.py || '·', cx - zyW / 2, pad + fs * 0.42); }
+      ctx.fillStyle = dark ? '#ffffff' : '#111111'; ctx.font = fs + 'px ' + st.font;
+      ctx.fillText(tok.ch, cx - zyW / 2, baseY);
+      if (showZy) {
+        ctx.fillStyle = dark ? '#fcd34d' : '#b45309'; ctx.font = (fs * 0.36) + 'px ' + st.font;
+        var zyChars = Array.from(a.zy || '·'), zyX = x + w - zyW / 2, zyY = pad + pyH + fs * 0.18;
+        zyChars.forEach(function (zc, zi) { ctx.fillText(zc, zyX, zyY + zi * fs * 0.4); });
+      }
+    }
+    x += w;
+  });
+  if (st.showGloss && card.gloss) {
+    ctx.fillStyle = dark ? '#cbd5e1' : '#64748b'; ctx.font = (fs * 0.34) + 'px "Noto Sans TC","Microsoft JhengHei",sans-serif';
+    ctx.fillText(card.gloss, W / 2, H - pad * 0.55);
+  }
+  var name = ('注音圖卡-' + plainText(card)).replace(/[\/:*?"<>|]/g, '').slice(0, 40) + '.png';
+  if (cv.toBlob) cv.toBlob(function (b) {
+    if (!b) { TC.msg('p8-genMsg', 'err', 'PNG 產生失敗，請改用列印。'); return; }
+    var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    TC.msg('p8-genMsg', 'ok', '已下載 ' + name + '（' + (st.bg === 'alpha' ? '透明底' : '底色') + '，可直接貼進簡報／Word）。');
+  }, 'image/png');
+  else TC.msg('p8-genMsg', 'err', '此瀏覽器不支援 Canvas 匯出，請改用 Chrome／Edge。');
+}
+
+/* ---- 事件 ---- */
+function setMode(m) {
+  source = m === 'single' ? 'single' : 'batch';
+  $('p8-batchBox').style.display = source === 'batch' ? '' : 'none';
+  $('p8-singleBox').style.display = source === 'single' ? '' : 'none';
+  $('p8-tabBatch').className = source === 'batch' ? 'on' : 'ghost';
+  $('p8-tabSingle').className = source === 'single' ? 'on' : 'ghost';
+  cards = []; sel = null; render(); $('p8-outSec').style.display = 'none'; $('p8-editSec').style.display = 'none'; $('p8-toneBar').style.display = 'none';
+}
+$('p8-tabBatch').addEventListener('click', function () { setMode('batch'); });
+$('p8-tabSingle').addEventListener('click', function () { setMode('single'); });
+$('p8-btnGenBatch').addEventListener('click', genBatch);
+$('p8-btnGenSingle').addEventListener('click', genSingle);
+['annoMode', 'fontSel', 'bgSel', 'showGloss', 'showLv'].forEach(function (id) { $(id).addEventListener('change', render); });
+$('p8-sizeRange').addEventListener('input', render);
+$('p8-preview').addEventListener('click', function (e) {
+  var btn = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (btn) {
+    var ci = Number(btn.getAttribute('data-ci'));
+    if (btn.getAttribute('data-act') === 'toggle') { cards[ci].hiddenAnno = !cards[ci].hiddenAnno; render(); }
+    else if (btn.getAttribute('data-act') === 'png') downloadPNG(ci);
+    else if (btn.getAttribute('data-act') === 'speak') { TC.speak(plainText(cards[ci])).catch(function (err) { TC.msg('p8-genMsg', 'err', TC.esc(err.message || '語音播放失敗')); }); }
+    return;
+  }
+  var cell = e.target.closest ? e.target.closest('.acell[data-ci]') : null;
+  if (!cell) return;
+  sel = { ci: Number(cell.getAttribute('data-ci')), ti: Number(cell.getAttribute('data-ti')) };
+  var tok = cards[sel.ci].tokens[sel.ti];
+  if (!tok.syl) { $('p8-selInfo').textContent = '「' + tok.ch + '」尚無拼音，請先在輸入欄補拼音再產生。'; }
+  else $('p8-selInfo').textContent = '編輯中：「' + tok.ch + '」（現在 ' + annoOf(tok).py + '）';
+  $('p8-toneBar').style.display = '';
+  render();
+});
+$('p8-toneBar').addEventListener('click', function (e) {
+  var b = e.target.closest ? e.target.closest('[data-tone]') : null;
+  if (!b || !sel) return;
+  var tok = cards[sel.ci] && cards[sel.ci].tokens[sel.ti];
+  if (!tok || !tok.syl) { $('p8-selInfo').textContent = '此字尚無拼音，請先補拼音欄。'; return; }
+  tok.syl.tone = Number(b.getAttribute('data-tone'));
+  if (tok.syl.zyBase != null && tok.syl.tone === 5) { /* 注音輸入轉輕聲：˙ 在前，annoOf 以 zyBase 原樣顯示需補點 */
+    tok.syl.zyBase = tok.syl.zyBase.replace(/^˙/, '');
+  }
+  $('p8-selInfo').textContent = '編輯中：「' + tok.ch + '」（改為 ' + annoOf(tok).py + '）';
+  render();
+});
+$('p8-btnHideAll').addEventListener('click', function () { cards.forEach(function (c) { c.hiddenAnno = true; }); render(); TC.msg('p8-genMsg', 'info', '已全部隱藏注音（測驗版），列印即空白答案版。'); });
+$('p8-btnShowAll').addEventListener('click', function () { cards.forEach(function (c) { c.hiddenAnno = false; }); render(); });
+$('p8-btnPrint').addEventListener('click', function () { window.print(); });
+
+genBatch();
+
+})();
+</script>
+
+<script>
+/* router -- single-file shell navigation */
+(function () {
+  'use strict';
+  var PAGES = ['home', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8'];
+  function showPage(id) {
+    if (PAGES.indexOf(id) < 0) id = 'home';
+    PAGES.forEach(function (p) {
+      var el = document.getElementById('page-' + p);
+      if (el) el.classList.toggle('active', p === id);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#tabnav button'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-go') === id);
+    });
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+  window.showPage = showPage;
+  document.getElementById('tabnav').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-go]') : null;
+    if (b) showPage(b.getAttribute('data-go'));
+  });
+  /* internal .html links (crumb / nav / toolcards from original pages) -> switch page instead of navigating away */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href$=".html"]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var target = null;
+    if (/index\.html$/.test(href)) target = 'home';
+    else {
+      var m = href.match(/0([1-8])-/);
+      if (m) target = 'p' + m[1];
+    }
+    if (target) { e.preventDefault(); showPage(target); }
+  });
+  var h = (location.hash || '').replace('#', '');
+  showPage(PAGES.indexOf(h) >= 0 ? h : 'home');
+})();
+
+</script>
+</body>
+</html>

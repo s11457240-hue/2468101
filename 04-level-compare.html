@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工具 4・教材比對資料庫（TBCL 等級比對）｜華語教學工具箱</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<header class="top">
+  <div class="crumb"><a href="index.html">華語教學工具箱</a> ／ 基礎必備 4</div>
+  <h1>教材比對資料庫（TBCL 等級比對）</h1>
+  <p>本機內建國教院 TBCL 字表・詞表・語法表：查詞、查字、查語法、整篇課文超綱檢查＋官方連結</p>
+</header>
+<nav class="sub noprint">
+  <a href="01-vocab-slides.html">1 生詞簡報</a><a href="02-grammar-slides.html">2 語法簡報</a><a href="03-vocab-visual.html">3 示意圖/影片</a><a href="04-level-compare.html">4 等級比對</a><a href="05-info-gap.html">5 資訊差</a><a href="06-tone-listening.html">6 聲調聽辨</a><a href="07-hanzi-family.html">7 漢字描紅</a><a href="08-anno-cards.html">8 注音圖卡</a>
+</nav>
+<main>
+
+<section class="card">
+  <h2>官方資料（國教院）</h2>
+  <p>基準名稱：臺灣華語文能力基準（TBCL，國家教育研究院）。官方頁提供漢字表、三等七級詞語表與語法點表下載：</p>
+  <p><a href="https://coct.naer.edu.tw/page.jsp?ID=4" target="_blank" rel="noopener">國教院 TBCL（臺灣華語文能力基準）官方頁面 ↗</a> <span class="hint">（連結由本機資料檔 tbcl-data.js 檔頭註明之官方網址）</span></p>
+  <p class="hint" id="dbCounts">資料庫載入中…</p>
+  <table class="ref">
+    <tr><th>級別</th><th>定位（TBCL）</th><th>本機資料</th></tr>
+    <tr><td>第 1–3 級</td><td>基礎</td><td>字、詞、語法（語法第 1 級起收錄）</td></tr>
+    <tr><td>第 4–5 級</td><td>進階</td><td>字、詞、語法（語法收錄至第 5 級）</td></tr>
+    <tr><td>第 6–7 級</td><td>精熟</td><td>字、詞（語法表無第 6–7 級資料）</td></tr>
+  </table>
+  <p class="hint">TBCL 第 1–4 級與 CEFR 的對照、題幹字數上限，只引用既有 tbcl-editor 的定義表，見下方「程度定義速查」。第 5–7 級不在該對照範圍內，本頁不另編 CEFR 對應。</p>
+</section>
+
+<section class="card noprint">
+  <h2>1．查字／詞的等級</h2>
+  <label>輸入一個詞或一個字（例如：夜市 / 排隊 / 漢）</label>
+  <input type="text" id="q" placeholder="輸入後按查詢">
+  <button id="btnQ" type="button">查詢</button>
+  <div id="qOut"></div>
+</section>
+
+<section class="card noprint">
+  <h2>2．查語法點（第 1–5 級）</h2>
+  <div class="row">
+    <div><label>級別</label><select id="glv"><option value="1">第 1 級</option><option value="2" selected>第 2 級</option><option value="3">第 3 級</option><option value="4">第 4 級</option><option value="5">第 5 級</option></select></div>
+    <div><label>關鍵字（可空白看全部）</label><input type="text" id="gkw" placeholder="例如：了、比、雖然"></div>
+  </div>
+  <button id="btnG" type="button">查詢語法點</button>
+  <div id="gOut"></div>
+</section>
+
+<section class="card">
+  <h2>3．整篇課文／教材超綱檢查</h2>
+  <div class="row noprint">
+    <div><label>以哪一級為上限？</label>
+      <select id="ceil"><option value="1">第 1 級</option><option value="2">第 2 級</option><option value="3">第 3 級</option><option value="4" selected>第 4 級</option><option value="5">第 5 級</option><option value="6">第 6 級</option><option value="7">第 7 級</option></select></div>
+    <div><label>　</label><button id="btnCheck" type="button">檢查貼上的課文</button></div>
+  </div>
+  <label class="noprint">貼上課文或教材文字（程式用瀏覽器中文分詞，比對詞表；不在詞表的詞再看最難的字）</label>
+  <textarea id="lesson" class="noprint" style="min-height:120px">我昨天去夜市買東西。老闆說雞排很好吃，又便宜。可是要排隊很久，所以我先去看書。</textarea>
+  <div id="checkMsg" style="display:none"></div>
+  <div id="checkOut"></div>
+  <h3>程度定義速查（第 1–4 級，引自既有 tbcl-editor，均以 TBCL 為準）</h3>
+  <table class="ref">
+    <tr><th>級別</th><th>題幹上限</th><th>能讀／能寫什麼</th></tr>
+    <tr><td>第 1 級</td><td>12 字</td><td>問候、名字國家、數字家庭飲食、教室用品、時間價錢；單句 5–10 字；無把被、無連詞、無抽象詞</td></tr>
+    <tr><td>第 2 級</td><td>18 字</td><td>購物交通天氣作息問路點餐；最多兩分句（和、也、然後、可是）；了過要會比；仍無抽象詞</td></tr>
+    <tr><td>第 3 級</td><td>24 字</td><td>學校工作健康旅行；因為所以、雖然但是、如果就可用；最多一個日常抽象詞</td></tr>
+    <tr><td>第 4 級</td><td>32 字</td><td>短文、偏好理由；日常抽象詞可（環境習慣影響經驗文化）；專業學術詞不可</td></tr>
+  </table>
+</section>
+</main>
+<footer>工具 4・教材比對資料庫｜資料：國教院 TBCL 字表・詞表・語法表（經 LingoAct 轉檔，本機 tbcl-data.js）｜超綱演算法與 tbcl-editor 相同</footer>
+<script src="tbcl-data.js"></script>
+<script src="shared.js"></script>
+<script>
+'use strict';
+var TC = window.TC, $ = TC.$;
+
+function lvBadge(lv, kind) {
+  if (!lv) return '<span class="badge bad">不在基準' + (kind || '詞') + '表</span>';
+  return '<span class="badge lv">TBCL 第 ' + lv + ' 級</span>';
+}
+function bandName(lv) { return lv <= 3 ? '基礎' : (lv <= 5 ? '進階' : '精熟'); }
+
+(function counts() {
+  var c = [], w = [], g = 0;
+  try {
+    [1,2,3,4,5,6,7].forEach(function (l) {
+      if (CHARACTERS_BY_LEVEL[l]) c.push('第' + l + '級 ' + CHARACTERS_BY_LEVEL[l].split(' ').filter(Boolean).length + ' 字');
+      if (WORDS_BY_LEVEL[l]) w.push('第' + l + '級 ' + WORDS_BY_LEVEL[l].split(' ').filter(Boolean).length + ' 詞');
+    });
+    [1,2,3,4,5].forEach(function (l) { if (GRAMMAR_BY_LEVEL[l]) g += GRAMMAR_BY_LEVEL[l].length; });
+  } catch (e) {}
+  var extra = '';
+  try { extra = '全庫：漢字 ' + TBCL_CHARACTER_COUNT + '・詞語 ' + TBCL_WORD_COUNT + '・語法點 ' + TBCL_GRAMMAR_COUNT + '。'; } catch (e) {}
+  $('dbCounts').textContent = extra + '本機分級計數 — 字：' + c.join('、') + '。詞：' + w.join('、') + '。語法點（第1–5級）：' + g + ' 點。';
+})();
+
+$('btnQ').addEventListener('click', function () {
+  var q = $('q').value.trim(), out = $('qOut');
+  if (!q) { out.innerHTML = '<p class="hint">請先輸入字或詞。</p>'; return; }
+  var wl = (typeof wordLevel === 'function') ? wordLevel(q) : 0;
+  var html = '<p>「<b>' + TC.esc(q) + '</b>」' + lvBadge(wl, '詞語') + (wl ? '<span class="hint">（' + bandName(wl) + '）</span>' : '') + '</p>';
+  if (!wl) html += '<p class="hint">不在詞表：可能是生自造組合詞，請看下方逐字結果；若逐字都在基準內，老師仍需判斷整詞是否已學。</p>';
+  html += '<table class="ref"><tr><th>字</th><th>漢字等級</th></tr>' +
+    Array.from(q).map(function (ch) {
+      if (!/[\u4e00-\u9fff]/.test(ch)) return '<tr><td>' + TC.esc(ch) + '</td><td class="hint">非漢字</td></tr>';
+      var cl = (typeof characterLevel === 'function') ? characterLevel(ch) : 0;
+      return '<tr><td>' + TC.esc(ch) + '</td><td>' + lvBadge(cl, '漢字') + (cl ? '<span class="hint">（' + bandName(cl) + '）</span>' : '') + '</td></tr>';
+    }).join('') + '</table>';
+  out.innerHTML = html;
+});
+$('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('btnQ').click(); });
+
+function queryGrammar() {
+  var lv = $('glv').value, kw = $('gkw').value.trim();
+  var list = [];
+  try { list = GRAMMAR_BY_LEVEL[lv] || []; } catch (e) {}
+  var hit = kw ? list.filter(function (g) { return g.point.indexOf(kw) >= 0 || (g.example || '').indexOf(kw) >= 0; }) : list;
+  $('gOut').innerHTML = hit.length ?
+    '<p class="hint">TBCL 第 ' + lv + ' 級共 ' + list.length + ' 點' + (kw ? '，符合「' + TC.esc(kw) + '」' + hit.length + ' 點' : '') + '：</p>' +
+    '<table class="ref"><tr><th>語法點</th><th>範例</th><th>做簡報</th></tr>' +
+    hit.map(function (g) { return '<tr><td>' + TC.esc(g.point) + '</td><td>' + TC.esc(g.example || '') + '</td><td><a href="02-grammar-slides.html">工具 2</a></td></tr>'; }).join('') + '</table>' :
+    '<p class="hint">查無符合的語法點（換關鍵字，或此級無此點）。</p>';
+}
+$('btnG').addEventListener('click', queryGrammar);
+queryGrammar();
+
+/* ---- 超綱檢查（與 tbcl-editor/app.js 相同演算法） ---- */
+var HAN = /^[\u4e00-\u9fff]+$/;
+function overLevelWords(text, ceiling) {
+  if (!text || !(ceiling > 0) || typeof Intl === 'undefined' || !Intl.Segmenter) return null;
+  var worst = {}, order = [];
+  var segs = new Intl.Segmenter('zh-TW', { granularity: 'word' }).segment(text);
+  for (var seg of segs) {
+    if (!seg.isWordLike) continue;
+    var word = seg.segment.trim();
+    if (!word || !HAN.test(word)) continue;
+    var listed = (typeof wordLevel === 'function') ? wordLevel(word) : 0;
+    var lv;
+    if (listed) { if (listed <= ceiling) continue; lv = listed; }
+    else {
+      var hardest = 0;
+      for (var ch of word) {
+        var cl = (typeof characterLevel === 'function') ? characterLevel(ch) : 0;
+        hardest = (cl === 0) ? 8 : Math.max(hardest, cl);
+        if (hardest === 8) break;
+      }
+      if (hardest <= ceiling) continue;
+      lv = (hardest === 8) ? 0 : hardest;
+    }
+    if (!(word in worst)) { worst[word] = lv; order.push(word); }
+  }
+  return order.map(function (w) { return { word: w, level: worst[w] }; })
+    .sort(function (a, b) { return (a.level === 0 ? -1 : b.level === 0 ? 1 : b.level - a.level); });
+}
+function levelName(lv) { return lv ? ('TBCL 第' + lv + '級') : '不在基準詞表內'; }
+$('btnCheck').addEventListener('click', function () {
+  var text = $('lesson').value, ceil = Number($('ceil').value);
+  var off = overLevelWords(text, ceil);
+  if (off === null) { TC.msg('checkMsg', 'err', '此瀏覽器不支援中文分詞（Intl.Segmenter），請改用 Chrome/Edge 新版再檢查。'); return; }
+  var han = (String(text).match(/[\u4e00-\u9fff]/g) || []).length;
+  if (!off.length) {
+    TC.msg('checkMsg', 'ok', '通過：全文 ' + han + ' 個漢字，TBCL 第 ' + ceil + ' 級上限內無超綱詞。');
+    $('checkOut').innerHTML = '<p style="font-size:18px">' + TC.esc(text) + '</p>';
+    return;
+  }
+  var list = off.map(function (o) { return TC.esc(o.word) + '（' + levelName(o.level) + '）'; }).join('、');
+  TC.msg('checkMsg', 'err', '發現 ' + off.length + ' 個超出第 ' + ceil + ' 級的詞：' + list + '。處理：換成上限內說法，或提升目標級別。');
+  var marked = '', i = 0, words = off.map(function (o) { return o.word; }).sort(function (a, b) { return b.length - a.length; });
+  while (i < text.length) {
+    var hit = null;
+    for (var k = 0; k < words.length; k++) { if (text.substr(i, words[k].length) === words[k]) { hit = words[k]; break; } }
+    if (hit) { marked += '<span class="offender">' + TC.esc(hit) + '</span>'; i += hit.length; }
+    else { marked += TC.esc(text[i]); i++; }
+  }
+  $('checkOut').innerHTML = '<p class="hint">標紅＝超綱詞（原文如下）：</p><p style="font-size:18px;line-height:2">' + marked + '</p>' +
+    '<table class="ref"><tr><th>超綱詞</th><th>等級</th></tr>' +
+    off.map(function (o) { return '<tr><td>' + TC.esc(o.word) + '</td><td>' + lvBadge(o.level) + '</td></tr>'; }).join('') + '</table>';
+});
+</script>
+</body>
+</html>

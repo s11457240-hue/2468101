@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工具 6・自創 A：聲調聽辨跟讀站｜華語教學工具箱</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.optbtn { background:#fff; color:var(--fg); border:2px solid var(--line); font-size:22px; min-width:76px; padding:12px 10px; }
+.optbtn:hover { border-color:var(--acc); background:#f0fdfa; }
+.optbtn.right { border-color:#16a34a; background:#f0fdf4; }
+.optbtn.wrong { border-color:var(--bad); background:#fef2f2; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="crumb"><a href="index.html">華語教學工具箱</a> ／ 進階決勝・自創 A</div>
+  <h1>聲調聽辨跟讀站（自創 A）</h1>
+  <p>針對「聽得懂字、聽不出聲調」的真實痛點：同音節四聲最小對立組聽寫＋慢速跟讀，語音由瀏覽器合成（免金鑰、免錄音）</p>
+</header>
+<nav class="sub noprint">
+  <a href="01-vocab-slides.html">1 生詞簡報</a><a href="02-grammar-slides.html">2 語法簡報</a><a href="03-vocab-visual.html">3 示意圖/影片</a><a href="04-level-compare.html">4 等級比對</a><a href="05-info-gap.html">5 資訊差</a><a href="06-tone-listening.html">6 聲調聽辨</a><a href="07-hanzi-family.html">7 漢字描紅</a><a href="08-anno-cards.html">8 注音圖卡</a>
+</nav>
+<main>
+
+<section class="card noprint">
+  <h2>痛點與做法</h2>
+  <p class="hint">L2 學習者最常見的聽力卡關不是字彙，而是陰平／陽平／上聲／去聲聽不出來（mā má mǎ mà 全像同一團聲音）。本工具把同一拼音的四聲做成「最小對立組」，先播<b>例詞</b>（如「媽媽」）再選字，並提供慢速→正常速跟讀，讓老師不用自己錄音、不用找音檔。</p>
+  <div class="row">
+    <div><label>聲調組</label>
+      <select id="setSel">
+        <option value="ma">ma：媽 麻 馬 罵</option>
+        <option value="tang">tang：湯 糖 躺 燙</option>
+        <option value="yi">yi：衣 移 椅 意</option>
+        <option value="qing">qing：青 情 請 慶</option>
+        <option value="jia">jia：家 夾 假 價</option>
+        <option value="custom">自訂一組（四聲各一詞）</option>
+      </select></div>
+    <div><label>題數</label>
+      <select id="nq"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div>
+  </div>
+  <div id="customBox" style="display:none">
+    <label>自訂組名（拼音，如：fei）</label><input type="text" id="cName" value="fei">
+    <label>四個詞，一行一個：字 拼音 例詞（例詞是真正播放的詞）</label>
+    <textarea id="cWords" style="min-height:90px">飛 fēi 飛機
+肥 féi 肥皂
+匪 fěi 匪徒
+費 fèi 學費</textarea>
+    <p class="hint">格式：字 拼音 例詞，剛好四行、四個聲調。警告：若四個拼音相同（同聲調），語音聽起來同音，題目不成立，程式會提醒。</p>
+  </div>
+  <div class="row">
+    <div><label>播放速度</label>
+      <select id="rate"><option value="0.7">慢速 0.7（初學）</option><option value="0.85" selected>0.85</option><option value="1">正常 1.0</option></select></div>
+    <div><label>　</label><span class="hint" id="voiceHint">voiceHint</span></div>
+  </div>
+  <button id="btnStart" type="button">開始聽辨測驗</button>
+  <button id="btnShadow" type="button" class="ghost">慢速跟讀本組四聲</button>
+  <button id="btnStop" type="button" class="warn">停止語音</button>
+  <button id="btnPrint" type="button" class="ghost">產生聽寫工作單（列印）</button>
+  <div id="genMsg" style="display:none"></div>
+</section>
+
+<section class="card noprint" id="quizSec" style="display:none">
+  <h2>聽辨測驗</h2>
+  <p class="hint" id="prog"></p>
+  <button id="btnPlay" type="button">▶ 再播一次（聽例詞）</button>
+  <div id="opts" style="margin:12px 0"></div>
+  <div id="feed" class="hint"></div>
+  <p class="hint">聽不出來先聽「例詞」找聲調走向：1 聲平高、2 聲 rising、3 聲先降後升（單用常念半三聲）、4 聲短促下降。選完立刻看對錯，這是練習不是考試。</p>
+</section>
+
+<section id="printSec" style="display:none">
+  <div class="sheet">
+    <h2 class="worksheet-title" id="wsTitle">聲調聽寫工作單</h2>
+    <p class="hint">老師依序播放例詞（用上方測驗或跟讀播放），學生寫下聽到的字。每題例詞與答案只差聲調。</p>
+    <div id="wsList"></div>
+  </div>
+  <div class="sheet teacher-only">
+    <h2>教師答案（不要印給學生）</h2>
+    <div id="wsKey"></div>
+  </div>
+</section>
+</main>
+<footer>工具 6（自創 A）・聲調聽辨跟讀站｜語音：瀏覽器 speechSynthesis（zh-TW 優先，無中文語音時效果因裝置而異）</footer>
+<script src="shared.js"></script>
+<script>
+'use strict';
+var TC = window.TC, $ = TC.$;
+var SETS = {
+  ma:    { name: 'ma', items: [ {ch:'媽', py:'mā', w:'媽媽', t:1}, {ch:'麻', py:'má', w:'麻煩', t:2}, {ch:'馬', py:'mǎ', w:'馬上', t:3}, {ch:'罵', py:'mà', w:'罵人', t:4} ] },
+  tang:  { name: 'tang', items: [ {ch:'湯', py:'tāng', w:'喝湯', t:1}, {ch:'糖', py:'táng', w:'糖果', t:2}, {ch:'躺', py:'tǎng', w:'躺下', t:3}, {ch:'燙', py:'tàng', w:'很燙', t:4} ] },
+  yi:    { name: 'yi', items: [ {ch:'衣', py:'yī', w:'衣服', t:1}, {ch:'移', py:'yí', w:'移動', t:2}, {ch:'椅', py:'yǐ', w:'椅子', t:3}, {ch:'意', py:'yì', w:'意思', t:4} ] },
+  qing:  { name: 'qing', items: [ {ch:'青', py:'qīng', w:'年輕', t:1}, {ch:'情', py:'qíng', w:'心情', t:2}, {ch:'請', py:'qǐng', w:'請問', t:3}, {ch:'慶', py:'qìng', w:'慶祝', t:4} ] },
+  jia:   { name: 'jia', items: [ {ch:'家', py:'jiā', w:'家裡', t:1}, {ch:'夾', py:'jiá', w:'夾子', t:2}, {ch:'假', py:'jiǎ', w:'假期', t:3}, {ch:'價', py:'jià', w:'價錢', t:4} ] }
+};
+function getSet() {
+  var key = $('setSel').value;
+  if (key !== 'custom') return SETS[key];
+  var name = $('cName').value.trim() || 'custom';
+  var items = [];
+  $('cWords').value.split(/\r?\n/).forEach(function (ln) {
+    var p = ln.trim().split(/\s+/); if (p.length >= 2 && p[0]) items.push({ ch: p[0], py: p[1], w: p[2] || p[0], t: items.length + 1 });
+  });
+  /* 自訂組聲調依序推定僅供標籤；若拼音重複會在測驗題目上分不出來 */
+  return { name: name, items: items };
+}
+function validateSet(s) {
+  if (!s.items || s.items.length !== 4) return '每一組需要剛好 4 個詞（四聲各一）。自訂組請檢查行數。';
+  var pys = s.items.map(function (i) { return i.py; });
+  if (new Set(pys).size !== 4) return '注意：這組有重複拼音（' + pys.join(' / ') + '），語音聽起來會同音，測驗不成立。請改成四聲各一的拼音。';
+  return '';
+}
+function voiceNote() {
+  var v = TC.zhVoice();
+  $('voiceHint').textContent = v ? ('偵測到語音：' + v.name + '（' + v.lang + '）') : '未偵測到中文語音，播放效果可能不佳；建議用 Chrome/Edge 並安裝中文語音包。';
+}
+if (window.speechSynthesis) { voiceNote(); speechSynthesis.onvoiceschanged = voiceNote; }
+$('setSel').addEventListener('change', function () { $('customBox').style.display = this.value === 'custom' ? '' : 'none'; });
+
+var quiz = null, stopped = false;
+function makeQuestions(s, n) {
+  var pool = [];
+  while (pool.length < n) pool = pool.concat(TC.shuffle(s.items));
+  return pool.slice(0, n);
+}
+function renderQuestion() {
+  var q = quiz.list[quiz.i], item = q;
+  $('prog').textContent = '第 ' + (quiz.i + 1) + ' / ' + quiz.list.length + ' 題｜答對 ' + quiz.score + '｜先聽例詞，再選哪個字';
+  $('opts').innerHTML = TC.shuffle(quiz.set.items).map(function (it) {
+    return '<button type="button" class="optbtn" data-ch="' + TC.esc(it.ch) + '">' + TC.esc(it.ch) + '<br><small style="font-size:13px;color:#64748b">' + TC.esc(it.py) + '</small></button>';
+  }).join(' ');
+  $('feed').textContent = '';
+  Array.prototype.forEach.call(document.querySelectorAll('.optbtn'), function (b) {
+    b.addEventListener('click', function () { answer(b, item); });
+  });
+  playItem(item);
+}
+function playItem(item) {
+  TC.speak(item.w, { rate: Number($('rate').value) }).catch(function (e) { TC.msg('genMsg', 'err', TC.esc(e.message)); });
+}
+function answer(btn, item) {
+  var ok = btn.getAttribute('data-ch') === item.ch;
+  Array.prototype.forEach.call(document.querySelectorAll('.optbtn'), function (b) {
+    b.disabled = true;
+    if (b.getAttribute('data-ch') === item.ch) b.classList.add('right');
+  });
+  if (ok) { quiz.score++; $('feed').textContent = '答對！「' + item.w + '」= ' + item.ch + ' ' + item.py; }
+  else { btn.classList.add('wrong'); $('feed').textContent = '再聽一次：正確是「' + item.ch + '」（' + item.w + '，' + item.py + '）。'; }
+  setTimeout(function () {
+    quiz.i++;
+    if (quiz.i >= quiz.list.length) {
+      $('opts').innerHTML = '';
+      $('prog').textContent = '測驗完成：' + quiz.score + ' / ' + quiz.list.length + ' 答對。錯的聲調組建議用「慢速跟讀」再練一遍。';
+      TC.speak('測驗完成', { rate: 0.9 });
+    } else renderQuestion();
+  }, ok ? 900 : 1900);
+}
+$('btnStart').addEventListener('click', function () {
+  TC.clearMsg('genMsg'); stopped = false;
+  var s = getSet(), err = validateSet(s);
+  if (err) {
+    if (s.items && s.items.length === 4 && err.indexOf('注意') === 0) TC.msg('genMsg', 'info', TC.esc(err) + '（仍可開始，但請知悉題目不可靠）');
+    else { TC.msg('genMsg', 'err', TC.esc(err)); return; }
+  }
+  quiz = { set: s, list: makeQuestions(s, Number($('nq').value)), i: 0, score: 0 };
+  $('quizSec').style.display = '';
+  renderQuestion();
+  $('quizSec').scrollIntoView();
+});
+$('btnPlay').addEventListener('click', function () { if (quiz) playItem(quiz.list[quiz.i]); });
+$('btnStop').addEventListener('click', function () { stopped = true; TC.stopSpeak(); TC.msg('genMsg', 'info', '已停止語音。'); });
+$('btnShadow').addEventListener('click', function () {
+  var s = getSet(), err = validateSet(s);
+  if (err && err.indexOf('注意') !== 0) { TC.msg('genMsg', 'err', TC.esc(err)); return; }
+  stopped = false; TC.clearMsg('genMsg');
+  TC.msg('genMsg', 'info', '跟讀中：每詞慢速一句、停頓、正常速一句。學生跟著念出聲。');
+  var chain = Promise.resolve();
+  s.items.forEach(function (it) {
+    chain = chain.then(function () { if (stopped) return; return TC.speak(it.w, { rate: 0.65 }); })
+      .then(function () { if (stopped) return; return TC.wait(900); })
+      .then(function () { if (stopped) return; return TC.speak(it.w, { rate: 1 }); })
+      .then(function () { if (stopped) return; return TC.wait(700); });
+  });
+  chain.then(function () { if (!stopped) TC.msg('genMsg', 'ok', '跟讀完成：「' + s.items.map(function (i) { return i.ch + i.py; }).join('、') + '」。'); });
+});
+$('btnPrint').addEventListener('click', function () {
+  var s = getSet(), err = validateSet(s);
+  if (err && err.indexOf('注意') !== 0) { TC.msg('genMsg', 'err', TC.esc(err)); return; }
+  var qs = (quiz && quiz.set && quiz.set.name === s.name) ? quiz.list : makeQuestions(s, Number($('nq').value));
+  $('wsTitle').textContent = '聲調聽寫：' + s.name + ' 組（四聲聽辨）';
+  $('wsList').innerHTML = '<ol style="font-size:18px;line-height:2.2">' + qs.map(function () { return '<li><span class="fillblank" style="min-width:140px"></span></li>'; }).join('') + '</ol>';
+  $('wsKey').innerHTML = '<ol>' + qs.map(function (it) { return '<li>' + TC.esc(it.w) + ' ＝ ' + TC.esc(it.ch) + '（' + TC.esc(it.py) + '）</li>'; }).join('') + '</ol>';
+  $('printSec').style.display = '';
+  TC.msg('genMsg', 'ok', '聽寫工作單已產生！請用「▶ 再播」或跟讀依序播放，學生填字。列印：Ctrl+P（A4）；教師答案在第二頁，列印學生版時請遮住或分開印。');
+  $('printSec').scrollIntoView();
+});
+</script>
+</body>
+</html>

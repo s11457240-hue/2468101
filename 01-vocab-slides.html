@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工具 1・生詞簡報製作提示詞生成器｜華語教學工具箱</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<header class="top">
+  <div class="crumb"><a href="index.html">華語教學工具箱</a> ／ 基礎必備 1</div>
+  <h1>生詞簡報製作提示詞生成器</h1>
+  <p>填生詞清單 → 產生給 Gamma／Canva／NotebookLM／任何 AI 的完整提示詞（不用金鑰）＋可直接看的頁面地圖</p>
+</header>
+<nav class="sub noprint">
+  <a href="01-vocab-slides.html">1 生詞簡報</a><a href="02-grammar-slides.html">2 語法簡報</a><a href="03-vocab-visual.html">3 示意圖/影片</a><a href="04-level-compare.html">4 等級比對</a><a href="05-info-gap.html">5 資訊差</a><a href="06-tone-listening.html">6 聲調聽辨</a><a href="07-hanzi-family.html">7 漢字描紅</a><a href="08-anno-cards.html">8 注音圖卡</a>
+</nav>
+<main>
+<div id="tc-settings-slot"></div>
+
+<section class="card noprint">
+  <h2>1．填寫</h2>
+  <div class="row">
+    <div>
+      <label>學生程度（TBCL）</label>
+      <select id="lv">
+        <option value="1">第 1 級・基礎</option><option value="2">第 2 級・基礎</option>
+        <option value="3">第 3 級・基礎</option><option value="4">第 4 級・進階</option>
+        <option value="5" selected>第 5 級・進階</option><option value="6">第 6 級・精熟</option><option value="7">第 7 級・精熟</option>
+      </select>
+    </div>
+    <div>
+      <label>要貼給哪個工具做簡報？</label>
+      <select id="target">
+        <option value="Gamma">Gamma</option><option value="Canva">Canva</option>
+        <option value="Google Slides / PowerPoint">Google Slides / PowerPoint</option>
+        <option value="NotebookLM">NotebookLM</option><option value="任何 AI 對話工具">任何 AI 對話工具</option>
+      </select>
+    </div>
+  </div>
+  <label>情境主題（讓例句有脈絡，不是孤字）</label>
+  <input type="text" id="theme" placeholder="例如：在夜市點餐（第 2 級）、我的週末旅行（第 3 級）">
+  <label>生詞清單 <span class="hint">一行一個，格式：詞，拼音，意思（逗號可用「，;,；|」任一；拼音、意思可空白）</span></label>
+  <textarea id="vocab" style="min-height:130px">夜市，yè shì，night market
+攤位，tān wèi，stall
+便宜，pián yi，cheap
+好吃，hǎo chī，delicious
+排隊，pái duì，to queue
+老闆，lǎo bǎn，boss</textarea>
+  <div class="row">
+    <div>
+      <label>每詞頁面方式</label>
+      <select id="perWord">
+        <option value="1">每詞 1 頁（大字閃卡式）</option>
+        <option value="2">每詞 2 頁（第 1 頁學詞、第 2 頁例句練習）</option>
+      </select>
+    </div>
+    <div>
+      <label>意思語言</label>
+      <select id="glossLang"><option value="中文解釋">中文解釋</option><option value="英文">英文</option><option value="中文解釋＋英文">中文解釋＋英文</option></select>
+    </div>
+  </div>
+  <label>簡報風格</label>
+  <select id="style"><option>活潑平面插圖、亮色</option><option>寫實照片風</option><option>極簡資訊圖風</option><option>兒童繪本風</option></select>
+  <h3>每詞頁要包含（勾選）</h3>
+  <div id="opts">
+    <label class="inline"><input type="checkbox" value="拼音（聲調符號標示清楚）" checked> 拼音</label>
+    <label class="inline"><input type="checkbox" value="意思（用程度內能懂的詞解釋，不用生字解釋生字）" checked> 意思</label>
+    <label class="inline"><input type="checkbox" value="例句 2 句（情境要與主題相關，例句不得用超出學生程度的詞）" checked> 例句 2 句</label>
+    <label class="inline"><input type="checkbox" value="常見搭配／量詞" checked> 常見搭配</label>
+    <label class="inline"><input type="checkbox" value="易混近似詞提醒（一行即可）"> 易混提醒</label>
+    <label class="inline"><input type="checkbox" value="示意圖提示一行（描述畫面，不要把拼音寫進圖片裡）" checked> 圖片提示</label>
+    <label class="inline"><input type="checkbox" value="老師講授備註（講稿口吻，寫在簡報備註欄）" checked> 講者備註</label>
+  </div>
+  <button id="btnGen" type="button">產生提示詞＋頁面地圖</button>
+  <div id="genMsg" style="display:none"></div>
+</section>
+
+<section class="card noprint" id="promptSec" style="display:none">
+  <h2>2．提示詞（複製貼到右側工具就能做簡報）</h2>
+  <pre class="prompt" id="promptOut"></pre>
+  <button id="btnCopy" type="button">複製提示詞</button>
+  <button id="btnDl" type="button" class="ghost">下載 .md</button>
+  <button id="btnAi" type="button" class="ghost">選配：直接用 Gemini 生成大綱（需金鑰）</button>
+  <div id="aiMsg" style="display:none"></div>
+  <pre class="prompt" id="aiOut" style="display:none"></pre>
+  <h2 style="margin-top:22px">3．頁面地圖預覽（不需 AI 也看得到結構）</h2>
+  <div id="slideMap"></div>
+  <p class="hint">程度把關可搭配 <a href="04-level-compare.html">工具 4 等級比對</a>：貼上例句檢查有無超綱詞。讀音注意：台灣華語「和」作 and/with 讀 hàn、「垃圾」lèsè、「角色」jiǎosè（速查表在既有 tbcl-editor）。</p>
+</section>
+</main>
+<footer>工具 1・生詞簡報提示詞生成器｜資料：TBCL 級別定義（國教院）｜提示詞在本機組裝，不需金鑰</footer>
+<script src="tbcl-data.js"></script>
+<script src="shared.js"></script>
+<script>
+'use strict';
+var TC = window.TC, $ = TC.$;
+var lastPrompt = '';
+function parseVocab(text) {
+  var out = [], lines = String(text || '').split(/\r?\n/);
+  lines.forEach(function (ln) {
+    ln = ln.trim(); if (!ln) return;
+    var p = ln.split(/[,，;；|\t]/).map(function (s) { return s.trim(); });
+    if (p[0]) out.push({ word: p[0], pinyin: p[1] || '', gloss: p[2] || '' });
+  });
+  return out;
+}
+function checkedOpts() {
+  return Array.prototype.map.call(document.querySelectorAll('#opts input:checked'), function (c) { return c.value; });
+}
+function buildPrompt(vocab) {
+  var lv = $('lv').value, theme = $('theme').value.trim() || '（未指定，請用生活情境）';
+  var per = $('perWord').value, opts = checkedOpts();
+  var list = vocab.map(function (v, i) {
+    return (i + 1) + '. ' + v.word + (v.pinyin ? '（' + v.pinyin + '）' : '') + (v.gloss ? ' — ' + v.gloss : '');
+  }).join('\n');
+  var p = '你是華語教師的簡報助手。請為 TBCL 第 ' + lv + ' 級學生製作一份「生詞教學簡報」，情境主題：' + theme + '。\n\n' +
+    '【生詞清單（共 ' + vocab.length + ' 個，順序不可更動、不可增刪）】\n' + list + '\n\n' +
+    '【頁面結構】依序：\n' +
+    '第 1 頁封面（主題＋本課生詞總覽表：詞／拼音／意思）；' +
+    (per === '2' ? '接著每月詞 2 頁「學詞＋例句練習」；' : '接著每月詞 1 頁；') +
+    '最後 1 頁小測驗（看圖／看拼音說詞＋造句 2 題）＋附解答頁。\n\n' +
+    '【每詞頁必須包含】\n' + opts.map(function (o, i) { return (i + 1) + '. ' + o; }).join('\n') + '\n' +
+    '意思語言：' + $('glossLang').value + '。視覺風格：' + $('style').value + '。目標工具：' + $('target').value + '。\n\n' +
+    '【硬性規則】\n' +
+    '1. 全部繁體中文；生詞用大字，拼音小字標在詞下方，一頁一焦點，學生 1 秒看懂。\n' +
+    '2. 拼音須正確標聲調符號（如 hǎo chī）；不得自創讀音。注意台灣華語：「和」作連接義讀 hàn、「垃圾」lèsè、「角色」jiǎosè。\n' +
+    '3. 例句只能用 TBCL 第 ' + lv + ' 級生詞與語法程度內的詞，不確定程度的詞一律換成更簡單的說法，絕不用生字解釋生字。\n' +
+    '4. 圖片只畫情境與物件，不要把拼音或英文字寫進圖片裡生亂碼。\n' +
+    '5. 每個例句標明它用到的生詞（括號標示），方便老師指認。\n\n' +
+    '請直接輸出完整簡報（每頁標題＋本文＋備註欄講稿），不要先問我問題。';
+  return p;
+}
+function slideMap(vocab) {
+  var per = $('perWord').value, total = 1 + vocab.length * Number(per) + 2;
+  var rows = '<tr><th>頁</th><th>內容</th><th>重點</th></tr>';
+  rows += '<tr><td>1</td><td>封面＋生詞總覽</td><td>' + TC.esc($('theme').value.trim() || '本課主題') + '・' + vocab.length + ' 個生詞一次看</td></tr>';
+  var pg = 2;
+  vocab.forEach(function (v) {
+    var desc = [v.pinyin, v.gloss].filter(Boolean).join('・') || '（拼音／意思請補）';
+    if (per === '2') {
+      rows += '<tr><td>' + pg++ + '</td><td>' + TC.esc(v.word) + '（學詞）</td><td>' + TC.esc(desc) + '＋示意圖</td></tr>';
+      rows += '<tr><td>' + pg++ + '</td><td>' + TC.esc(v.word) + '（例句練習）</td><td>例句 2 句＋搭配</td></tr>';
+    } else {
+      rows += '<tr><td>' + pg++ + '</td><td>' + TC.esc(v.word) + '</td><td>' + TC.esc(desc) + '＋例句＋圖</td></tr>';
+    }
+  });
+  rows += '<tr><td>' + pg++ + '</td><td>小測驗</td><td>看圖說詞、造句</td></tr>';
+  rows += '<tr><td>' + pg + '</td><td>測驗解答</td><td>教師用（可隱藏）</td></tr>';
+  return '<p class="hint">共 ' + total + ' 頁</p><table class="ref">' + rows + '</table>';
+}
+$('btnGen').addEventListener('click', function () {
+  TC.clearMsg('genMsg');
+  var vocab = parseVocab($('vocab').value);
+  if (!vocab.length) { TC.msg('genMsg', 'err', '生詞清單是空的，請至少填 1 個詞。'); return; }
+  if ($('lv').value && typeof wordLevel === 'function') {
+    var notes = [];
+    vocab.forEach(function (v) {
+      var l = wordLevel(v.word);
+      if (l && Number(l) > Number($('lv').value)) notes.push('「' + v.word + '」在 TBCL 是第 ' + l + ' 級，超出你選的第 ' + $('lv').value + ' 級（詳見工具 4）');
+    });
+    if (notes.length) TC.msg('genMsg', 'info', '程度提醒：' + notes.join('；') + '。仍可繼續產生提示詞。');
+    else TC.msg('genMsg', 'ok', '已產生。已用 TBCL 詞表檢查，這批詞未超出第 ' + $('lv').value + ' 級詞表範圍。');
+  }
+  lastPrompt = buildPrompt(vocab);
+  $('promptOut').textContent = lastPrompt;
+  $('slideMap').innerHTML = slideMap(vocab);
+  $('promptSec').style.display = '';
+  $('promptSec').scrollIntoView();
+});
+$('btnCopy').addEventListener('click', function () { if (lastPrompt) TC.copyText(lastPrompt, '提示詞已複製，貼到 ' + $('target').value + ' 即可。', 'genMsg'); });
+$('btnDl').addEventListener('click', function () { if (lastPrompt) TC.download(TC.dlName('生詞簡報提示詞', 'md'), lastPrompt, 'text/markdown'); });
+$('btnAi').addEventListener('click', function () {
+  if (!lastPrompt) return;
+  TC.clearMsg('aiMsg');
+  var btn = $('btnAi'); btn.disabled = true; btn.textContent = '生成中…';
+  TC.geminiText(lastPrompt, 'aiMsg').then(function (t) {
+    var el = $('aiOut'); el.style.display = ''; el.textContent = TC.stripFences(t);
+    TC.msg('aiMsg', 'ok', 'Gemini 已回傳簡報大綱全文（見下方）。');
+  }).catch(function (e) { if (e.message !== 'nokey') TC.msg('aiMsg', 'err', TC.esc(e.message)); })
+    .then(function () { btn.disabled = false; btn.textContent = '選配：直接用 Gemini 生成大綱（需金鑰）'; });
+});
+</script>
+</body>
+</html>

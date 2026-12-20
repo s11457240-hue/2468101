@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工具 3・生詞示意表徵圖／影片生成器｜華語教學工具箱</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<header class="top">
+  <div class="crumb"><a href="index.html">華語教學工具箱</a> ／ 基礎必備 3</div>
+  <h1>生詞示意表徵圖／影片生成器</h1>
+  <p>每個生詞產生：示意圖提示詞（中英）、影片提示詞、負面提示詞、本地預覽卡；有金鑰時可直接生圖</p>
+</header>
+<nav class="sub noprint">
+  <a href="01-vocab-slides.html">1 生詞簡報</a><a href="02-grammar-slides.html">2 語法簡報</a><a href="03-vocab-visual.html">3 示意圖/影片</a><a href="04-level-compare.html">4 等級比對</a><a href="05-info-gap.html">5 資訊差</a><a href="06-tone-listening.html">6 聲調聽辨</a><a href="07-hanzi-family.html">7 漢字描紅</a><a href="08-anno-cards.html">8 注音圖卡</a>
+</nav>
+<main>
+<div id="tc-settings-slot"></div>
+
+<section class="card noprint">
+  <h2>1．填寫</h2>
+  <label>生詞清單 <span class="hint">一行一個：詞，拼音，英文意思（英文意思越具體，圖越準；可空白）</span></label>
+  <textarea id="vocab">排隊，pái duì，people queuing in a line
+便宜，pián yi，cheap price tag at a market stall
+夜市，yè shì，Taiwan night market at night
+</textarea>
+  <div class="row3">
+    <div>
+      <label>詞性類型（決定版式）</label>
+      <select id="pos">
+        <option value="noun">名詞・具體物</option>
+        <option value="verb">動詞・動作</option>
+        <option value="adj">形容詞・對比</option>
+        <option value="abstract">抽象概念・生活情境</option>
+      </select>
+    </div>
+    <div>
+      <label>畫風</label>
+      <select id="style"><option value="friendly flat illustration, bright colors">平面插圖（亮色）</option><option value="photorealistic, natural light">寫實照片</option><option value="minimalist infographic style">極簡資訊圖</option><option value="children's picture book style, soft watercolor">繪本水彩</option></select>
+    </div>
+    <div>
+      <label>畫面比例</label>
+      <select id="ratio"><option>16:9</option><option>4:3</option><option>1:1</option><option>9:16</option></select>
+    </div>
+  </div>
+  <label>情境／指定畫面（可空白；抽象詞建議填生活場景）</label>
+  <input type="text" id="scene" placeholder="例如：台北夜市的雞排攤前，學生正在排隊">
+  <label>對比詞（形容詞用，可空白，例如：貴）</label>
+  <input type="text" id="opposite" placeholder="例如：貴（用於左右對比圖）">
+  <button id="btnGen" type="button">產生每詞的圖／影片提示詞</button>
+  <button id="btnAll" type="button" class="ghost" disabled>複製全部提示詞</button>
+  <button id="btnDl" type="button" class="ghost" disabled>下載全部 .md</button>
+  <div id="genMsg" style="display:none"></div>
+  <p class="hint">名詞→單一物件情境圖；動詞→三格連續動作分鏡；形容詞→左右對比雙圖；抽象詞→用生活人物情境暗示（不硬畫符號）。所有提示詞都含「不要把文字/拼音畫進圖裡」，避免生圖亂碼。</p>
+</section>
+
+<section id="outSec" style="display:none">
+  <div id="cards"></div>
+</section>
+</main>
+<footer>工具 3・生詞示意表徵圖／影片生成器｜提示詞在本機組裝；直接生圖為選配（需 Gemini 金鑰，失敗時直接顯示錯誤）</footer>
+<script src="tbcl-data.js"></script>
+<script src="shared.js"></script>
+<script>
+'use strict';
+var TC = window.TC, $ = TC.$;
+var items = [];
+function parseVocab(text) {
+  var out = [];
+  String(text || '').split(/\r?\n/).forEach(function (ln) {
+    ln = ln.trim(); if (!ln) return;
+    var p = ln.split(/[,，;；|\t]/).map(function (s) { return s.trim(); });
+    if (p[0]) out.push({ word: p[0], pinyin: p[1] || '', gloss: p[2] || '' });
+  });
+  return out;
+}
+function neg() { return 'no text, no letters, no pinyin, no watermark, no logo, no distorted hands, no extra fingers'; }
+function promptsFor(v) {
+  var pos = $('pos').value, style = $('style').value, ratio = $('ratio').value;
+  var scene = $('scene').value.trim(), opp = $('opposite').value.trim();
+  var subj = v.gloss || v.word;
+  var imgEN, board = '';
+  if (pos === 'verb') {
+    imgEN = 'Three-panel storyboard, same character and scene, ' + style + ', showing the action meaning "' + subj + '" (' + v.word + ') step by step: panel 1 beginning, panel 2 mid-action, panel 3 completion. ' + (scene ? 'Setting: ' + scene + '. ' : '') + 'Clear body movement, everyone can understand the action at a glance. Aspect ratio ' + ratio + '. ' + neg() + '.';
+    board = '分鏡：1) 動作開始前的姿勢 2) 正在做「' + v.word + '」的瞬間 3) 完成後的狀態（同一人物、同一場景連續）';
+  } else if (pos === 'adj') {
+    var right = opp ? 'right panel: the opposite "' + opp + '"' : 'right panel: the visual opposite of the left panel';
+    imgEN = 'Two-panel comparison image, ' + style + '. Left panel clearly shows "' + subj + '" (' + v.word + '), ' + right + ', same objects, only that one quality differs. ' + (scene ? 'Setting: ' + scene + '. ' : '') + 'Big visual difference, no words needed. Aspect ratio ' + ratio + '. ' + neg() + '.';
+    board = '左：' + v.word + ' 的狀態｜右：' + (opp || '相反狀態') + '（同物件、只改那一項特徵）';
+  } else if (pos === 'abstract') {
+    imgEN = 'Warm lifestyle scene suggesting the abstract concept "' + subj + '" (' + v.word + '), ' + style + ', a real person in a real moment: ' + (scene || 'an everyday scene in Taiwan where this feeling or idea naturally happens') + '. Show emotion through facial expression and body language, do not use symbols or icons. Aspect ratio ' + ratio + '. ' + neg() + '.';
+    board = '用人物表情＋當下情境暗示概念，不畫符號、不寫字';
+  } else {
+    imgEN = 'One clear, friendly ' + style + ' of "' + subj + '" (' + v.word + '), the object large in the center, ' + (scene ? 'in this setting: ' + scene : 'in a tidy everyday background') + ', ordinary people may use it nearby for scale, no clutter. Aspect ratio ' + ratio + '. ' + neg() + '.';
+    board = '單一物件置中放大＋日常背景（可有人使用以顯示尺寸）';
+  }
+  var imgZH = '請畫一張「' + v.word + '」的示意圖：' + (v.gloss ? '（意思：' + v.gloss + '）' : '') + (scene ? '情境：' + scene + '。' : '') + board + '畫面比例 ' + ratio + '，圖片裡不要出現任何文字、拼音或浮水印。';
+  var vidEN = 'Subject: ' + subj + ' (' + v.word + '), ' + (scene || 'everyday Taiwan setting') + '. Motion: natural, slow and clear. Camera: slow push-in, then hold steady. Lighting: soft natural light. Duration: 5 seconds, loopable. ' + neg() + '.';
+  var vidZH = '影片：主體「' + v.word + '」' + (v.gloss ? '（' + v.gloss + '）' : '') + '，' + (scene || '日常台灣場景') + '；動作慢而清楚；鏡頭緩推後停穩；自然光；5 秒；不要文字浮水印。';
+  return { imgEN: imgEN, imgZH: imgZH, vidEN: vidEN, vidZH: vidZH, neg: neg(), board: board };
+}
+function render() {
+  var posLabel = $('pos').options[$('pos').selectedIndex].text;
+  $('cards').innerHTML = items.map(function (it, i) {
+    var v = it.v, p = it.p;
+    return '<section class="card"><h2>' + TC.esc(v.word) + ' <span class="badge">' + TC.esc(posLabel) + '</span>' +
+      (v.pinyin ? '<span class="badge lv">' + TC.esc(v.pinyin) + '</span>' : '') + '</h2>' +
+      '<div style="border:2px dashed #94a3b8;border-radius:10px;padding:18px;text-align:center;background:#f8fafc" id="prev' + i + '">' +
+      '<div style="font-size:44px;font-weight:700">' + TC.esc(v.word) + '</div>' +
+      '<div class="hint">' + TC.esc(v.pinyin) + (v.gloss ? '・' + TC.esc(v.gloss) : '') + '</div>' +
+      '<div class="hint">本地預覽卡（示意分鏡：' + TC.esc(p.board) + '）</div></div>' +
+      '<h3>示意圖提示詞（英文，貼生圖工具最準）</h3><pre class="prompt">' + TC.esc(p.imgEN) + '</pre>' +
+      '<h3>示意圖提示詞（中文）</h3><pre class="prompt">' + TC.esc(p.imgZH) + '</pre>' +
+      '<h3>影片提示詞（英文）</h3><pre class="prompt">' + TC.esc(p.vidEN) + '</pre>' +
+      '<p class="hint">中文影片提示：' + TC.esc(p.vidZH) + '</p>' +
+      '<button type="button" data-copy="' + i + '" class="ghost">複製此詞全部提示詞</button>' +
+      '<button type="button" data-img="' + i + '">選配：直接生圖此詞（需金鑰）</button>' +
+      '<span class="hint" id="imgMsg' + i + '"></span></section>';
+  }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+    b.addEventListener('click', function () {
+      var it = items[Number(b.getAttribute('data-copy'))];
+      TC.copyText(allText([it]), '「' + it.v.word + '」的提示詞已複製。', 'genMsg');
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-img]'), function (b) {
+    b.addEventListener('click', function () {
+      var i = Number(b.getAttribute('data-img')), it = items[i], box = 'imgMsg' + i;
+      b.disabled = true; b.textContent = '生圖中…';
+      TC.geminiImage(it.p.imgEN, box).then(function (url) {
+        var prev = $('prev' + i);
+        prev.innerHTML = '<img alt="' + TC.esc(it.v.word) + ' 示意圖" src="' + url + '" style="max-width:100%;border-radius:8px">';
+        TC.msg(box, 'ok', '圖片已生成（上方）。');
+      }).catch(function (e) { if (e.message !== 'nokey') TC.msg(box, 'err', TC.esc(e.message)); })
+        .then(function () { b.disabled = false; b.textContent = '選配：直接生圖此詞（需金鑰）'; });
+    });
+  });
+}
+function allText(list) {
+  return (list || items).map(function (it) {
+    var v = it.v, p = it.p;
+    return '【' + v.word + '】' + (v.pinyin ? ' ' + v.pinyin : '') + (v.gloss ? ' = ' + v.gloss : '') + '\n' +
+      '分鏡：' + p.board + '\n圖(EN)：' + p.imgEN + '\n圖(中文)：' + p.imgZH + '\n影片(EN)：' + p.vidEN + '\n影片(中文)：' + p.vidZH + '\n負面：' + p.neg + '\n';
+  }).join('\n---\n\n');
+}
+$('btnGen').addEventListener('click', function () {
+  TC.clearMsg('genMsg');
+  var vocab = parseVocab($('vocab').value);
+  if (!vocab.length) { TC.msg('genMsg', 'err', '生詞清單是空的，請至少填 1 個詞。'); return; }
+  items = vocab.map(function (v) { return { v: v, p: promptsFor(v) }; });
+  render();
+  $('outSec').style.display = '';
+  $('btnAll').disabled = false; $('btnDl').disabled = false;
+  TC.msg('genMsg', 'ok', '已產生 ' + items.length + ' 個詞的圖／影片提示詞。');
+  $('outSec').scrollIntoView();
+});
+$('btnAll').addEventListener('click', function () { TC.copyText(allText(), '全部 ' + items.length + ' 個詞的提示詞已複製。', 'genMsg'); });
+$('btnDl').addEventListener('click', function () { TC.download(TC.dlName('生詞示意提示詞', 'md'), allText(), 'text/markdown'); });
+</script>
+</body>
+</html>

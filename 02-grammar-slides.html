@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工具 2・語法點簡報製作提示詞生成器｜華語教學工具箱</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<header class="top">
+  <div class="crumb"><a href="index.html">華語教學工具箱</a> ／ 基礎必備 2</div>
+  <h1>語法點簡報製作提示詞生成器</h1>
+  <p>選 TBCL 語法點（範例來自國教院語法表）→ 產生導入、拆解、練習、測驗完整的提示詞</p>
+</header>
+<nav class="sub noprint">
+  <a href="01-vocab-slides.html">1 生詞簡報</a><a href="02-grammar-slides.html">2 語法簡報</a><a href="03-vocab-visual.html">3 示意圖/影片</a><a href="04-level-compare.html">4 等級比對</a><a href="05-info-gap.html">5 資訊差</a><a href="06-tone-listening.html">6 聲調聽辨</a><a href="07-hanzi-family.html">7 漢字描紅</a><a href="08-anno-cards.html">8 注音圖卡</a>
+</nav>
+<main>
+<div id="tc-settings-slot"></div>
+
+<section class="card noprint">
+  <h2>1．選語法點</h2>
+  <div class="row">
+    <div>
+      <label>TBCL 級別（語法表收錄第 1–5 級）</label>
+      <select id="lv"><option value="1">第 1 級</option><option value="2" selected>第 2 級</option><option value="3">第 3 級</option><option value="4">第 4 級</option><option value="5">第 5 級</option></select>
+    </div>
+    <div>
+      <label>語法點（選了會自動帶入官方範例）</label>
+      <select id="pointSel"></select>
+    </div>
+  </div>
+  <label>語法點名稱（可改，可填自訂不在表內的點）</label>
+  <input type="text" id="pointName" placeholder="例如：V了1、A比B ……、（雖然）可是">
+  <label>範例句（選表內語法自動帶入；可編輯，請確認例句正確）</label>
+  <textarea id="example" style="min-height:60px">我昨天買了很多書。</textarea>
+  <div class="row">
+    <div><label>對比的易混語法（可空白）</label><input type="text" id="contrast" placeholder="例如：了 vs 過、把字句 vs 被字句"></div>
+    <div><label>情境主題</label><input type="text" id="theme" placeholder="例如：週末去圖書館借書"></div>
+  </div>
+  <label>學生常見錯誤（可空白，寫了會進「改錯」頁）</label>
+  <input type="text" id="errors" placeholder="例如：*我買書了昨天。／*昨天買了很多書了（該用過）。">
+  <label>目標工具</label>
+  <select id="target"><option>Gamma</option><option>Canva</option><option>Google Slides / PowerPoint</option><option>NotebookLM</option><option>任何 AI 對話工具</option></select>
+  <h3>簡報結構（勾選）</h3>
+  <div id="opts">
+    <label class="inline"><input type="checkbox" value="情境導入：一小段對話或故事，先讓學生「猜意思」再點破語法" checked> 情境導入</label>
+    <label class="inline"><input type="checkbox" value="亮相公式：用方塊／箭頭標示結構（誰在公式哪一格）" checked> 公式亮相</label>
+    <label class="inline"><input type="checkbox" value="例句拆解：逐句用顏色標出語法點各部分" checked> 例句拆解</label>
+    <label class="inline"><input type="checkbox" value="正反對照：正確句 vs 常見錯誤句並排" checked> 正反對照</label>
+    <label class="inline"><input type="checkbox" value="替換練習：換主語/動詞/名詞各 2 題，留空格讓學生口頭造句" checked> 替換練習</label>
+    <label class="inline"><input type="checkbox" value="文化與語用提醒：台灣日常用哪一種、正式場合差異（一行）"> 文化語用</label>
+    <label class="inline"><input type="checkbox" value="迷你測驗 4 題＋解答頁（題目不得把答案寫全外洩）" checked> 迷你測驗</label>
+  </div>
+  <button id="btnGen" type="button">產生提示詞＋頁面地圖</button>
+  <div id="genMsg" style="display:none"></div>
+</section>
+
+<section class="card noprint" id="promptSec" style="display:none">
+  <h2>2．提示詞</h2>
+  <pre class="prompt" id="promptOut"></pre>
+  <button id="btnCopy" type="button">複製提示詞</button>
+  <button id="btnDl" type="button" class="ghost">下載 .md</button>
+  <button id="btnAi" type="button" class="ghost">選配：直接用 Gemini 生成大綱（需金鑰）</button>
+  <div id="aiMsg" style="display:none"></div>
+  <pre class="prompt" id="aiOut" style="display:none"></pre>
+  <h2 style="margin-top:22px">3．頁面地圖預覽</h2>
+  <div id="slideMap"></div>
+  <p class="hint">語法點與範例出處：國教院 TBCL 語法點表（本機 tbcl-data.js，共 496 點，第 1–5 級）。要換例句請先到 <a href="04-level-compare.html">工具 4</a> 檢查程度。</p>
+</section>
+</main>
+<footer>工具 2・語法點簡報提示詞生成器｜範例：國教院 TBCL 語法表｜提示詞在本機組裝，不需金鑰</footer>
+<script src="tbcl-data.js"></script>
+<script src="shared.js"></script>
+<script>
+'use strict';
+var TC = window.TC, $ = TC.$;
+var lastPrompt = '', lastPages = [];
+function grammarList(lv) {
+  try { return (typeof GRAMMAR_BY_LEVEL !== 'undefined' && GRAMMAR_BY_LEVEL[lv]) || []; } catch (e) { return []; }
+}
+function fillPoints() {
+  var lv = $('lv').value, list = grammarList(lv), sel = $('pointSel');
+  sel.innerHTML = list.length ? list.map(function (g, i) {
+    return '<option value="' + i + '">' + TC.esc(g.point) + '</option>';
+  }).join('') : '<option value="">（此級無資料，請手填）</option>';
+  if (list.length) applyPoint(0);
+}
+function applyPoint(i) {
+  var g = grammarList($('lv').value)[i]; if (!g) return;
+  $('pointName').value = g.point; $('example').value = g.example || '';
+}
+$('lv').addEventListener('change', fillPoints);
+$('pointSel').addEventListener('change', function () { applyPoint(Number(this.value)); });
+function checkedTexts() {
+  return Array.prototype.map.call(document.querySelectorAll('#opts input:checked'), function (c) { return c.value; });
+}
+function buildPages() {
+  var pages = ['封面（語法點主題＋情境一句）'];
+  var sel = document.querySelectorAll('#opts input:checked');
+  Array.prototype.forEach.call(sel, function (c) {
+    var label = c.parentNode.textContent.trim();
+    pages.push(label + '頁');
+  });
+  pages.push('總結複習＋小測驗解答頁');
+  return pages;
+}
+function buildPrompt() {
+  var opts = checkedTexts();
+  var extra = '';
+  if ($('contrast').value.trim()) extra += '【對比易混點】「' + $('contrast').value.trim() + '」：用一頁對照表說清差異與使用時機。\n';
+  if ($('errors').value.trim()) extra += '【學生常見錯誤（務必做成改錯題，錯誤句前加 * 號）】' + $('errors').value.trim() + '\n';
+  return '你是華語教師的簡報助手。請為 TBCL 第 ' + $('lv').value + ' 級學生製作一份「語法點教學簡報」。\n\n' +
+    '【語法點】' + ($('pointName').value.trim() || $('pointSel').options[$('pointSel').selectedIndex].text) + '\n' +
+    '【官方範例句（原樣使用，不要改錯骨架；可再衍生同結構新例句）】' + ($('example').value.trim() || '（無）') + '\n' +
+    '【情境主題】' + ($('theme').value.trim() || '生活日常') + '\n' + extra + '\n' +
+    '【頁面結構（依序執行）】\n' + opts.map(function (o, i) { return (i + 1) + '. ' + o; }).join('\n') + '\n\n' +
+    '【硬性規則】\n' +
+    '1. 全部繁體中文；每一頁只教一件事，標題寫「學生能做到的事」（如：會說「我昨天買了…」）。\n' +
+    '2. 所有例句只能用 TBCL 第 ' + $('lv').value + ' 級程度內的詞與語法衍生；新例句寫好後自行檢查有無超綱詞，沒有把握的詞換簡單說法。\n' +
+    '3. 公式頁用方塊圖：把結構拆成格子並標注每格可放什麼（主語／動詞／時間／名詞等），不要只寫抽象符號。\n' +
+    '4. 練習題要留白讓學生說，不是只給答案；解答放最後一頁。\n' +
+    '5. 每一頁附老師講授備註（口語講稿），圖像提示一行寫清畫面情境，圖片內不要有文字。\n' +
+    '目標工具：' + $('target').value + '。請直接輸出完整簡報，不要先問問題。';
+}
+$('btnGen').addEventListener('click', function () {
+  TC.clearMsg('genMsg');
+  if (!$('pointName').value.trim() && !$('example').value.trim()) { TC.msg('genMsg', 'err', '請選一個語法點或填名稱。'); return; }
+  lastPages = buildPages();
+  lastPrompt = buildPrompt();
+  $('promptOut').textContent = lastPrompt;
+  $('slideMap').innerHTML = '<p class="hint">共 ' + lastPages.length + ' 頁</p><table class="ref"><tr><th>頁</th><th>內容</th></tr>' +
+    lastPages.map(function (p, i) { return '<tr><td>' + (i + 1) + '</td><td>' + TC.esc(p) + '</td></tr>'; }).join('') + '</table>';
+  $('promptSec').style.display = '';
+  TC.msg('genMsg', 'ok', '提示詞已產生（見下方）。' + (grammarList($('lv').value).length ? '語法點清單共 ' + grammarList($('lv').value).length + ' 點（本級）。' : ''));
+  $('promptSec').scrollIntoView();
+});
+$('btnCopy').addEventListener('click', function () { if (lastPrompt) TC.copyText(lastPrompt, '提示詞已複製，貼到 ' + $('target').value + ' 即可。', 'genMsg'); });
+$('btnDl').addEventListener('click', function () { if (lastPrompt) TC.download(TC.dlName('語法簡報提示詞', 'md'), lastPrompt, 'text/markdown'); });
+$('btnAi').addEventListener('click', function () {
+  if (!lastPrompt) return; TC.clearMsg('aiMsg');
+  var btn = $('btnAi'); btn.disabled = true; btn.textContent = '生成中…';
+  TC.geminiText(lastPrompt, 'aiMsg').then(function (t) {
+    var el = $('aiOut'); el.style.display = ''; el.textContent = TC.stripFences(t);
+    TC.msg('aiMsg', 'ok', 'Gemini 已回傳簡報大綱全文（見下方）。');
+  }).catch(function (e) { if (e.message !== 'nokey') TC.msg('aiMsg', 'err', TC.esc(e.message)); })
+    .then(function () { btn.disabled = false; btn.textContent = '選配：直接用 Gemini 生成大綱（需金鑰）'; });
+});
+fillPoints();
+</script>
+</body>
+</html>

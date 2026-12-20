@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工具 5・Information Gap（資訊差）工作單生成器｜華語教學工具箱</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<header class="top">
+  <div class="crumb"><a href="index.html">華語教學工具箱</a> ／ 基礎必備 5</div>
+  <h1>Information Gap（資訊差）工作單生成器</h1>
+  <p>兩人各持一半資料、必須開口問才補得完：產生 A 版／B 版工作單＋教師答案鍵（可分開列印）</p>
+</header>
+<nav class="sub noprint">
+  <a href="01-vocab-slides.html">1 生詞簡報</a><a href="02-grammar-slides.html">2 語法簡報</a><a href="03-vocab-visual.html">3 示意圖/影片</a><a href="04-level-compare.html">4 等級比對</a><a href="05-info-gap.html">5 資訊差</a><a href="06-tone-listening.html">6 聲調聽辨</a><a href="07-hanzi-family.html">7 漢字描紅</a><a href="08-anno-cards.html">8 注音圖卡</a>
+</nav>
+<main>
+
+<section class="card noprint">
+  <h2>1．選情境</h2>
+  <div class="row">
+    <div><label>情境範本</label>
+      <select id="scen">
+        <option value="nightmarket">夜市點餐（TBCL 約第 2 級）</option>
+        <option value="schedule">課程表交換（TBCL 約第 2 級）</option>
+        <option value="trip">週末行程協商（TBCL 約第 3 級）</option>
+        <option value="custom">自訂（老師自己填 A／B 資料）</option>
+      </select></div>
+    <div><label>句框程度</label>
+      <select id="lv"><option value="1">第 1 級句框</option><option value="2" selected>第 2 級句框</option><option value="3">第 3 級句框</option><option value="4">第 4 級句框</option></select></div>
+  </div>
+  <div class="row">
+    <div><label>A 同學名字（可空白）</label><input type="text" id="nameA" placeholder="例如：小明"></div>
+    <div><label>B 同學名字（可空白）</label><input type="text" id="nameB" placeholder="例如：小美"></div>
+  </div>
+  <div id="customBox" style="display:none">
+    <label>工作單標題</label><input type="text" id="ctitle" placeholder="例如：圖書館借書任務">
+    <div class="row">
+      <div><label>A 已知資料（一行一項）</label><textarea id="cAknow" style="min-height:110px">我想借《小王子》
+我只有週二下午有空
+我不知道書在哪裡</textarea></div>
+      <div><label>B 已知資料（一行一項）</label><textarea id="cBknow" style="min-height:110px">小王子在兒童區第 3 排
+週二下午 2 點圖書館開門
+借書要帶學生證</textarea></div>
+    </div>
+    <div class="row">
+      <div><label>A 必須問 B 的問題</label><textarea id="cAask" style="min-height:80px">書在哪裡？
+什麼時候開門？
+要帶什麼？</textarea></div>
+      <div><label>B 必須問 A 的問題</label><textarea id="cBask" style="min-height:80px">你想借什麼書？
+你什麼時候有空？
+你有學生證嗎？</textarea></div>
+    </div>
+  </div>
+  <button id="btnGen" type="button">產生 A／B 工作單＋教師鍵</button>
+  <div id="genMsg" style="display:none"></div>
+  <p class="hint">用法：A、B 各拿自己那版，<b>不能互看</b>。照「必須問」開口，聽到答案填進空格，兩邊都補完才算完成。老師列印時按下方按鈕只印該版。</p>
+</section>
+
+<section id="outSec" style="display:none">
+  <div class="sheet sheet-a" id="sheetA"></div>
+  <div class="sheet sheet-b pagebreak" id="sheetB"></div>
+  <div class="sheet teacher-only pagebreak" id="sheetT"></div>
+  <section class="card noprint">
+    <h2>列印／下載</h2>
+    <button id="btnPrintA" type="button">只印 A 版</button>
+    <button id="btnPrintB" type="button" class="ghost">只印 B 版</button>
+    <button id="btnPrintAll" type="button" class="ghost">全部（含教師鍵）</button>
+    <button id="btnCopyT" type="button" class="ghost">複製教師鍵文字</button>
+    <button id="btnDl" type="button" class="ghost">下載全部 .md</button>
+  </section>
+</section>
+</main>
+<footer>工具 5・Information Gap 工作單生成器｜範本情境寫死在程式中，產生過程不需金鑰</footer>
+<script src="shared.js"></script>
+<script>
+'use strict';
+var TC = window.TC, $ = TC.$;
+var SCEN = {
+  nightmarket: {
+    title: '夜市點餐任務',
+    aKnow: ['你是顧客。你想吃雞排', '你的預算：50 元以下', '你不吃辣'],
+    bKnow: ['你是攤主。你的菜單：雞排 60 元、珍珠奶茶 40 元、熱狗 30 元', '今天珍珠奶茶賣完了（沒有了）', '雞排可以選：不加辣／小辣／大辣'],
+    aAsk: ['雞排多少錢？', '有沒有不辣的？', '珍珠奶茶還有嗎？多少錢？', '熱狗多少錢？'],
+    bAsk: ['你想吃什麼？', '你的預算多少？', '要辣嗎？小辣還是大辣？']
+  },
+  schedule: {
+    title: '課程表交換任務',
+    aKnow: ['你是 A 同學。你的課表：週一 9 點中文課、週三 9 點中文課', '週二第 2 節你沒寫（空格）', '週四第 2 節你沒寫（空格）'],
+    bKnow: ['你是 B 同學。你的課表：週二 9 點中文課、週四 9 點中文課', '週一第 2 節你沒寫（空格）', '週三第 2 節你沒寫（空格）'],
+    aAsk: ['週二第 2 節我有什麼課？', '週四第 2 節我有什麼課？', '中文課是幾點？老師是誰？'],
+    bAsk: ['週一第 2 節我有什麼課？', '週三第 2 節我有什麼課？', '我們同一班嗎？']
+  },
+  trip: {
+    title: '週末行程協商',
+    aKnow: ['你週六上午有空，週六下午要上課', '你想看電影，預算 500 元以內', '你不知道電影時間和票價'],
+    bKnow: ['週六下午有特價電影：票價 300 元，但你下午要上課（不合適）', '爬山：週六上午 9 點山下集合，免費', '晚上夜市導覽：300 元，6 點開始'],
+    aAsk: ['電影幾點開始？多少錢？', '爬山幾點集合？要錢嗎？', '晚上夜市導覽多少錢？'],
+    bAsk: ['你週六什麼時候有空？', '你的預算多少？', '你喜歡電影還是爬山？為什麼？']
+  }
+};
+var FRAMES = {
+  '1': ['這是什麼？多少錢？', '你喜歡……嗎？', '……在哪裡？', '我是……，我喜歡……'],
+  '2': ['請問，……多少錢？', '我想……，但是……', '因為……，所以……', '……可以嗎？'],
+  '3': ['雖然……，但是……', '如果……，我就……', '你覺得……怎麼樣？', '我比較喜歡……，因為……'],
+  '4': ['一方面……，另一方面……', '我認為……，因為……', '你建議……還是……？為什麼？', '先……，然後再……']
+};
+var cur = null;
+$('scen').addEventListener('change', function () { $('customBox').style.display = this.value === 'custom' ? '' : 'none'; });
+function lines(id) { return $(id).value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean); }
+function getData() {
+  var key = $('scen').value;
+  if (key === 'custom') {
+    return { title: $('ctitle').value.trim() || '自訂資訊差任務', aKnow: lines('cAknow'), bKnow: lines('cBknow'), aAsk: lines('cAask'), bAsk: lines('cBask') };
+  }
+  var s = SCEN[key];
+  return { title: s.title, aKnow: s.aKnow, bKnow: s.bKnow, aAsk: s.aAsk, bAsk: s.bAsk };
+}
+function sheetHTML(who, d, frames) {
+  var mine = who === 'A' ? d.aKnow : d.bKnow;
+  var ask = who === 'A' ? d.aAsk : d.bAsk;
+  var other = who === 'A' ? 'B' : 'A';
+  var name = who === 'A' ? $('nameA').value.trim() : $('nameB').value.trim();
+  return '<h2>' + TC.esc(d.title) + '</h2>' +
+    '<p class="worksheet-title">同學 ' + who + (name ? '：' + TC.esc(name) : '') + ' 版（不能給對方看！）</p>' +
+    '<h3>你已經知道的資料</h3><ul>' + mine.map(function (x) { return '<li>' + TC.esc(x) + '</li>'; }).join('') + '</ul>' +
+    '<h3>你必須問 ' + other + ' 的問題（問到答案寫在空格）</h3><ol>' +
+    ask.map(function (x) { return '<li>' + TC.esc(x) + ' <span class="fillblank"></span></li>'; }).join('') + '</ol>' +
+    '<h3>可以用的句框</h3><ul>' + frames.map(function (x) { return '<li>' + TC.esc(x) + '</li>'; }).join('') + '</ul>' +
+    '<p class="hint">完成標準：上面每個問題都問過、空格都填好了。不要把這張紙給對方看。</p>';
+}
+function teacherText(d) {
+  return d.title + '\n\nA 的資料：\n' + d.aKnow.map(function (x) { return '- ' + x; }).join('\n') +
+    '\n\nB 的資料：\n' + d.bKnow.map(function (x) { return '- ' + x; }).join('\n') +
+    '\n\nA 要問 B：\n' + d.aAsk.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n') +
+    '\n\nB 要問 A：\n' + d.bAsk.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n') +
+    '\n\n教學提示：結束後請兩人合起來朗讀答案，或請一組示範對話；有爭議的答案以「實際問到的」為準。';
+}
+$('btnGen').addEventListener('click', function () {
+  TC.clearMsg('genMsg');
+  cur = getData();
+  if (!cur.aKnow.length || !cur.bKnow.length || !cur.aAsk.length || !cur.bAsk.length) {
+    TC.msg('genMsg', 'err', 'A／B 的已知資料與問題都要至少填一項，否則湊不成資訊差。'); return;
+  }
+  var frames = FRAMES[$('lv').value];
+  $('sheetA').innerHTML = sheetHTML('A', cur, frames);
+  $('sheetB').innerHTML = sheetHTML('B', cur, frames);
+  $('sheetT').innerHTML = '<h2>教師答案鍵（不要印給學生）</h2><pre style="white-space:pre-wrap;font-family:inherit">' + TC.esc(teacherText(cur)) + '</pre>';
+  $('outSec').style.display = '';
+  TC.msg('genMsg', 'ok', '工作單已產生：A 版、B 版、教師鍵各一頁。列印按鈕在下方。');
+  $('outSec').scrollIntoView();
+});
+$('btnPrintA').addEventListener('click', function () { TC.printWhich('a'); });
+$('btnPrintB').addEventListener('click', function () { TC.printWhich('b'); });
+$('btnPrintAll').addEventListener('click', function () { TC.printWhich(''); });
+$('btnCopyT').addEventListener('click', function () { if (cur) TC.copyText(teacherText(cur), '教師鍵已複製。', 'genMsg'); });
+$('btnDl').addEventListener('click', function () { if (cur) TC.download(TC.dlName('資訊差工作單', 'md'), teacherText(cur), 'text/markdown'); });
+</script>
+</body>
+</html>
